@@ -11,6 +11,16 @@ def table(path):
     with ZipFile(path) as archive:
         if sum(e.file_size for e in archive.infolist()) > 25_000_000:
             raise ValueError("Office archive exceeds size limit")
+        if path.suffix.lower() == ".xlsx":
+            from defusedxml.ElementTree import iterparse
+
+            for name in archive.namelist():
+                if name.startswith("xl/worksheets/") and name.endswith(".xml"):
+                    with archive.open(name) as stream:
+                        for _, element in iterparse(stream):
+                            if element.tag.endswith("}mergeCell"):
+                                raise ValueError("Remove merged cells before review")
+                            element.clear()
     if path.suffix.lower() == ".xlsx":
         from openpyxl import load_workbook
 
@@ -38,6 +48,10 @@ def table(path):
         from docx import Document
 
         doc = Document(path)
+        if doc.element.xpath(".//w:ins | .//w:del | .//w:moveFrom | .//w:moveTo"):
+            raise ValueError("Resolve tracked edits before review")
+        if doc.element.xpath(".//w:gridSpan | .//w:vMerge | .//w:hMerge"):
+            raise ValueError("Remove merged cells before review")
         if len(doc.tables) != 1:
             raise ValueError("Expected one table")
         for row in doc.tables:

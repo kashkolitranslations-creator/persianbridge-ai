@@ -5,3 +5,6 @@ build/
 dist/
 .ruff_cache/
 report.csv
+
+.coverage
+.coverage.*

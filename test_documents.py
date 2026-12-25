@@ -134,3 +134,35 @@ class Documents(unittest.TestCase):
         p.write_bytes(b"x" * 5000001)
         with self.assertRaises(ValueError):
             process(p, self.out)
+
+    def test_merged_excel(self):
+        from openpyxl import Workbook
+
+        book = Workbook()
+        book.active.append(["source", "target"])
+        book.active.append(["a", "b"])
+        book.active.merge_cells("A2:B2")
+        p = self.root / "merged.xlsx"
+        book.save(p)
+        with self.assertRaisesRegex(ValueError, "merged"):
+            process(p, self.out)
+        self.assertFalse(self.out.exists())
+
+    def test_word_unsafe_structure(self):
+        from docx import Document
+        from docx.oxml import OxmlElement
+
+        for change in ["merge", "ins", "del", "moveFrom", "moveTo"]:
+            doc = Document()
+            t = doc.add_table(rows=2, cols=2)
+            t.cell(0, 0).text = "source"
+            t.cell(0, 1).text = "target"
+            if change == "merge":
+                t.cell(1, 0).merge(t.cell(1, 1))
+            else:
+                t.cell(1, 0).paragraphs[0]._p.append(OxmlElement("w:" + change))
+            p = self.root / "tracked.docx"
+            doc.save(p)
+            with self.assertRaisesRegex(ValueError, "merged|tracked"):
+                process(p, self.out)
+            self.assertFalse(self.out.exists())

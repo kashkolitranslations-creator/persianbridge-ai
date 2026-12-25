@@ -4,6 +4,7 @@ import argparse
 import re
 import unicodedata as ud
 from collections import Counter
+from datetime import date
 
 _VARIANTS = str.maketrans("يك", "یک")
 _SEPARATORS = str.maketrans("٫٬−", ".,-")
@@ -70,13 +71,39 @@ def numbers(text):
     return tokens
 
 
-def _priced(text):
-    """Pair only adjacent unambiguous currency markers and amounts."""
+def date_status(value, calendar):
+    """Validate one year-first date. Esfand 30 needs an external leap-year check."""
+    if calendar not in ("gregorian", "solar_hijri"):
+        raise ValueError("Specify gregorian or solar_hijri")
+    match = re.fullmatch(r"(\d{4})([./-])(\d{1,2})\2(\d{1,2})", _ascii(value.strip()))
+    if not match:
+        return "invalid"
+    year, month, day = map(int, match.group(1, 3, 4))
+    if calendar == "gregorian":
+        try:
+            date(year, month, day)
+        except ValueError:
+            return "invalid"
+    else:
+        if (
+            not year
+            or not 1 <= month <= 12
+            or not 1 <= day <= (31 if month <= 6 else 30)
+        ):
+            return "invalid"
+        if month == 12 and day == 30:
+            return "review"
+    return "valid"
+
+
+def _priced(text, percent=False):
+    """Prefer direct attachment. Leave ambiguous or detached markers for review."""
     text = _ascii(text)
+    pattern = re.compile("[%٪]") if percent else _CURRENCY
     spans = sorted(
         [
-            (m.start(), m.end(), "currency", _MONEY[m[0]])
-            for m in _CURRENCY.finditer(text)
+            (m.start(), m.end(), "marker", "%" if percent else _MONEY[m[0]])
+            for m in pattern.finditer(text)
         ]
         + [
             (m.start(), m.end(), "number", next(iter(numbers(m[0]))))
@@ -85,25 +112,25 @@ def _priced(text):
     )
     result = Counter()
     for i, (start, end, kind, value) in enumerate(spans):
-        if kind != "currency":
+        if kind != "marker":
             continue
         adjacent = []
-        if (
-            i
-            and spans[i - 1][2] == "number"
-            and not text[spans[i - 1][1] : start].strip()
-        ):
-            adjacent.append(spans[i - 1][3])
-        if (
-            i + 1 < len(spans)
-            and spans[i + 1][2] == "number"
-            and not text[end : spans[i + 1][0]].strip()
-        ):
-            adjacent.append(spans[i + 1][3])
-        if len(adjacent) != 1:
+        if i and spans[i - 1][2] == "number":
+            adjacent.append((text[spans[i - 1][1] : start], spans[i - 1][3]))
+        if i + 1 < len(spans) and spans[i + 1][2] == "number" and not percent:
+            adjacent.append((text[end : spans[i + 1][0]], spans[i + 1][3]))
+        choices = [v for gap, v in adjacent if not gap] or [
+            v for gap, v in adjacent if not gap.strip()
+        ]
+        if len(choices) != 1:
             return None
-        result[value, adjacent[0]] += 1
+        result[value, choices[0]] += 1
     return result
+
+
+def _changed_binding(a, b, percent=False):
+    left, right = _priced(a, percent), _priced(b, percent)
+    return left is not None and right is not None and left != right
 
 
 def key(text):
@@ -134,13 +161,18 @@ def check_translation(source, target, *, terms=()):
     def money(s):
         return Counter(_MONEY[m] for m in _CURRENCY.findall(s))
 
-    if money(a) != money(b):
+    if (
+        money(a) != money(b)
+        or money(a)
+        and "number_mismatch" not in warnings
+        and _changed_binding(a, b)
+    ):
         warnings.append("currency_mismatch")
-    elif len(money(a)) > 1 and "number_mismatch" not in warnings:
-        left, right = _priced(a), _priced(b)
-        if left is not None and right is not None and left != right:
-            warnings.append("currency_mismatch")
-    if a.count("%") + a.count("٪") != b.count("%") + b.count("٪"):
+    if a.count("%") + a.count("٪") != b.count("%") + b.count("٪") or (
+        ("%" in a or "٪" in a)
+        and "number_mismatch" not in warnings
+        and _changed_binding(a, b, True)
+    ):
         warnings.append("percent_mismatch")
     if any(
         key(x) and key(y) and _has(a, key(x)) and not _has(b, key(y)) for x, y in terms

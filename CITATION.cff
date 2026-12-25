@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the project and the commit you evaluated."
+title: PersianBridge AI
+type: software
+authors:
+  - name: PersianBridge AI contributors
+license: MIT
+repository-code: "https://github.com/kashkolitranslations-creator/persianbridge-ai"

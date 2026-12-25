@@ -1,0 +1,35 @@
+case,error,source,target
+fee,0,Fee £125.50,هزینه ۱۲۵٫۵ پوند
+groups,0,"Total 1,500",جمع ۱٬۵۰۰
+sign,0,Change -3,تغییر −۳
+ratio,0,5% of 12,۵٪ از ۱۲
+rewrite,0,£10 and €20,۲۰ یورو و ۱۰ پوند
+tight,0,£5 €6,۶€ ۵£
+date,0,2026-12-25,۲۰۲۶/۱۲/۲۵
+code,0,Ref 001,شناسه ۰۰۱
+repeat,0,2 plus 2,۲ به علاوه ۲
+variants,0,Book,كتاب
+join,0,I go,می‌روم
+arabic,0,Page 3,صفحه ٣
+fraction,0,½ litre,½ لیتر
+spelled,0,2 rooms,دو اتاق
+dollars,0,US$10,۱۰ دلار آمریکا
+date_order,0,25/12/2026,۲۰۲۶/۱۲/۲۵
+decimal,1,Dose 0.5 mg,دوز ۵ میلی‌گرم
+minus,1,-2 degrees,۲ درجه
+extra,1,Unit 1,واحد ۱۱
+duplicate,1,Items 7 and 7,موارد ۷
+money,1,£15,۱۵ یورو
+swapped,1,£5 €6,£6 €5
+misbound,1,£10 and 20 units,۱۰ عدد و ۲۰ پوند
+percent,1,5% of 12,۱۲٪ از ۵
+lost_percent,1,5%,۵
+reversed,1,03/04/2026,۰۴/۰۳/۲۰۲۶
+term,1,Book,دفتر
+half_space,1,I go,میروم
+invisible,1,Hello,‌
+changed_fraction,1,½ litre,⅓ لیتر
+roles,1,Ali 5 and Reza 6,علی ۶ و رضا ۵
+negation,1,Do not enter,وارد شوید
+unit,1,2 kg,۲ گرم
+glyph,1,File A,پرونده B

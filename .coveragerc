@@ -1,0 +1,10 @@
+[run]
+source = .
+patch = subprocess
+[report]
+include =
+    persianbridge.py
+    audit_csv.py
+    desktop_app.py
+    search_glossary.py
+    documents.py

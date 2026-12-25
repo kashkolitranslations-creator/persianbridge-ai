@@ -2,7 +2,8 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>PersianBridge AI | پل فارسی</title>
+<title>PersianBridge AI · Offline Persian–English translation QA | بررسی ترجمه فارسی</title>
+<meta name="description" content="Check Persian and English numbers, currencies and percentages locally. ابزار رایگان کنترل کیفیت ترجمه فارسی و انگلیسی">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6f5;color:#102e37;font:17px/1.6 system-ui,sans-serif}
@@ -31,7 +32,7 @@ footer{margin-top:24px;font-size:15px}
 <label><span id="src"></span><textarea dir="auto" id="a" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
 <label><span id="dst"></span><textarea dir="auto" id="b" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
 </section>
-<nav><button id="check"></button><button id="demo"></button><button id="clear"></button></nav>
+<nav><button id="check"></button><button id="demo"></button><button id="fix" hidden></button><button id="clear"></button></nav>
 <output id="out" aria-live="polite"></output>
 <footer id="foot"></footer>
 </main>
@@ -39,15 +40,15 @@ footer{margin-top:24px;font-size:15px}
 const el=id=>document.getElementById(id);
 const copy={
 title:['Review a translation','بررسی ترجمه'],
-intro:['Compare numbers, currency symbols and percentages offline.','اعداد، نمادهای ارز و درصد را بدون اتصال به اینترنت مقایسه کنید.'],
+intro:['1. Try an example. 2. Inspect the warnings. 3. Show the correction.','۱. نمونه را باز کنید. ۲. هشدارها را بخوانید. ۳. نمونهٔ اصلاح‌شده را ببینید.'],
 src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
-demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
-foot:['Only £ € $ ﷼ and % ٪ symbols are checked. Use Python for dates and terminology. Always review meaning with a qualified translator.','فقط نمادهای £ € $ ﷼ و % ٪ بررسی می‌شوند. برای تاریخ و واژه‌نامه از پایتون استفاده کنید. بررسی معنا به مترجم متخصص نیاز دارد.'],
+fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
+foot:['Local checks only · Numbers and £ € $ ﷼ % ٪. Use Python for dates and terminology. Always review meaning with a qualified translator.','فقط نمادهای £ € $ ﷼ و % ٪ بررسی می‌شوند. برای تاریخ و واژه‌نامه از پایتون استفاده کنید. بررسی معنا به مترجم متخصص نیاز دارد.'],
 wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
 missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
-money:['Currency symbols differ.','نمادهای ارز متفاوت‌اند.'],percent:['Percentage signs differ.','نشانه‌های درصد متفاوت‌اند.'],
+money:['Currency symbols or associated amounts differ.','نماد ارز یا مبلغ مربوط به آن متفاوت است.'],percent:['Percentage signs or associated amounts differ.','نشانهٔ درصد یا مقدار آن متفاوت است.'],
 ok:['No differences found by these checks.','در این بررسی‌ها اختلافی یافت نشد.']};
-let fa=0;
+let fa=0, reviewed=false;
 const txt=id=>copy[id][fa];
 function show(keys=[]){
  el('out').className=keys.length?'warn':'';
@@ -58,31 +59,65 @@ function render(){
  document.documentElement.dir=fa?'rtl':'ltr';
  el('lang').lang=fa?'en':'fa';
  el('lang').textContent=fa?'English':'فارسی';
- for(const id of ['title','intro','src','dst','check','demo','clear','foot'])el(id).textContent=txt(id);
- show();
+ for(const id of ['title','intro','src','dst','check','demo','fix','clear','foot'])el(id).textContent=txt(id);
+ if(reviewed)check(); else show();
 }
 const latin=s=>s.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16)).replaceAll('٫','.').replaceAll('٬',',').replaceAll('−','-');
-const amounts=s=>(latin(s).match(/(?<!\d)[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/g)||[]).map(x=>{
- x=x.replaceAll(',','').replace(/^\+/,'').replace(/^(-?)\./,'$10.');
- if(x.includes('.'))x=x.replace(/0+$/,'').replace(/\.$/,'');
- return x;
-}).sort().join('|');
+const numeric=/(?<!\d)[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/g;
+function canonical(x){
+ x=x.replaceAll(',','').replace(/^\+/,'').replace(/^(-?)\./,(_,sign)=>sign+'0.');
+ return x.includes('.')?x.replace(/0+$/,'').replace(/\.$/,''):x;
+}
+function amounts(s){
+ const fractions=s.match(/[¼½¾⅐-⅞↉]/g);
+ return [...(latin(s).match(numeric)||[]).map(canonical),...(fractions||[])].sort().join('|');
+}
 const symbols=s=>(s.match(/[£€$﷼]/g)||[]).sort().join('');
+function paired(s,percent){
+ const text=latin(s);
+ const markers=percent?/[%٪]/g:/[£€$﷼]/g;
+ const parts=[...text.matchAll(numeric),...text.matchAll(markers)].sort((a,b)=>a.index-b.index);
+ const prices=[];
+ for(let i=0;i<parts.length;i++){
+  const item=parts[i];
+  if(/\d/.test(item[0]))continue;
+  const candidates=[];
+  for(const j of percent?[i-1]:[i-1,i+1]){
+   const near=parts[j];
+   if(!near||!(/\d/.test(near[0])))continue;
+   const [left,right]=j<i?[near,item]:[item,near];
+   const gap=text.slice(left.index+left[0].length,right.index);
+   if(!gap.trim())candidates.push([gap,canonical(near[0])]);
+  }
+  const tight=candidates.filter(([gap])=>!gap);
+  const matches=tight.length?tight:candidates;
+  if(matches.length!==1)return null;
+  prices.push((percent?'%':item[0])+matches[0][1]);
+ }
+ return prices.sort().join('|');
+}
+function changed(a,b,percent){
+ const x=paired(a,percent),y=paired(b,percent);
+ return x!==null&&y!==null&&x!==y;
+}
 const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
 function check(){
+ reviewed=true;
  const a=el('a').value,b=el('b').value,flags=[];
  if(blank(a))return show(['empty']);
  if(blank(b))return show(['missing']);
  if(amounts(a)!==amounts(b))flags.push('number');
- if(symbols(a)!==symbols(b))flags.push('money');
- if((a.match(/[%٪]/g)||[]).length!==(b.match(/[%٪]/g)||[]).length)flags.push('percent');
+ if(symbols(a)!==symbols(b)||(symbols(a)&&!flags.includes('number')&&changed(a,b,false)))flags.push('money');
+ if((a.match(/[%٪]/g)||[]).length!==(b.match(/[%٪]/g)||[]).length||(/[%٪]/.test(a)&&!flags.includes('number')&&changed(a,b,true)))flags.push('percent');
  show(flags);
  if(!flags.length)el('out').textContent=txt('ok');
 }
 el('check').onclick=check;
 el('lang').onclick=()=>{fa=1-fa;render()};
-el('clear').onclick=()=>{el('a').value=el('b').value='';show();el('a').focus()};
-el('demo').onclick=()=>{el('a').value='The fee is £125.50 including tax.';el('b').value='هزینه با احتساب مالیات ۱۵۲٫۵۰ € است.';check()};
-for(const id of ['a','b'])el(id).oninput=()=>show();
+function reset(){reviewed=false;el('fix').hidden=true;show()}
+el('clear').onclick=()=>{reset();el('a').value=el('b').value='';show();el('a').focus()};
+el('fix').onclick=()=>{el('b').value='هزینه با احتساب مالیات ۱۲۵٫۵۰ £ است.';el('fix').hidden=true;check();el('b').focus()};
+el('demo').onclick=()=>{el('fix').hidden=false;el('a').value='The fee is £125.50 including tax.';el('b').value='هزینه با احتساب مالیات ۱۵۲٫۵۰ € است.';check()};
+for(const id of ['a','b'])el(id).oninput=reset;
 render();
 </script></html>

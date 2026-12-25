@@ -6,7 +6,7 @@ Review Persian–English translation pairs on your device. Start with a syntheti
 
 ## Try it without installing Python
 
-Download the repository ZIP from GitHub’s Code menu and extract it. Open **review.html** in a current browser and choose **Try an example**. The source fee of £125.50 has become €152.50. Correct both errors and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
+Download the repository ZIP from GitHub’s Code menu and extract it. Open **review.html** in a current browser and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
 
 ![Offline review showing the changed amount and currency](docs/review.png)
 
@@ -40,7 +40,7 @@ Use UTF-8 CSV with unique source,target columns. Quote commas and line breaks. K
 | duplicate_target / inconsistent_target | Different sources share a target, or one source has different targets, compared with the first occurrence |
 | term_review | A selected source term occurs without its preferred equivalent |
 
-Numbers compare as unordered multisets. Swapping values between people can pass. Decimal commas, fractions, written numbers, ranges, identifiers, abbreviated dates and alternate calendars need manual review. No calendar conversion or date validation. Dollar signs are ambiguous and treated separately from USD. For multiple currencies the Python checker also compares directly adjacent, unambiguous amount pairs. Ambiguous associations may be missed. Unicode vulgar fractions are compared literally. No exchange rate conversion. Empty checks do not detect omitted clauses. Repeated translations and inflections may be legitimate.
+Numbers compare as unordered multisets. Swapping values between people can pass. Decimal commas, fractions, written numbers, ranges, identifiers, abbreviated dates and alternate calendars need manual review. For explicit date validation see the API below. No calendar conversion. Dollar signs are ambiguous and treated separately from USD. Both checkers compare nearby amounts for supported currencies and trailing percentages, preferring direct attachment over whitespace. Ambiguous associations may be missed. Unicode vulgar fractions are compared literally. No exchange rate conversion. Empty checks do not detect omitted clauses. Repeated translations and inflections may be legitimate.
 
 **Terminology.** Use `python search_glossary.py referral --domain healthcare` or supply --path with a custom english,persian,domain CSV. The starter list contains five inherited examples and 120 AI-generated entries. None has professional sign-off. For explicit preferences, make a separate source,target CSV such as `fee,هزینه` under the header and run `python audit_csv.py input.csv new.csv --terms preferred.csv`. Phrase matching is literal after normalization and case folding. No automatic enforcement of unreviewed vocabulary.
 
@@ -63,3 +63,9 @@ Use exactly one worksheet with two plain text columns or one simple Word table h
 - persianbridge.py provides normalization and pair checks. audit_csv.py tracks repeated records and writes reports. documents.py adapts file formats. desktop_app.py uses the Python core. review.html is standalone.
 - Run `python -m unittest discover -v`. Document tests skip without optional dependencies. See [developer notes](CONTRIBUTING.md).
 - Initial development introduced normalization, CSV review, lookup and Tk. **0.2.0.dev0** adds the browser, stronger numerical checks, document adapters, packaging and structured terms. Development snapshot only. No stable release implied.
+
+## Persian–English translation QA resources
+
+[Three-minute demo, date validation API, printable checklist and measured limitations](docs/VALIDATION.md) · [Report a synthetic example](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new/choose) · [Maintenance](ROADMAP.md)
+
+When using the browser, currency **words** and codes need manual review. Use Python for پوند, ریال and تومان. A matching count of currency signs can hide a wrong amount. Compare £5 €6 with £6 €5. Prefer explicit spacing around dates and unrelated numbers.

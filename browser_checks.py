@@ -17,6 +17,11 @@ def run():
         )
         page.goto(Path("review.html").resolve().as_uri())
         for a, b, expected in [
+            ("£10 €20", "£20 €10", "Currency"),
+            ("£10 €20", "۲۰€ ۱۰£", "No differences"),
+            ("½", "⅓", "Numbers"),
+            ("−.5", "-۰٫۵", "No differences"),
+            ("5% of 12", "۱۲٪ از ۵", "Percentage"),
             ("", "a", "Enter source"),
             ("yes", "\u200c", "missing"),
             ("۱۲۳", "١٢٣", "No differences"),
@@ -39,13 +44,19 @@ def run():
         assert "Currency" in page.inner_text("#out")
         page.screenshot(path="docs/review.png", full_page=True)
         page.click("#lang")
-        page.click("#check")
         assert page.get_attribute(
             "html", "dir"
         ) == "rtl" and "اعداد" in page.inner_text("#out")
         page.screenshot(path="docs/review-fa.png", full_page=True)
         page.set_viewport_size({"width": 360, "height": 740})
         assert page.evaluate("document.documentElement.scrollWidth<=360")
+        page.click("#fix")
+        assert "اختلافی یافت نشد" in page.inner_text("#out")
+        page.click("#demo")
+        page.fill("#b", "<img alt=test>")
+        assert not page.locator("#fix").is_visible()
+        page.click("#check")
+        assert not page.locator("img").count()
         page.click("#clear")
         assert (
             page.input_value("#a") == page.input_value("#b") == ""
