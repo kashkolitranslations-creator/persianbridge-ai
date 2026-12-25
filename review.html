@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>PersianBridge AI | پل فارسی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#102e37;font:17px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:5vw 4vw}
+header,label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid #176659;padding-bottom:1em;color:#16564c;font-weight:bold}
+h1{font-size:clamp(24px,4vw,36px);margin:1em 0 .25em}
+p{margin:.4em 0 1.3em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:650}
+textarea,button{font:inherit;color:inherit;background:white;border:1px solid #688087;border-radius:8px;padding:.6em 1em}
+textarea{width:100%;margin-top:8px;resize:vertical;min-height:135px;font-weight:400;line-height:1.8}
+button{cursor:pointer;min-height:48px}
+#check{background:#105e53;color:white;border-color:#105e53}
+nav{justify-content:start;margin-top:15px}
+:focus-visible{outline:3px solid #934208;outline-offset:3px}
+output{display:block;margin-top:24px;padding:18px;border-inline-start:5px solid #166657;background:#e2efeb;white-space:pre-line}
+output.warn{background:#fff1d9;border-color:#984509;color:#652e02}
+footer{margin-top:24px;font-size:15px}
+@media(max-width:650px){section{grid-template-columns:1fr}textarea{min-height:100px}}
+</style>
+<main>
+<header>PersianBridge AI <button id="lang" lang="fa">فارسی</button></header>
+<h1 id="title"></h1><p id="intro"></p>
+<section>
+<label><span id="src"></span><textarea dir="auto" id="a" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
+<label><span id="dst"></span><textarea dir="auto" id="b" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
+</section>
+<nav><button id="check"></button><button id="demo"></button><button id="clear"></button></nav>
+<output id="out" aria-live="polite"></output>
+<footer id="foot"></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const copy={
+title:['Review a translation','بررسی ترجمه'],
+intro:['Compare numbers, currency symbols and percentages offline.','اعداد، نمادهای ارز و درصد را بدون اتصال به اینترنت مقایسه کنید.'],
+src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
+demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
+foot:['Only £ € $ ﷼ and % ٪ symbols are checked. Use Python for dates and terminology. Always review meaning with a qualified translator.','فقط نمادهای £ € $ ﷼ و % ٪ بررسی می‌شوند. برای تاریخ و واژه‌نامه از پایتون استفاده کنید. بررسی معنا به مترجم متخصص نیاز دارد.'],
+wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
+missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
+money:['Currency symbols differ.','نمادهای ارز متفاوت‌اند.'],percent:['Percentage signs differ.','نشانه‌های درصد متفاوت‌اند.'],
+ok:['No differences found by these checks.','در این بررسی‌ها اختلافی یافت نشد.']};
+let fa=0;
+const txt=id=>copy[id][fa];
+function show(keys=[]){
+ el('out').className=keys.length?'warn':'';
+ el('out').textContent=keys.length?keys.map(txt).join('\n'):txt('wait');
+}
+function render(){
+ document.documentElement.lang=fa?'fa':'en';
+ document.documentElement.dir=fa?'rtl':'ltr';
+ el('lang').lang=fa?'en':'fa';
+ el('lang').textContent=fa?'English':'فارسی';
+ for(const id of ['title','intro','src','dst','check','demo','clear','foot'])el(id).textContent=txt(id);
+ show();
+}
+const latin=s=>s.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16)).replaceAll('٫','.').replaceAll('٬',',').replaceAll('−','-');
+const amounts=s=>(latin(s).match(/(?<!\d)[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/g)||[]).map(x=>{
+ x=x.replaceAll(',','').replace(/^\+/,'').replace(/^(-?)\./,'$10.');
+ if(x.includes('.'))x=x.replace(/0+$/,'').replace(/\.$/,'');
+ return x;
+}).sort().join('|');
+const symbols=s=>(s.match(/[£€$﷼]/g)||[]).sort().join('');
+const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
+function check(){
+ const a=el('a').value,b=el('b').value,flags=[];
+ if(blank(a))return show(['empty']);
+ if(blank(b))return show(['missing']);
+ if(amounts(a)!==amounts(b))flags.push('number');
+ if(symbols(a)!==symbols(b))flags.push('money');
+ if((a.match(/[%٪]/g)||[]).length!==(b.match(/[%٪]/g)||[]).length)flags.push('percent');
+ show(flags);
+ if(!flags.length)el('out').textContent=txt('ok');
+}
+el('check').onclick=check;
+el('lang').onclick=()=>{fa=1-fa;render()};
+el('clear').onclick=()=>{el('a').value=el('b').value='';show();el('a').focus()};
+el('demo').onclick=()=>{el('a').value='The fee is £125.50 including tax.';el('b').value='هزینه با احتساب مالیات ۱۵۲٫۵۰ € است.';check()};
+for(const id of ['a','b'])el(id).oninput=()=>show();
+render();
+</script></html>

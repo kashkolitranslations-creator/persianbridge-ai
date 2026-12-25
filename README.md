@@ -1,18 +1,65 @@
 # PersianBridge AI
 
-Early-stage open-source Persian–English language accessibility toolkit. No adoption metrics are claimed.
+[فارسی](README.fa.md) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
 
-## Usage
-Python 3.10+; no external dependencies. Run `python persianbridge.py 'يك كتاب'` or import `normalize` and `check_translation`. Run tests with `python -m unittest -v`.
+Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
 
-The starter glossary is illustrative, not professionally validated. Numeric QA is heuristic and does not establish translation accuracy. Do not use this toolkit as a substitute for qualified legal or medical translation. No network calls or telemetry.
+## Try it without installing Python
 
-## Roadmap
-1. Expand normalization and Unicode tests.
-2. Review and expand glossary with qualified linguists.
-3. Add document processing and configurable QA.
-4. Develop synthetic evaluation datasets and accessibility documentation.
-5. Invite community review and publish documented releases.
+Download the repository ZIP from GitHub’s Code menu and extract it. Open **review.html** in a current browser and choose **Try an example**. The source fee of £125.50 has become €152.50. Correct both errors and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
 
-## Contributions
-Submit issues or pull requests with tests and appropriately licensed data. Never include confidential client records. See LICENSE for licensing.
+![Offline review showing the changed amount and currency](docs/review.png)
+
+The browser compares missing fields, signed numbers in English, Persian or Arabic-Indic digits, four currency symbols and percentage signs. It runs locally without a server, storage API or telemetry. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
+
+## Python quick start
+
+Use Python 3.10+ in the extracted folder. The core scripts need only the standard library. On Windows try py instead of python.
+
+```sh
+python persianbridge.py "يك  كتاب"
+python search_glossary.py invoice
+python audit_csv.py examples/sample.csv report.csv
+python desktop_app.py
+```
+
+Expect یک کتاب, an unreviewed invoice entry and two flagged rows. Open the new report next to the original. Row 1 means the first record after the header. Reports contain row numbers and warning codes only. Choose a fresh output filename each time. Desktop requires Tk and a graphical session. If shaping or direction looks wrong in Tk, use the browser.
+
+For installation, create and activate a virtual environment and run `python -m pip install .`. Commands are pb-normalize, pb-search, pb-audit, pb-desktop and pb-doc. Installation may need internet. Processing is offline. The HTML page stays in the source download.
+
+## Read the flags
+
+Use UTF-8 CSV with unique source,target columns. Quote commas and line breaks. Keep row widths consistent.
+
+| Warning | What to inspect |
+|---|---|
+| empty_source / empty_target | Missing content, including invisible formatting alone |
+| number_mismatch | Signs, decimals, leading zeros, grouping and repetition |
+| date_mismatch | Three numeric components in order, separated by slash, dot or hyphen |
+| currency_mismatch / percent_mismatch | Currency or percentage marker added, changed or lost |
+| duplicate_target / inconsistent_target | Different sources share a target, or one source has different targets, compared with the first occurrence |
+| term_review | A selected source term occurs without its preferred equivalent |
+
+Numbers compare as unordered multisets. Swapping values between people can pass. Decimal commas, fractions, written numbers, ranges, identifiers, abbreviated dates and alternate calendars need manual review. No calendar conversion or date validation. Dollar signs are ambiguous and treated separately from USD. Currency markers are counted separately from amounts. No exchange rate conversion. Empty checks do not detect omitted clauses. Repeated translations and inflections may be legitimate.
+
+**Terminology.** Use `python search_glossary.py referral --domain healthcare` or supply --path with a custom english,persian,domain CSV. The starter list contains five inherited examples and 120 AI-generated entries. None has professional sign-off. For explicit preferences, make a separate source,target CSV such as `fee,هزینه` under the header and run `python audit_csv.py input.csv new.csv --terms preferred.csv`. Phrase matching is literal after normalization and case folding. No automatic enforcement of unreviewed vocabulary.
+
+## Optional documents
+
+In a Python 3.12 virtual environment run `python -m pip install -r requirements-docs.txt`. Use trusted small files only.
+
+```sh
+python documents.py pairs.xlsx excel-review.csv
+python documents.py pairs.docx word-review.csv
+python documents.py text.pdf extracted.txt
+```
+
+Use exactly one worksheet with two plain text columns or one simple Word table headed source and target. No formulas, merged cells or tracked changes. Word text outside that table is ignored. PDF output includes the actual text. Only 1–50 unencrypted pages with extractable text are accepted. Verify reading order and characters manually. Scans, complex layouts and OCR are outside scope. Input cap 5 MB, Office declared expansion cap 25 MB. These limits do not make untrusted files safe.
+
+## Development, FAQ and history
+
+- Can this certify a translation? No. Can it translate automatically? No.
+- A file already exists? Select another output path. Missing module? Check the interpreter and optional requirements. Unexpected CSV error? Export as UTF-8 comma-delimited text.
+- persianbridge.py provides normalization and pair checks. audit_csv.py tracks repeated records and writes reports. documents.py adapts file formats. desktop_app.py uses the Python core. review.html is standalone.
+- Run `python -m unittest discover -v`. Document tests skip without optional dependencies. See [developer notes](CONTRIBUTING.md).
+- Initial development introduced normalization, CSV review, lookup and Tk. **0.2.0.dev0** adds the browser, stronger numerical checks, document adapters, packaging and structured terms. Development snapshot only. No stable release implied.

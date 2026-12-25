@@ -1,6 +1,126 @@
-english,persian,domain
-appointment,وقت ملاقات,general
-interpreter,مترجم شفاهی,general
-consent,رضایت,general
-invoice,صورتحساب,business
-hearing,جلسه رسیدگی,legal
+english,persian,domain,context,ambiguity,provenance,review,license
+appointment,وقت ملاقات,general,starter example,Check sense in context,project 2c6a25e,unreviewed,MIT
+interpreter,مترجم شفاهی,general,starter example,Check sense in context,project 2c6a25e,unreviewed,MIT
+consent,رضایت,general,starter example,Check sense in context,project 2c6a25e,unreviewed,MIT
+invoice,صورتحساب,business,starter example,Check sense in context,project 2c6a25e,unreviewed,MIT
+hearing,جلسه رسیدگی,legal,starter example,Check sense in context,project 2c6a25e,unreviewed,MIT
+claimant,خواهان,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+defendant,خوانده,legal,court proceedings,Civil only. Criminal defendant differs,AI-generated original,unreviewed,MIT
+witness statement,اظهارنامه شاهد,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+court order,دستور دادگاه,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+appeal,تجدیدنظرخواهی,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+legal aid,کمک حقوقی,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+cross-examination,پرسش از شاهد طرف مقابل,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+case number,شماره پرونده,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+evidence,ادله,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+judgment,رأی دادگاه,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+adjournment,تعویق جلسه,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+settlement agreement,توافق‌نامه سازش,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+power of attorney,وکالت‌نامه,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+burden of proof,بار اثبات,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+court fee,هزینه دادرسی,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+civil claim,دعوای حقوقی,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+bail,آزادی مشروط به تضمین,legal,court proceedings,UK conditions vary. Financial security is not universal,AI-generated original,unreviewed,MIT
+witness,شاهد,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+deadline,مهلت نهایی,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+legal representative,نماینده قانونی,legal,court proceedings,Jurisdiction and procedural stage matter,AI-generated original,unreviewed,MIT
+asylum application,درخواست پناهندگی,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+refugee status,وضعیت پناهندگی,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+residence permit,اجازه اقامت,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+visa application,درخواست ویزا,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+entry clearance,مجوز ورود,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+work permit,مجوز کار,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+travel document,سند سفر,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+biometric data,داده‌های زیست‌سنجی,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+family reunion,پیوستن اعضای خانواده به یکدیگر,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+asylum seeker,پناه‌جو,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+immigration officer,مأمور مهاجرت,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+dependent child,فرزند تحت تکفل,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+country of origin,کشور مبدأ,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+supporting documents,مدارک پشتیبان,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+refusal letter,نامه رد درخواست,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+visa expiry date,تاریخ انقضای ویزا,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+right to work,حق کار,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+permanent residence,اقامت دائم,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+citizenship,تابعیت,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+border control,کنترل مرزی,immigration,UK migration correspondence,Check exact route and issuing authority,AI-generated original,unreviewed,MIT
+referral,ارجاع,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+prescription,نسخه پزشکی,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+dosage,مقدار مصرف,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+side effect,عارضه جانبی,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+allergy,حساسیت,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+blood pressure,فشار خون,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+blood test,آزمایش خون,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+discharge summary,خلاصه پرونده هنگام ترخیص,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+informed consent,رضایت آگاهانه,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+medical history,سابقه پزشکی,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+outpatient clinic,درمانگاه سرپایی,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+emergency department,بخش اورژانس,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+follow-up appointment,نوبت پیگیری,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+dialysis,دیالیز,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+vaccination,واکسیناسیون,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+infection,عفونت,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+pain relief,تسکین درد,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+waiting list,فهرست انتظار,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+diagnosis,تشخیص,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+general practitioner,پزشک عمومی,healthcare,patient communication,Confirm clinical sense and local usage,AI-generated original,unreviewed,MIT
+anxiety,اضطراب,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+panic attack,حمله وحشت‌زدگی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+depression,افسردگی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+bereavement,داغ‌دیدگی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+counselling,مشاوره,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+psychotherapy,روان‌درمانی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+psychiatrist,روان‌پزشک,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+clinical psychologist,روان‌شناس بالینی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+mental health assessment,ارزیابی سلامت روان,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+safety plan,برنامه ایمنی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+support group,گروه حمایتی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+low mood,افت خلق,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+sleep disturbance,اختلال خواب,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+intrusive thoughts,افکار مزاحم,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+coping strategy,راهکار مقابله‌ای,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+emotional distress,آشفتگی عاطفی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+crisis team,تیم مداخله در بحران,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+social isolation,انزوای اجتماعی,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+stress management,مدیریت استرس,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+grief,سوگ,mental health,support conversation,Distinguish reported symptoms from formal diagnosis,AI-generated original,unreviewed,MIT
+housing application,درخواست مسکن,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+rent arrears,بدهی معوق اجاره,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+tenancy agreement,قرارداد اجاره,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+local authority,نهاد محلی,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+social worker,مددکار اجتماعی,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+proof of address,مدرک نشانی محل سکونت,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+public transport,حمل‌ونقل عمومی,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+school admission,پذیرش در مدرسه,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+housing benefit,کمک‌هزینه مسکن,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+temporary accommodation,اسکان موقت,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+council tax,مالیات محلی,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+child protection,حمایت از کودک,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+complaints procedure,روند رسیدگی به شکایات,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+emergency contact,فرد رابط در مواقع اضطراری,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+accessibility,دسترس‌پذیری,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+care plan,برنامه مراقبت,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+home visit,مراجعه به منزل,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+application form,فرم درخواست,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+eligibility criteria,شرایط احراز,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+public library,کتابخانه عمومی,public service,local services,Official programme names may need English retained,AI-generated original,unreviewed,MIT
+purchase order,سفارش خرید,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+payment terms,شرایط پرداخت,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+due date,تاریخ سررسید,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+bank transfer,انتقال بانکی,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+account balance,مانده حساب,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+receipt,رسید,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+refund,بازپرداخت,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+discount,تخفیف,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+quotation,پیشنهاد قیمت,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+delivery date,تاریخ تحویل,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+service fee,کارمزد خدمات,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+value added tax,مالیات بر ارزش افزوده,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+net profit,سود خالص,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+gross income,درآمد ناخالص,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+exchange rate,نرخ ارز,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+instalment,قسط,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+deposit,پیش‌پرداخت,business,commercial correspondence,Advance payment only. Security deposit differs,AI-generated original,unreviewed,MIT
+outstanding balance,مانده بدهی,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+business day,روز کاری,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT
+contract renewal,تمدید قرارداد,business,commercial correspondence,Verify contract definitions and tax context,AI-generated original,unreviewed,MIT

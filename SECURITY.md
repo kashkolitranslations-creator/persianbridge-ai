@@ -1,0 +1,7 @@
+# Security and privacy
+
+Use synthetic examples in public. Never upload case files, translations, credentials or personal data. For security issues use GitHub Security → Report a vulnerability if available. If unavailable request a private reporting channel from the maintainer without disclosing technical details in public. No response deadline is promised.
+
+مشکل امنیتی را در صورت امکان از بخش خصوصی Security گزارش کنید. اگر این گزینه موجود نیست، فقط راه تماس خصوصی بخواهید. جزئیات آسیب‌پذیری یا متن واقعی را عمومی نکنید.
+
+Processing code does not send data or collect telemetry. File locations, shell arguments and browser sessions can persist in history, backups or extensions. Avoid confidential command arguments and shared or synced folders. Protect PDF output like the original. Reports disclose row positions and issue types. Use trusted files on an updated device. Document readers are not sandboxed. Size checks cannot prevent all resource exhaustion. Use small batches. Dependencies and build tools need periodic review.
