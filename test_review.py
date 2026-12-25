@@ -228,3 +228,31 @@ class Files(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit(self.src, self.out)
         self.assertFalse(self.out.exists())
+
+
+class AmountContext(unittest.TestCase):
+    def test_changed_fraction(self):
+        self.assertIn("number_mismatch", check_translation("½", "⅓"))
+
+    def test_fraction_lost(self):
+        self.assertIn("number_mismatch", check_translation("1½", "۱"))
+
+    def test_fraction_repeated(self):
+        self.assertFalse(check_translation("½ + ½", "½ و ½"))
+
+    def test_swapped_currency(self):
+        self.assertEqual(
+            check_translation("Fee £10 and deposit €20", "هزینه ۱۰ € و پیش‌پرداخت ۲۰ £"),
+            ["currency_mismatch"],
+        )
+
+    def test_reordered_currency(self):
+        self.assertFalse(check_translation("£10.50 and €20", "۲۰ یورو و ۱۰٫۵ پوند"))
+
+    def test_ambiguous_price(self):
+        self.assertFalse(check_translation("£10 €20", "۱۰ پوند و ۲۰ یورو"))
+
+    def test_multiple_prices(self):
+        self.assertIn(
+            "currency_mismatch", check_translation("£1, £2 and €3", "£1, €2 and £3")
+        )

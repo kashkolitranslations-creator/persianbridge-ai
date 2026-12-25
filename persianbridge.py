@@ -62,9 +62,48 @@ def numbers(text):
             value = value.rstrip("0").rstrip(".")
         return value
 
-    return Counter(
+    tokens = Counter(
         canonical(m[0]) for m in _AMOUNT.finditer(_DATE.sub(r"\1 \2 \3", _ascii(text)))
     )
+
+    tokens.update(c for c in text if ud.name(c, "").startswith("VULGAR FRACTION"))
+    return tokens
+
+
+def _priced(text):
+    """Pair only adjacent unambiguous currency markers and amounts."""
+    text = _ascii(text)
+    spans = sorted(
+        [
+            (m.start(), m.end(), "currency", _MONEY[m[0]])
+            for m in _CURRENCY.finditer(text)
+        ]
+        + [
+            (m.start(), m.end(), "number", next(iter(numbers(m[0]))))
+            for m in _AMOUNT.finditer(text)
+        ]
+    )
+    result = Counter()
+    for i, (start, end, kind, value) in enumerate(spans):
+        if kind != "currency":
+            continue
+        adjacent = []
+        if (
+            i
+            and spans[i - 1][2] == "number"
+            and not text[spans[i - 1][1] : start].strip()
+        ):
+            adjacent.append(spans[i - 1][3])
+        if (
+            i + 1 < len(spans)
+            and spans[i + 1][2] == "number"
+            and not text[end : spans[i + 1][0]].strip()
+        ):
+            adjacent.append(spans[i + 1][3])
+        if len(adjacent) != 1:
+            return None
+        result[value, adjacent[0]] += 1
+    return result
 
 
 def key(text):
@@ -97,6 +136,10 @@ def check_translation(source, target, *, terms=()):
 
     if money(a) != money(b):
         warnings.append("currency_mismatch")
+    elif len(money(a)) > 1 and "number_mismatch" not in warnings:
+        left, right = _priced(a), _priced(b)
+        if left is not None and right is not None and left != right:
+            warnings.append("currency_mismatch")
     if a.count("%") + a.count("٪") != b.count("%") + b.count("٪"):
         warnings.append("percent_mismatch")
     if any(
