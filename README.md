@@ -20,9 +20,9 @@ The browser checks for empty fields and differences in signed numbers, four curr
 
 ### Review a CSV in the browser
 
-Choose **Try a CSV example** to see swapped fees and deadlines flagged on four separate rows. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
+Choose **Try a CSV example** to see switched fees and deadlines, a currency reassignment alongside an amount change, and a missing percent sign. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
 
-The browser applies the same checks to each pair and shows the rows that need review. Row 1 is the first data record after the headers. **Download CSV report** saves flagged row numbers and warning codes. Text remains in the browser. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks.
+The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves flagged row numbers and warning codes. Text remains in the browser. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks.
 
 ## Python quick start
 

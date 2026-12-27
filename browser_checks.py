@@ -9,27 +9,42 @@ from playwright.sync_api import expect, sync_playwright
 def check_csv_review(page):
     page.click("#lang")
     page.click("#batch-demo")
-    assert page.inner_text("#batch-status") == "4 of 5 rows flagged."
-    records = page.locator("#batch-results li")
-    assert records.count() == 4
-    assert [records.nth(i).get_attribute("value") for i in range(4)] == [
+    assert page.inner_text("#batch-status") == "6 of 7 rows flagged."
+    records = page.locator("#batch-results > li")
+    assert records.count() == 6
+    assert [records.nth(i).get_attribute("value") for i in range(6)] == [
         "1",
         "2",
         "3",
         "4",
+        "5",
+        "6",
     ]
     assert all("Numbers" in line for line in records.all_text_contents()[:2])
-    assert all("Year-first dates" in line for line in records.all_text_contents()[2:])
+    assert all("Year-first dates" in line for line in records.all_text_contents()[2:4])
+    assert records.nth(0).locator("dd").all_text_contents() == ["£300", "£380"]
+    assert records.nth(2).locator("dd").all_text_contents() == [
+        "2027-04-08",
+        "2027-04-09",
+    ]
+    currency = records.nth(4).locator('[data-warning="currency_mismatch"]')
+    assert currency.locator("dd").all_text_contents() == ["€50", "£50"]
+    assert records.nth(5).locator("dd").all_text_contents() == [
+        "10%",
+        "No value found",
+    ]
     with page.expect_download() as file:
         page.click("#batch-download")
     assert file.value.suggested_filename == "persianbridge-review.csv"
     assert Path(file.value.path()).read_text() == (
         "row,warnings\n1,number_mismatch\n2,number_mismatch\n"
         "3,date_mismatch\n4,date_mismatch\n"
+        "5,number_mismatch;currency_mismatch\n6,percent_mismatch\n"
     )
     page.click("#lang")
     assert "ردیف" in page.inner_text("#batch-status")
     assert "تاریخ" in records.nth(2).inner_text()
+    assert records.nth(0).locator("dd").all_text_contents() == ["£۳۰۰", "£۳۸۰"]
     assert page.evaluate("document.documentElement.scrollWidth<=360")
     page.click("#lang")
 
