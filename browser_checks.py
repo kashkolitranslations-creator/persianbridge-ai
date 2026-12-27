@@ -16,24 +16,29 @@ def run():
             lambda r: external.append(r.url) if not r.url.startswith("file:") else None,
         )
         page.goto(Path("review.html").resolve().as_uri())
+        no_warnings = "No warnings from these checks."
         for a, b, expected in [
             ("£10 €20", "£20 €10", "Currency"),
-            ("£10 €20", "۲۰€ ۱۰£", "No differences"),
+            ("£10 €20", "۲۰€ ۱۰£", no_warnings),
             ("½", "⅓", "Numbers"),
-            ("−.5", "-۰٫۵", "No differences"),
+            ("−.5", "-۰٫۵", no_warnings),
             ("5% of 12", "۱۲٪ از ۵", "Percentage"),
             ("", "a", "Enter source"),
             ("yes", "\u200c", "missing"),
-            ("۱۲۳", "١٢٣", "No differences"),
+            ("۱۲۳", "١٢٣", no_warnings),
             ("5.1", "1.5", "Numbers"),
             ("£22", "€۲۲", "Currency"),
-            ("۱٬۲۳۴٫۵", "1234.50", "No differences"),
+            ("۱٬۲۳۴٫۵", "1234.50", no_warnings),
             ("5%", "۵", "Percentage"),
-            ("5%", "۵٪", "No differences"),
+            ("5%", "۵٪", no_warnings),
             ("1 1", "۱", "Numbers"),
             ("−۲", "2", "Numbers"),
-            (".50", "0.5", "No differences"),
+            (".50", "0.5", no_warnings),
             ("123", "0123", "Numbers"),
+            ("2027/04/08", "۲۰۲۷/۰۸/۰۴", "Year-first dates differ"),
+            ("2027/04/08", "٢٠٢٧-٤-٨", no_warnings),
+            ("Pay £25 by 2027/04/08.", "تا ۲۰۲۷-۴-۸ مبلغ £۳۰.", "Numbers"),
+            ("2027/04/08", "۱۴۰۶/۰۱/۱۹", "Check the format and calendar"),
         ]:
             page.fill("#a", a)
             page.fill("#b", b)
@@ -51,7 +56,7 @@ def run():
         page.set_viewport_size({"width": 360, "height": 740})
         assert page.evaluate("document.documentElement.scrollWidth<=360")
         page.click("#fix")
-        assert "اختلافی یافت نشد" in page.inner_text("#out")
+        assert "هشداری نشان ندادند" in page.inner_text("#out")
         page.click("#demo")
         page.fill("#b", "<img alt=test>")
         assert not page.locator("#fix").is_visible()
