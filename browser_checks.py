@@ -12,7 +12,12 @@ def check_csv_review(page):
     assert page.inner_text("#batch-status") == "4 of 5 rows flagged."
     records = page.locator("#batch-results li")
     assert records.count() == 4
-    assert [records.nth(i).get_attribute("value") for i in range(4)] == ["1", "2", "3", "4"]
+    assert [records.nth(i).get_attribute("value") for i in range(4)] == [
+        "1",
+        "2",
+        "3",
+        "4",
+    ]
     assert all("Numbers" in line for line in records.all_text_contents()[:2])
     assert all("Year-first dates" in line for line in records.all_text_contents()[2:])
     with page.expect_download() as file:
@@ -30,18 +35,19 @@ def check_csv_review(page):
 
     def load_csv(content, expected):
         page.set_input_files(
-            "#batch-file", {"name": "pairs.csv", "mimeType": "text/csv", "buffer": content}
+            "#batch-file",
+            {"name": "pairs.csv", "mimeType": "text/csv", "buffer": content},
         )
         expect(page.locator("#batch-status")).to_contain_text(expected)
 
     # The extra column and multiline quoted cell do not change data-row numbering.
     load_csv(
         (
-            '\ufeffid,target,source\r\n'
+            "\ufeffid,target,source\r\n"
             'a,"مبلغ ۵۰ پوند است.\r\n""تایید""","Amount, ""confirmed"": 50 pounds."\r\n'
-            'b,هزینه £۳۸۰.,Fee £300.\r\n'
-            'c,ارائه شد.,Submitted.\r\n'
-            'd,,Hearing: 2027/04/09.\r\n'
+            "b,هزینه £۳۸۰.,Fee £300.\r\n"
+            "c,ارائه شد.,Submitted.\r\n"
+            "d,,Hearing: 2027/04/09.\r\n"
         ).encode("utf-8"),
         "2 of 4 rows flagged.",
     )
@@ -64,7 +70,9 @@ def check_csv_review(page):
     assert page.input_value("#batch-file") == ""
     assert page.inner_text("#batch-status") == ""
     assert records.count() == 0 and page.locator("#batch-download").is_disabled()
-    print("PASS CSV sample, UTF-8, quoted records, validation, local report, Persian and reset")
+    print(
+        "PASS CSV sample, UTF-8, quoted records, validation, local report, Persian and reset"
+    )
 
 
 def run():
@@ -74,7 +82,11 @@ def run():
         external = []
         page.on(
             "request",
-            lambda r: external.append(r.url) if not r.url.startswith(("file:", "blob:")) else None,
+            lambda r: (
+                external.append(r.url)
+                if not r.url.startswith(("file:", "blob:"))
+                else None
+            ),
         )
         page.goto(Path("review.html").resolve().as_uri())
         feedback_url = (
