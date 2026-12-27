@@ -1,16 +1,20 @@
 # PersianBridge AI
 
+[**Try the demo**](https://kashkolitranslations-creator.github.io/persianbridge-ai/)
+
 [فارسی](README.fa.md) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
 
 Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
 
 ## Try it without installing Python
 
-Download the repository ZIP from GitHub’s Code menu and extract it. Open **review.html** in a current browser and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
+Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
+
+For offline use, download the repository ZIP from GitHub’s Code menu, extract it, and open **review.html** in your browser.
 
 ![Offline review showing the changed amount and currency](docs/review.png)
 
-The browser compares missing fields, signed numbers in English, Persian or Arabic-Indic digits, four currency symbols and percentage signs. It runs locally without a server, storage API or telemetry. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
+The browser compares missing fields, signed numbers in English, Persian or Arabic-Indic digits, four currency symbols and percentage signs. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
 
 ## Python quick start
 
