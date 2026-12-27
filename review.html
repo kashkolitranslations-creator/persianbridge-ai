@@ -35,7 +35,10 @@ footer{margin-top:24px;font-size:15px}
 </section>
 <nav><button id="check"></button><button id="demo"></button><button id="fix" hidden></button><button id="clear"></button></nav>
 <output id="out" aria-live="polite"></output>
-<footer id="foot"></footer>
+<footer>
+<span id="foot"></span><br>
+<a id="pilot-feedback" href="https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md" target="_blank" rel="noopener noreferrer"></a>
+</footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
@@ -46,6 +49,7 @@ scope:['Checks for empty fields and differences in numbers, currency symbols, pe
 src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
 fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
 foot:['Local checks only · Currency and percentage symbols £ € $ ﷼ % ٪. Check meaning and date calendars manually. Use Python for batch and terminology work.','بررسی روی دستگاه شما انجام می‌شود. نمادهای قابل بررسی £ € $ ﷼ % ٪ هستند. معنا و تقویم تاریخ‌ها را دستی بررسی کنید. برای بررسی دسته‌ای و واژه‌نامه از پایتون استفاده کنید.'],
+pilotFeedback:['Share pilot feedback on GitHub','بازخوردتان را در گیت‌هاب ثبت کنید'],
 wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
 missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
 date:['Year-first dates differ. Check the format and calendar in both texts.','تاریخ‌هایی که با سال شروع می‌شوند متفاوت‌اند. قالب و تقویم را در هر دو متن بررسی کنید.'],
@@ -64,6 +68,7 @@ function render(){
  el('lang').lang=fa?'en':'fa';
  el('lang').textContent=fa?'English':'فارسی';
  for(const id of ['title','intro','scope','src','dst','check','demo','fix','clear','foot'])el(id).textContent=txt(id);
+ el('pilot-feedback').textContent=txt('pilotFeedback');
  if(reviewed)check(); else show();
 }
 const latin=s=>s.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16)).replaceAll('٫','.').replaceAll('٬',',').replaceAll('−','-');

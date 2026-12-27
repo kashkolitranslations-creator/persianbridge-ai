@@ -1,6 +1,6 @@
 # PersianBridge AI
 
-[**Try the demo**](https://kashkolitranslations-creator.github.io/persianbridge-ai/)
+[**Try the demo**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [Share pilot feedback](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md)
 
 [فارسی](README.fa.md) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
 
@@ -9,6 +9,8 @@ Review Persian–English translation pairs on your device. Start with a syntheti
 ## Try it without installing Python
 
 Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
+
+For a second test, compare `Hearing: 2027/04/08.` with `تاریخ جلسه: ۲۰۲۷/۰۸/۰۴.`. The checker should flag the date. Change the translation date to `۲۰۲۷-۴-۸` and check again. Use the feedback link above to tell us what the demo caught or missed and whether it would fit your review process. Please use fictional text in the pilot and in public reports.
 
 For offline use, download the repository ZIP from GitHub’s Code menu, extract it, and open **review.html** in your browser.
 

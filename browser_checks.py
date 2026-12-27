@@ -16,6 +16,12 @@ def run():
             lambda r: external.append(r.url) if not r.url.startswith("file:") else None,
         )
         page.goto(Path("review.html").resolve().as_uri())
+        feedback_url = (
+            "https://github.com/kashkolitranslations-creator/persianbridge-ai"
+            "/issues/new?template=pilot-feedback.md"
+        )
+        assert page.get_attribute("#pilot-feedback", "href") == feedback_url
+        assert "Share pilot feedback" in page.inner_text("#pilot-feedback")
         no_warnings = "No warnings from these checks."
         for a, b, expected in [
             ("£10 €20", "£20 €10", "Currency"),
@@ -49,6 +55,7 @@ def run():
         assert "Currency" in page.inner_text("#out")
         page.screenshot(path="docs/review.png", full_page=True)
         page.click("#lang")
+        assert "بازخورد" in page.inner_text("#pilot-feedback")
         assert page.get_attribute(
             "html", "dir"
         ) == "rtl" and "اعداد" in page.inner_text("#out")
