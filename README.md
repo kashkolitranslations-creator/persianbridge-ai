@@ -18,6 +18,12 @@ For offline use, download the repository ZIP from GitHub’s Code menu, extract 
 
 The browser checks for empty fields and differences in signed numbers, four currency symbols, percentages and year-first dates such as `2027/04/08` or `2027-4-8`. It accepts English, Persian and Arabic-Indic digits. The date check compares values and counts. Review date order, ambiguous formats and calendar conversions manually. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
 
+### Review a CSV in the browser
+
+Choose **Try a CSV example** to see swapped fees and deadlines flagged on four separate rows. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
+
+The browser applies the same checks to each pair and shows the rows that need review. Row 1 is the first data record after the headers. **Download CSV report** saves flagged row numbers and warning codes. Text remains in the browser. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks.
+
 ## Python quick start
 
 Use Python 3.10+ in the extracted folder. The core scripts need only the standard library. On Windows try py instead of python.
