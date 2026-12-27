@@ -14,7 +14,7 @@ For offline use, download the repository ZIP from GitHub’s Code menu, extract 
 
 ![Offline review showing the changed amount and currency](docs/review.png)
 
-The browser compares missing fields, signed numbers in English, Persian or Arabic-Indic digits, four currency symbols and percentage signs. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
+The browser checks for empty fields and differences in signed numbers, four currency symbols, percentages and year-first dates such as `2027/04/08` or `2027-4-8`. It accepts English, Persian and Arabic-Indic digits. The date check compares values and counts. Review date order, ambiguous formats and calendar conversions manually. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
 
 ## Python quick start
 

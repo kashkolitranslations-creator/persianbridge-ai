@@ -42,12 +42,13 @@ const el=id=>document.getElementById(id);
 const copy={
 title:['Review a translation','بررسی ترجمه'],
 intro:['1. Try an example. 2. Inspect the warnings. 3. Show the correction.','۱. نمونه را باز کنید. ۲. هشدارها را بخوانید. ۳. نمونهٔ اصلاح‌شده را ببینید.'],
-scope:['Checks for empty fields and differences in numbers, currency symbols and percentages.','این ابزار خالی بودن کادرها و تفاوت در اعداد، نمادهای ارز و درصدها را بررسی می‌کند.'],
+scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است.'],
 src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
 fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
-foot:['Local checks only · Numbers and £ € $ ﷼ % ٪. Use Python for dates and terminology. Always review meaning with a qualified translator.','فقط نمادهای £ € $ ﷼ و % ٪ بررسی می‌شوند. برای تاریخ و واژه‌نامه از پایتون استفاده کنید. بررسی معنا به مترجم متخصص نیاز دارد.'],
+foot:['Local checks only · Currency and percentage symbols £ € $ ﷼ % ٪. Check meaning and date calendars manually. Use Python for batch and terminology work.','بررسی روی دستگاه شما انجام می‌شود. نمادهای قابل بررسی £ € $ ﷼ % ٪ هستند. معنا و تقویم تاریخ‌ها را دستی بررسی کنید. برای بررسی دسته‌ای و واژه‌نامه از پایتون استفاده کنید.'],
 wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
 missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
+date:['Year-first dates differ. Check the format and calendar in both texts.','تاریخ‌هایی که با سال شروع می‌شوند متفاوت‌اند. قالب و تقویم را در هر دو متن بررسی کنید.'],
 sourceOnly:['Only in the source','فقط در متن مبدأ'],translationOnly:['Only in the translation','فقط در ترجمه'],
 money:['Currency symbols or associated amounts differ.','نماد ارز یا مبلغ مربوط به آن متفاوت است.'],percent:['Percentage signs or associated amounts differ.','نشانهٔ درصد یا مقدار آن متفاوت است.'],
 ok:['No warnings from these checks. Please verify meaning, dates, units and who receives each payment.','این بررسی‌ها هشداری نشان ندادند. لطفاً معنا، تاریخ‌ها، واحدها و دریافت‌کنندهٔ هر پرداخت را بررسی کنید.']};
@@ -74,6 +75,16 @@ function canonical(x){
 function amounts(s){
  const fractions=s.match(/[¼½¾⅐-⅞↉]/g);
  return [...(latin(s).match(numeric)||[]).map(canonical),...(fractions||[])];
+}
+const yearFirstDate=/(?<![\p{L}\p{N}])(?<!\d[./-])(\d{4})([/-])(0?[1-9]|1[0-2])\2(0?[1-9]|[12]\d|3[01])(?![\p{L}\p{N}]|[./-]\d)/gu;
+function yearFirstDates(text){
+ const values=[];
+ const remaining=latin(text).replace(yearFirstDate,(match,year,_separator,month,day)=>{
+  if(year==='0000')return match;
+  values.push([year,month.padStart(2,'0'),day.padStart(2,'0')].join('-'));
+  return ' ';
+ });
+ return {values,remaining};
 }
 function unmatchedAmounts(values,other){
  const available=new Map();
@@ -130,8 +141,15 @@ function check(){
  const a=el('a').value,b=el('b').value,flags=[];
  if(blank(a))return show(['empty']);
  if(blank(b))return show(['missing']);
- const details=amountDetails(amounts(a),amounts(b));
+ const sourceDates=yearFirstDates(a);
+ const translationDates=yearFirstDates(b);
+ const bothHaveDates=sourceDates.values.length>0&&translationDates.values.length>0;
+ const details=amountDetails(
+  amounts(bothHaveDates?sourceDates.remaining:a),
+  amounts(bothHaveDates?translationDates.remaining:b)
+ );
  if(details.length)flags.push('number');
+ if(sourceDates.values.sort().join('|')!==translationDates.values.sort().join('|'))flags.push('date');
  if(symbols(a)!==symbols(b)||(symbols(a)&&!flags.includes('number')&&changed(a,b,false)))flags.push('money');
  if((a.match(/[%٪]/g)||[]).length!==(b.match(/[%٪]/g)||[]).length||(/[%٪]/.test(a)&&!flags.includes('number')&&changed(a,b,true)))flags.push('percent');
  show(flags,details);
