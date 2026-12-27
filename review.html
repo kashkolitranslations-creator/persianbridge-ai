@@ -20,7 +20,7 @@ button{cursor:pointer;min-height:48px}
 #check{background:#105e53;color:white;border-color:#105e53}
 nav{justify-content:start;margin-top:15px}
 :focus-visible{outline:3px solid #934208;outline-offset:3px}
-output{display:block;margin-top:24px;padding:18px;border-inline-start:5px solid #166657;background:#e2efeb;white-space:pre-line}
+output{display:block;margin-top:24px;padding:18px;border-inline-start:5px solid #166657;background:#e2efeb;white-space:pre-line;overflow-wrap:anywhere}
 output.warn{background:#fff1d9;border-color:#984509;color:#652e02}
 footer{margin-top:24px;font-size:15px}
 @media(max-width:650px){section{grid-template-columns:1fr}textarea{min-height:100px}}
@@ -48,13 +48,14 @@ fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],dem
 foot:['Local checks only · Numbers and £ € $ ﷼ % ٪. Use Python for dates and terminology. Always review meaning with a qualified translator.','فقط نمادهای £ € $ ﷼ و % ٪ بررسی می‌شوند. برای تاریخ و واژه‌نامه از پایتون استفاده کنید. بررسی معنا به مترجم متخصص نیاز دارد.'],
 wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
 missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
+sourceOnly:['Only in the source','فقط در متن مبدأ'],translationOnly:['Only in the translation','فقط در ترجمه'],
 money:['Currency symbols or associated amounts differ.','نماد ارز یا مبلغ مربوط به آن متفاوت است.'],percent:['Percentage signs or associated amounts differ.','نشانهٔ درصد یا مقدار آن متفاوت است.'],
 ok:['No warnings from these checks. Please verify meaning, dates, units and who receives each payment.','این بررسی‌ها هشداری نشان ندادند. لطفاً معنا، تاریخ‌ها، واحدها و دریافت‌کنندهٔ هر پرداخت را بررسی کنید.']};
 let fa=0, reviewed=false;
 const txt=id=>copy[id][fa];
-function show(keys=[]){
+function show(keys=[],details=[]){
  el('out').className=keys.length?'warn':'';
- el('out').textContent=keys.length?keys.map(txt).join('\n'):txt('wait');
+ el('out').textContent=keys.length?[...keys.map(txt),...details].join('\n'):txt('wait');
 }
 function render(){
  document.documentElement.lang=fa?'fa':'en';
@@ -72,7 +73,28 @@ function canonical(x){
 }
 function amounts(s){
  const fractions=s.match(/[¼½¾⅐-⅞↉]/g);
- return [...(latin(s).match(numeric)||[]).map(canonical),...(fractions||[])].sort().join('|');
+ return [...(latin(s).match(numeric)||[]).map(canonical),...(fractions||[])];
+}
+function unmatchedAmounts(values,other){
+ const available=new Map();
+ for(const value of other)available.set(value,(available.get(value)||0)+1);
+ return values.filter(value=>{
+  const count=available.get(value)||0;
+  if(!count)return true;
+  available.set(value,count-1);
+  return false;
+ });
+}
+function amountDetails(source,translation){
+ const groups=[
+  ['sourceOnly',unmatchedAmounts(source,translation)],
+  ['translationOnly',unmatchedAmounts(translation,source)]
+ ];
+ return groups.filter(([,values])=>values.length).map(([key,values])=>{
+  const list=values.join(fa?'، ':', ');
+  const display=fa?list.replaceAll('.','٫').replace(/[0-9]/g,digit=>'۰۱۲۳۴۵۶۷۸۹'[Number(digit)]):list;
+  return txt(key)+' · '+display;
+ });
 }
 const symbols=s=>(s.match(/[£€$﷼]/g)||[]).sort().join('');
 function paired(s,percent){
@@ -108,10 +130,11 @@ function check(){
  const a=el('a').value,b=el('b').value,flags=[];
  if(blank(a))return show(['empty']);
  if(blank(b))return show(['missing']);
- if(amounts(a)!==amounts(b))flags.push('number');
+ const details=amountDetails(amounts(a),amounts(b));
+ if(details.length)flags.push('number');
  if(symbols(a)!==symbols(b)||(symbols(a)&&!flags.includes('number')&&changed(a,b,false)))flags.push('money');
  if((a.match(/[%٪]/g)||[]).length!==(b.match(/[%٪]/g)||[]).length||(/[%٪]/.test(a)&&!flags.includes('number')&&changed(a,b,true)))flags.push('percent');
- show(flags);
+ show(flags,details);
  if(!flags.length)el('out').textContent=txt('ok');
 }
 el('check').onclick=check;
