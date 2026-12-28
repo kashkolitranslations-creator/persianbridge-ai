@@ -40,23 +40,47 @@ output.warn{background:#fff1d9;border-color:#984509;color:#652e02}
 button:disabled{opacity:.55;cursor:default}
 footer{margin-top:24px;font-size:15px}
 @media(max-width:650px){section{grid-template-columns:1fr}textarea{min-height:100px}}
+body{background:#f2f6f6;color:#132f39}
+main{padding:24px clamp(14px,4vw,44px) 32px;max-width:1040px}
+header{border-bottom:1px solid #bed2d0}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:750}
+.brand svg{width:36px;height:36px;flex:none}
+h1{margin:.75em 0 .15em;letter-spacing:-.025em;line-height:1.25}
+:lang(fa){letter-spacing:normal}
+a{color:#075b63;text-underline-offset:3px}
+button{font-size:.94rem;font-weight:600;padding:.56em .96em;min-height:44px}
+button:enabled:hover{box-shadow:0 0 0 2px #71aca6}
+#intro{margin-bottom:.75em}
+#offline-help{font-size:.91rem;color:#325362;margin-bottom:1em}
+section:not(.batch),.batch{background:white;border:1px solid #c9dade;border-radius:15px;padding:clamp(12px,2vw,22px);box-shadow:0 4px 12px #153d4a08}
+textarea{border-color:#738b92;background:#fafcfc;min-height:145px;padding:.65em}
+label{min-width:0}
+nav{gap:8px}
+output{margin-top:16px;border-radius:8px}
+details{margin:16px 0;color:#2a4a54}
+summary{font-weight:650;cursor:pointer}
+.batch{margin-top:22px}
+.batch input::file-selector-button{background:#e6f2f1;border:1px solid #608885;color:#154e4e;padding:10px 12px;border-radius:7px;cursor:pointer}
+footer{font-size:1rem}
+@media(max-width:520px){header{align-items:start}.header-actions{width:100%;justify-content:space-between}textarea{min-height:106px}button{font-size:.9rem}#check{flex:1 0 100%}}
 </style>
 <main>
-<header>PersianBridge AI
+<header><span class="brand" dir="ltr"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#105e53"/><path d="M7 27V14m26 13V14M7 25Q20 5 33 25M7 28h26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11" r="3" fill="#ffc66b"/></svg>PersianBridge AI</span>
 <div class="header-actions">
 <a id="offline-download" download="persianbridge-review.html" hidden></a>
 <button id="lang" lang="fa">فارسی</button>
 </div>
 </header>
 <h1 id="title"></h1><p id="intro"></p>
-<p id="scope"></p>
+
 <p id="offline-help" hidden></p>
-<section>
+<section aria-labelledby="title">
 <label><span id="src"></span><textarea dir="auto" id="a" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
 <label><span id="dst"></span><textarea dir="auto" id="b" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
 </section>
-<nav><button id="check"></button><button id="demo"></button><button id="fix" hidden></button><button id="clear"></button></nav>
+<nav><button id="check"></button><button id="demo"></button><button id="slot-demo"></button><button id="fix" hidden></button><button id="clear"></button></nav>
 <output id="out" aria-live="polite"></output>
+<details><summary id="limits"></summary><p id="scope"></p><a id="dev" href="https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/main/docs/CATALOG.md"></a></details>
 <section class="batch" aria-labelledby="batch-title">
 <h2 id="batch-title"></h2>
 <p id="batch-intro"></p>
@@ -79,9 +103,13 @@ footer{margin-top:24px;font-size:15px}
 <script>
 const el=id=>document.getElementById(id);
 const copy={
+'slot-demo':['Placeholder example','نمونهٔ متغیر'],
+limits:['What gets checked?','چه مواردی بررسی می‌شود؟'],
+dev:['Check PO and JSON files with the CLI or GitHub Action','راهنمای بررسی فایل‌های PO و JSON در خط فرمان و گیت‌هاب'],
+placeholder:['Placeholders differ. Check names, counts and argument order.','متغیرهای متن متفاوت‌اند. نام، تعداد و ترتیب آرگومان‌ها را بررسی کنید.'],
 title:['Review a translation','بررسی ترجمه'],
-intro:['1. Try an example. 2. Inspect the warnings. 3. Show the correction.','۱. نمونه را باز کنید. ۲. هشدارها را بخوانید. ۳. نمونهٔ اصلاح‌شده را ببینید.'],
-scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -. Also checks selected written currencies, units and labelled references.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است. برخی نام‌های ارز، واحدها و شماره‌های مرجع نیز بررسی می‌شوند.'],
+intro:['Compare English and Persian on this device. Start with an example or paste a pair.','متن فارسی و انگلیسی را روی همین دستگاه مقایسه کنید. یک نمونه را باز کنید یا دو متن را وارد کنید.'],
+scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -. Also compares common placeholders, written currencies, units and labelled references. Check possible order and negation changes manually.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است. برخی متغیرها، نام‌های ارز، واحدها و شماره‌های مرجع نیز بررسی می‌شوند. ترتیب اعداد و منفی بودن جمله را دستی کنترل کنید.'],
 src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
 fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
 foot:['Local checks only · Currency and percentage symbols £ € $ ﷼ % ٪. Check meaning and date calendars manually. Use Python for preferred terms and checks across rows.','بررسی روی دستگاه شما انجام می‌شود. نمادهای قابل بررسی £ € $ ﷼ % ٪ هستند. معنا و تقویم تاریخ‌ها را دستی بررسی کنید. برای بررسی واژه‌های ترجیحی و مقایسهٔ ردیف‌ها از پایتون استفاده کنید.'],
@@ -124,7 +152,7 @@ function render(){
  document.documentElement.dir=fa?'rtl':'ltr';
  el('lang').lang=fa?'en':'fa';
  el('lang').textContent=fa?'English':'فارسی';
- for(const id of ['title','intro','scope','src','dst','check','demo','fix','clear','foot'])el(id).textContent=txt(id);
+ for(const id of ['title','intro','scope','src','dst','check','demo','slot-demo','dev','limits','fix','clear','foot'])el(id).textContent=txt(id);
  el('pilot-feedback').textContent=txt('pilotFeedback');
  el('offline-download').textContent=txt('offlineDownload');
  el('offline-help').textContent=txt('offlineHelp');
@@ -283,13 +311,24 @@ function termChanges(before,after){
 const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
 // Cue presence is a review prompt, never a verdict about meaning or scope.
 function negativeCue(text){
- const match=text.match(/\b(?:not|never|cannot|without|[a-z]+n['’]t|non[- ]?refundable)\b|(?<!\p{L})(?:نیست(?:م|ی|یم|ید|ند)?|نبود(?:م|ی|یم|ید|ند)?|ندارد|ندارند|نکنید|نکن|نشود|نشد|نخواهد|بازنگردانید|نمی[‌ ]?\p{L}+|بدون|غیر[‌ ]?قابل)(?!\p{L})/iu);
+ const match=text.match(/\b(?:not|never|cannot|without|no|unable|unavailable|unsupported|passwordless|headless|[a-z]+n['’]t|non[- ]?refundable)\b|(?<!\p{L})(?:نیست(?:م|ی|یم|ید|ند)?|نبود(?:م|ی|یم|ید|ند)?|نه|خیر|نباید|ندار(?:م|ی|د|یم|ید|ند)|نشده|نشده‌اید|نبوده|نکرد(?:م|ی|یم|ید|ند|ه)?|نتوانست|ناتوانی|نکنید|نکن|نشود|نشد|نخواهد|بازنگردانید|نمی[‌ ]?\p{L}+|بدون|غیر[‌ ]?قابل)(?!\p{L})/iu);
  return match?[match[0]]:[];
 }
+function fields(s){
+ return (s.match(/\$\{[A-Za-z_]\w*\}|\{\{[A-Za-z_]\w*\}\}|(?<!\{)\{(?:[A-Za-z_]\w*|[0-9]+)\}(?!\})|%%|%\([A-Za-z_]\w*\)[sdif]|%[1-9][0-9]*\$[sdif]|%[sdif]/g)||[]).filter(t=>t!=='%%');
+}
+const positional=t=>/^%[sdif]$/.test(t);
+
 function inspectPair(a,b){
  if(blank(a))return {flags:['empty'],changes:{}};
  if(blank(b))return {flags:['missing'],changes:{}};
  const changes={};
+ const left=fields(a),right=fields(b);
+ const diff=differences(left,right);
+ if(hasDifference(diff))changes.placeholder=diff;
+ else if(left.filter(positional).join(' ')!==right.filter(positional).join(' ')){
+  changes.placeholder=[left.filter(positional),right.filter(positional)];
+ }
  const sourceDates=yearFirstDates(a);
  const translationDates=yearFirstDates(b);
  const bothHaveDates=sourceDates.values.length>0&&translationDates.values.length>0;
@@ -355,7 +394,11 @@ function inspectPair(a,b){
  const arabicLetter=/\p{Script=Arabic}/u;
  if((/[A-Za-z]/.test(a)&&arabicLetter.test(b))||(/[A-Za-z]/.test(b)&&arabicLetter.test(a))){
   const cues=[negativeCue(a),negativeCue(b)];
-  if(cues[0].length!==cues[1].length)changes.negation=cues;
+  if(cues[0].length!==cues[1].length){
+   const other=cues[0].length?b:a;
+   const equivalent=/\b(?:failed|incorrect|none|unverified|unused|unsaved|password-free)\b|(?<!\p{L})(?:خالی از|هیچ|نادرست|ناموفق|نامعتبر|نشده|نکرده|نکنند|نکنیم|نباشد|نباشید)(?!\p{L})/iu;
+   if(!equivalent.test(other))changes.negation=cues;
+  }
  }
  return {flags:Object.keys(changes),changes};
 }
@@ -373,7 +416,7 @@ function check(){
  for(const labels of groups.values()){
   el('out').append(labels.map(txt).join(' '));
   const flag=labels[0];
-  const comparison=renderValues(changes[flag]);
+  const comparison=renderValues(changes[flag],flag);
   comparison.dataset.warning=warningCodes[flag];
   comparison.setAttribute('aria-label',labels.map(txt).join(' '));
   el('out').append(comparison);
@@ -385,6 +428,12 @@ el('lang').onclick=()=>{fa=1-fa;render()};
 function reset(){reviewed=false;el('fix').hidden=true;show()}
 el('clear').onclick=()=>{reset();el('a').value=el('b').value='';show();el('a').focus()};
 el('fix').onclick=()=>{el('b').value='هزینه با احتساب مالیات ۱۲۵٫۵۰ £ است.';el('fix').hidden=true;check();el('b').focus()};
+el('slot-demo').onclick=()=>{
+ el('fix').hidden=true;
+ el('a').value='Invoice {reference} for %(customer)s';
+ el('b').value='صورت‌حساب {ref} برای %(customer)s';
+ check();
+};
 el('demo').onclick=()=>{el('fix').hidden=false;el('a').value='The fee is £125.50 including tax.';el('b').value='هزینه با احتساب مالیات ۱۵۲٫۵۰ € است.';check()};
 for(const id of ['a','b'])el(id).oninput=reset;
 const csvSizeLimit=2*1024*1024;
@@ -392,7 +441,7 @@ const csvRowLimit=2000;
 const warningCodes={
  empty:'empty_source',missing:'empty_target',number:'number_mismatch',
  date:'date_mismatch',money:'currency_mismatch',percent:'percent_mismatch',
- order:'number_order_review',negation:'negation_review',identifier:'identifier_mismatch',writtenMoney:'written_currency_mismatch',unit:'unit_mismatch'
+ placeholder:'placeholder_mismatch',order:'number_order_review',negation:'negation_review',identifier:'identifier_mismatch',writtenMoney:'written_currency_mismatch',unit:'unit_mismatch'
 };
 const csvExample=[
  'source,target',
@@ -484,7 +533,7 @@ function renderBatch(){
    const warning=document.createElement('li');
    warning.dataset.warning=warningCodes[flag];
    warning.textContent=txt(flag==='empty'?'batchSource':flag);
-   if(changes[flag])warning.append(renderValues(changes[flag]));
+   if(changes[flag])warning.append(renderValues(changes[flag],flag));
    warnings.append(warning);
   }
   item.append(warnings);
@@ -492,7 +541,7 @@ function renderBatch(){
  }
 }
 
-function renderValues([source,translation]){
+function renderValues([source,translation],flag){
  const list=document.createElement('dl');
  list.className='warning-values';
  for(const [label,values] of [['src',source],['dst',translation]]){
@@ -503,7 +552,7 @@ function renderValues([source,translation]){
   if(values.length){
    const text=document.createElement('bdi');
    text.dir=values.some(value=>/\p{Script=Arabic}/u.test(value))?'auto':'ltr';
-   text.textContent=displayValues(values);
+   text.textContent=flag==='placeholder'?values.join(' · '):displayValues(values);
    description.append(text);
   }else{
    description.textContent=txt('noValue');
