@@ -14,6 +14,12 @@ Mehdi Arami, a Persian translator, reported trying both the built-in CSV example
 
 — Mehdi Arami, Persian translator, 28 December 2026. Quoted with permission.
 
+A second translator reported trying PersianBridge and highlighted its potential for reviewing longer translations.
+
+> Having an extra tool to help identify discrepancies in numbers, dates and other important details could make the review process much easier, especially when working with larger documents.
+
+— PersianBridge pilot tester, 28 December 2026. Shared anonymously.
+
 ## Try it without installing Python
 
 Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
