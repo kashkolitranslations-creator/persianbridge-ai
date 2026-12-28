@@ -2,7 +2,9 @@
 
 import argparse
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 from audit_csv import pairs
@@ -32,7 +34,7 @@ def _leaves(node, keys=()):
         raise ValueError("Expected non-empty JSON objects with string leaves")
 
 
-def _po(text):
+def _po(text, counts, singular_only):
     import polib
 
     if "msgid " not in text or "\n" not in text or "\x00" in text:
@@ -47,12 +49,41 @@ def _po(text):
             entries = polib.pofile(str(file), encoding="utf-8")
     except (OSError, ValueError, IndexError, KeyError, AttributeError) as exc:
         raise ValueError("Cannot read PO") from exc
+    expected = re.search(
+        r"(?:^|;)\s*nplurals\s*=\s*([1-9]|10)\s*(?:;|$)",
+        entries.metadata.get("Plural-Forms", ""),
+    )
     for entry in entries:
-        if entry.translated() and not entry.obsolete and not entry.msgid_plural:
-            yield entry.msgid, entry.msgstr
+        if entry.obsolete:
+            counts["obsolete"] += 1
+            continue
+        if "fuzzy" in entry.flags:
+            counts["fuzzy"] += 1
+            continue
+        if not entry.msgid_plural:
+            if entry.translated():
+                yield entry.msgid, entry.msgstr
+            else:
+                counts["untranslated"] += 1
+            continue
+        if singular_only:
+            continue
+        forms = entry.msgstr_plural
+        if not any(v.strip() for v in forms.values()):
+            counts["untranslated"] += 1
+            continue
+        if not expected:
+            raise ValueError("Missing or unsupported plural count")
+        indices = range(int(expected.group(1)))
+        if any(i not in indices for i in forms):
+            raise ValueError("Unexpected plural index")
+        counts["plural_entries"] += 1
+        for i in indices:
+            # Compare common English source conventions without executing PO formulas.
+            yield entry.msgid if i == 0 else entry.msgid_plural, forms.get(i, "")
 
 
-def catalog_pairs(target, source=None):
+def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
     import io
 
     ext = target.suffix.lower()
@@ -68,7 +99,9 @@ def catalog_pairs(target, source=None):
     elif ext == ".csv" and source is None:
         records = pairs(io.StringIO(content, newline=""))
     elif ext == ".po" and source is None:
-        records = _po(content)
+        records = _po(
+            content, counts if counts is not None else Counter(), singular_only
+        )
     else:
         raise ValueError("Use one PO or CSV, or two JSON files")
     count = 0
@@ -81,8 +114,9 @@ def catalog_pairs(target, source=None):
 
 
 def run(target, source=None):
+    counts = Counter()
     findings = []
-    for index, (a, b) in enumerate(catalog_pairs(target, source), 1):
+    for index, (a, b) in enumerate(catalog_pairs(target, source, counts=counts), 1):
         if a is None:
             code = "extra_key"
         elif b is None:
@@ -99,6 +133,11 @@ def run(target, source=None):
     for row, code in findings[:100]:
         print(f"row {row}: {code}")
     print(f"Checked {index} pairs. Flagged {len(findings)}. Showing up to 100.")
+    if target.suffix.lower() == ".po":
+        print(
+            f"Plural entries checked: {counts['plural_entries']}. "
+            f"Skipped entries: {counts['fuzzy']} fuzzy, {counts['untranslated']} untranslated, {counts['obsolete']} obsolete."
+        )
     return int(bool(findings))
 
 

@@ -6,11 +6,11 @@ jobs:
   core:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15]
         python: ['3.10', '3.12']
         # Run both macOS interpreters sequentially on one runner.
         exclude:
-          - os: macos-latest
+          - os: macos-15
             python: '3.10'
     runs-on: ${{ matrix.os }}
     steps:
@@ -46,6 +46,12 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install ruff==0.17.8 pip-audit==2.10.1 -r requirements-docs.txt
       - run: "python -m pip install --require-hashes --only-binary=:all: -r requirements-po.txt"
+      - name: Check the actual English and Persian browser interface
+        run: node tools/check_interface.cjs
+      - name: Review a bilingual plural entry
+        uses: ./
+        with:
+          target: examples/plural.po
       - name: Check the paired JSON example using the local Action
         uses: ./
         with:

@@ -8,6 +8,10 @@ Review Persian–English translation pairs on your device. Start with a syntheti
 
 [Try a second fictional review or a two-session team pilot](docs/PILOT.md) · [Review a Word, Excel or plain XLIFF file on desktop](#optional-documents)
 
+**Start with a real example** · [Reproduce a Persian validation message defect](docs/CASE.md) · [Results dashboard](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4)
+
+The CLI now checks translated plural forms and counts skipped PO entries. Run `node tools/check_interface.cjs` to check the browser’s own English and Persian labels. See the [maintenance record](docs/MAINTAINER.md).
+
 ## For software translators and maintainers
 
 A translated notification can look fluent while replacing `{user}` with `{name}`. Use **Placeholder example** in the [browser](https://kashkolitranslations-creator.github.io/persianbridge-ai/) to see the difference, or run the checker from an active virtual environment in this repository.
@@ -20,7 +24,7 @@ pb-check examples/demo.po
 
 [Use the GitHub Action or CLI](docs/CATALOG.md) · [Reproduce the six-project comparison](docs/CATALOG_RESULTS.md) · [See the changed JSON example](examples/fa-mismatch.json)
 
-The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn from six public Persian catalogues. These are controlled tests on public files. The projects have not been counted as users. The command-line check supports translated singular PO entries, paired JSON objects and bilingual CSV. The browser supports text and CSV.
+The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn from six public Persian catalogues. These are controlled tests on public files. The projects have not been counted as users. The command-line check supports translated singular and plural PO entries, paired JSON objects and bilingual CSV. The browser supports text and CSV.
 
 ## Translator pilot feedback
 
@@ -140,7 +144,7 @@ Use exactly one worksheet with two plain text columns or one simple Word table h
 - A file already exists? Select another output path. Missing module? Check the interpreter and optional requirements. Unexpected CSV error? Export as UTF-8 comma-delimited text.
 - persianbridge.py provides normalization and pair checks. audit_csv.py tracks repeated records and writes reports. documents.py adapts file formats. desktop_app.py uses the Python core. review.html is standalone.
 - Run `python -m unittest discover -v`. Document tests skip without optional dependencies. See [developer notes](CONTRIBUTING.md).
-- Initial development introduced normalization, CSV review, lookup and Tk. **0.2.0.dev0** adds the browser, stronger numerical checks, document adapters, packaging and structured terms. Development snapshot only. No stable release implied.
+- Initial development introduced normalization, CSV review, lookup and Tk. **0.2.0** adds the browser, stronger numerical checks, document adapters, packaging and structured terms. Use the Releases page to confirm published versions.
 
 ## Persian–English translation QA resources
 

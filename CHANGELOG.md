@@ -1,6 +1,8 @@
 # Change history
 
-## Unreleased
+## 0.2.0
+- Review PO plural forms, flag missing forms in partial translations and report skipped entries. Verify the browser dictionary on every CI run.
+- Reproduce a Persian placeholder mismatch in the django-allauth validation layer with an isolated translation override.
 - Check common placeholders in Python and the bilingual browser. Add a composite GitHub Action and pb-check for paired JSON, CSV and translated singular PO entries.
 - Add a 1,000-case regression matrix, a pinned six-project comparison and an offline accessibility check. Refine negation prompts and add a dedicated software example.
 - Highlight source and translation values side by side, compare invoice IDs, and prompt for possible number-order and negation changes in browser text and CSV. See the six-row follow-up fixture and false-warning analysis.

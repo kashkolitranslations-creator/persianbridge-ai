@@ -10,7 +10,7 @@ Use Python 3.10 or newer in an active virtual environment. From a checkout, one 
 python -m pip install ".[po]"
 ```
 
-To install directly from the tested code revision with Git available, use this instead.
+To install the earlier singular-only version directly from its tested revision with Git available, use this instead.
 
 ```sh
 python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@661fee3af0ad892d2c47bbf1fb092f34b0ba6cb8"
@@ -31,9 +31,11 @@ Exit 0 means no structural findings in supported entries. Exit 1 means review fi
 
 | Input | What counts as one row |
 | --- | --- |
-| PO | A translated, non-fuzzy, non-obsolete singular entry, in file order. Blank translations and plurals are skipped. This is not a completeness check. |
+| PO | One usable singular translation or one plural form, in entry then index order. Fuzzy, fully untranslated and obsolete entries are counted separately and skipped. |
 | JSON | One path in the sorted union of both objects' leaf paths, compared by exact key. Missing and extra keys are flagged. Use nested objects with string leaves. Arrays, duplicate keys, empty objects and non-string leaves are rejected. |
 | CSV | A data row below unique headers including `source` and `target`. Quoted commas and multiline cells are supported. |
+
+**Plural review.** Use `pb-check examples/plural.po` with the current checkout. The reader uses the declared number of forms (1–10). It compares index zero to the singular source and later forms to the plural source. This convention suits the English–Persian examples but is not universal. It never executes a plural formula. Missing forms in partly translated entries are flagged. Fully blank entries are skipped. Check locale semantics manually.
 
 Use trusted UTF-8 files up to 5 MB each, 50,000 rows, 20,000 characters per field and at most 32 nested JSON object levels. Avoid sensitive file names. The browser accepts text and CSV. Use the command line for PO and paired JSON.
 
@@ -41,7 +43,7 @@ Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$
 
 ## GitHub Actions
 
-In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. Use the pinned revision and read-only permissions. This example uses a GitHub-hosted Linux runner with Python 3.12.
+In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example pins the earlier singular-only revision and uses read-only permissions. For plural checks, pin a reviewed commit containing examples/plural.po. This example uses a GitHub-hosted Linux runner with Python 3.12.
 
 ```yaml
 name: Check translations

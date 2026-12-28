@@ -23,7 +23,7 @@ def main():
         path = folder / (item["name"] + ".po")
         if hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
             raise ValueError("Unexpected snapshot for " + item["name"])
-        datasets[item["name"]] = list(catalog_pairs(path))
+        datasets[item["name"]] = list(catalog_pairs(path, singular_only=True))
     subprocess.run(
         ["node", str(ROOT / "tools/compare.cjs"), str(baseline)],
         input=json.dumps({"sets": datasets, "cases": list(cases())}).encode("utf8"),
