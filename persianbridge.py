@@ -148,7 +148,7 @@ def _has(text, term):
 # Named / indexed fields may move. Unnumbered percent arguments may not.
 _FIELD = re.compile(
     r"\$\{[A-Za-z_]\w*\}|\{\{[A-Za-z_]\w*\}\}|(?<!\{)\{(?:[A-Za-z_]\w*|[0-9]+)\}(?!\})"
-    r"|%%|%\([A-Za-z_]\w*\)[sdif]|%[1-9][0-9]*\$[sdif]|%[sdif]",
+    r"|%%|%(?:\([A-Za-z_]\w*\)|[1-9][0-9]*\$)?[-+#]*[0-9]*(?:\.[0-9]+)?[sdif]",
     re.ASCII,
 )
 
@@ -156,7 +156,9 @@ _FIELD = re.compile(
 def placeholders_match(a, b):
     def signature(text):
         tokens = [x for x in _FIELD.findall(text) if x != "%%"]
-        return Counter(tokens), [x for x in tokens if len(x) == 2 and x.startswith("%")]
+        return Counter(tokens), [
+            x for x in tokens if x.startswith("%") and "(" not in x and "$" not in x
+        ]
 
     return signature(a) == signature(b)
 

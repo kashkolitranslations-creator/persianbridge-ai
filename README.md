@@ -12,6 +12,12 @@ Review Persian–English translation pairs on your device. Start with a syntheti
 
 The CLI now checks translated plural forms and counts skipped PO entries. Run `node tools/check_interface.cjs` to check the browser’s own English and Persian labels. See the [maintenance record](docs/MAINTAINER.md).
 
+## A translation bug you can reproduce
+
+A software update can rename a field while preserving its displayed precision. [Compare six examples with Babel](docs/COMPARISON.md), including a real Persian validation error. [Try the 1,000-row dataset](data/README.md) to see which errors the browser catches and where human review is essential. The set includes 50 destination changes that the reviewer misses.
+
+[GitHub Action](https://github.com/kashkolitranslations-creator/persianbridge-check) · [Python package and installation](docs/INSTALL.md) · [Maintenance workflow](docs/MAINTAINER.md)
+
 ## For software translators and maintainers
 
 A translated notification can look fluent while replacing `{user}` with `{name}`. Use **Placeholder example** in the [browser](https://kashkolitranslations-creator.github.io/persianbridge-ai/) to see the difference, or run the checker from an active virtual environment in this repository.

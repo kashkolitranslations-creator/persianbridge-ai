@@ -1,0 +1,1001 @@
+id,expectation,category,source,target
+number-01-valid,valid,number,Registration fee: £127.35,هزینه ثبت: £۱۲۷٫۳۵
+number-01-error,error,number,Registration fee: £127.35,هزینه ثبت: £۱۳۷٫۳۵
+number-02-valid,valid,number,Refund: £254.70,بازپرداخت: £٢٥٤٫٧٠
+number-02-error,error,number,Refund: £254.70,بازپرداخت: £٢٦٤٫٧٠
+number-03-valid,valid,number,Rent: £382.05,اجاره: £382.05
+number-03-error,error,number,Rent: £382.05,اجاره: £392.05
+number-04-valid,valid,number,Outstanding balance: £509.40,مانده بدهی: £۵۰۹٫۴۰
+number-04-error,error,number,Outstanding balance: £509.40,مانده بدهی: £۵۱۹٫۴۰
+number-05-valid,valid,number,Travel allowance: £636.75,کمک‌هزینه سفر: £٦٣٦٫٧٥
+number-05-error,error,number,Travel allowance: £636.75,کمک‌هزینه سفر: £٦٤٦٫٧٥
+number-06-valid,valid,number,Deposit: £764.10,بیعانه: £764.10
+number-06-error,error,number,Deposit: £764.10,بیعانه: £774.10
+number-07-valid,valid,number,Shipping cost: £891.45,هزینه ارسال: £۸۹۱٫۴۵
+number-07-error,error,number,Shipping cost: £891.45,هزینه ارسال: £۹۰۱٫۴۵
+number-08-valid,valid,number,"Total: £1,018.80",مجموع: £١٬٠١٨٫٨٠
+number-08-error,error,number,"Total: £1,018.80",مجموع: £١٬٠٢٨٫٨٠
+number-09-valid,valid,number,"Discount: £1,146.15","تخفیف: £1,146.15"
+number-09-error,error,number,"Discount: £1,146.15","تخفیف: £1,156.15"
+number-10-valid,valid,number,"Tax: £1,273.50",مالیات: £۱٬۲۷۳٫۵۰
+number-10-error,error,number,"Tax: £1,273.50",مالیات: £۱٬۲۸۳٫۵۰
+number-11-valid,valid,number,"Registration fee: £1,400.85",هزینه ثبت: £١٬٤٠٠٫٨٥
+number-11-error,error,number,"Registration fee: £1,400.85",هزینه ثبت: £١٬٤١٠٫٨٥
+number-12-valid,valid,number,"Refund: £1,528.20","بازپرداخت: £1,528.20"
+number-12-error,error,number,"Refund: £1,528.20","بازپرداخت: £1,538.20"
+number-13-valid,valid,number,"Rent: £1,655.55",اجاره: £۱٬۶۵۵٫۵۵
+number-13-error,error,number,"Rent: £1,655.55",اجاره: £۱٬۶۶۵٫۵۵
+number-14-valid,valid,number,"Outstanding balance: £1,782.90",مانده بدهی: £١٬٧٨٢٫٩٠
+number-14-error,error,number,"Outstanding balance: £1,782.90",مانده بدهی: £١٬٧٩٢٫٩٠
+number-15-valid,valid,number,"Travel allowance: £1,910.25","کمک‌هزینه سفر: £1,910.25"
+number-15-error,error,number,"Travel allowance: £1,910.25","کمک‌هزینه سفر: £1,920.25"
+number-16-valid,valid,number,"Deposit: £2,037.60",بیعانه: £۲٬۰۳۷٫۶۰
+number-16-error,error,number,"Deposit: £2,037.60",بیعانه: £۲٬۰۴۷٫۶۰
+number-17-valid,valid,number,"Shipping cost: £2,164.95",هزینه ارسال: £٢٬١٦٤٫٩٥
+number-17-error,error,number,"Shipping cost: £2,164.95",هزینه ارسال: £٢٬١٧٤٫٩٥
+number-18-valid,valid,number,"Total: £2,292.30","مجموع: £2,292.30"
+number-18-error,error,number,"Total: £2,292.30","مجموع: £2,302.30"
+number-19-valid,valid,number,"Discount: £2,419.65",تخفیف: £۲٬۴۱۹٫۶۵
+number-19-error,error,number,"Discount: £2,419.65",تخفیف: £۲٬۴۲۹٫۶۵
+number-20-valid,valid,number,"Tax: £2,547.00",مالیات: £٢٬٥٤٧٫٠٠
+number-20-error,error,number,"Tax: £2,547.00",مالیات: £٢٬٥٥٧٫٠٠
+number-21-valid,valid,number,"Registration fee: £2,674.35","هزینه ثبت: £2,674.35"
+number-21-error,error,number,"Registration fee: £2,674.35","هزینه ثبت: £2,684.35"
+number-22-valid,valid,number,"Refund: £2,801.70",بازپرداخت: £۲٬۸۰۱٫۷۰
+number-22-error,error,number,"Refund: £2,801.70",بازپرداخت: £۲٬۸۱۱٫۷۰
+number-23-valid,valid,number,"Rent: £2,929.05",اجاره: £٢٬٩٢٩٫٠٥
+number-23-error,error,number,"Rent: £2,929.05",اجاره: £٢٬٩٣٩٫٠٥
+number-24-valid,valid,number,"Outstanding balance: £3,056.40","مانده بدهی: £3,056.40"
+number-24-error,error,number,"Outstanding balance: £3,056.40","مانده بدهی: £3,066.40"
+number-25-valid,valid,number,"Travel allowance: £3,183.75",کمک‌هزینه سفر: £۳٬۱۸۳٫۷۵
+number-25-error,error,number,"Travel allowance: £3,183.75",کمک‌هزینه سفر: £۳٬۱۹۳٫۷۵
+number-26-valid,valid,number,"Deposit: £3,311.10",بیعانه: £٣٬٣١١٫١٠
+number-26-error,error,number,"Deposit: £3,311.10",بیعانه: £٣٬٣٢١٫١٠
+number-27-valid,valid,number,"Shipping cost: £3,438.45","هزینه ارسال: £3,438.45"
+number-27-error,error,number,"Shipping cost: £3,438.45","هزینه ارسال: £3,448.45"
+number-28-valid,valid,number,"Total: £3,565.80",مجموع: £۳٬۵۶۵٫۸۰
+number-28-error,error,number,"Total: £3,565.80",مجموع: £۳٬۵۷۵٫۸۰
+number-29-valid,valid,number,"Discount: £3,693.15",تخفیف: £٣٬٦٩٣٫١٥
+number-29-error,error,number,"Discount: £3,693.15",تخفیف: £٣٬٧٠٣٫١٥
+number-30-valid,valid,number,"Tax: £3,820.50","مالیات: £3,820.50"
+number-30-error,error,number,"Tax: £3,820.50","مالیات: £3,830.50"
+number-31-valid,valid,number,"Registration fee: £3,947.85",هزینه ثبت: £۳٬۹۴۷٫۸۵
+number-31-error,error,number,"Registration fee: £3,947.85",هزینه ثبت: £۳٬۹۵۷٫۸۵
+number-32-valid,valid,number,"Refund: £4,075.20",بازپرداخت: £٤٬٠٧٥٫٢٠
+number-32-error,error,number,"Refund: £4,075.20",بازپرداخت: £٤٬٠٨٥٫٢٠
+number-33-valid,valid,number,"Rent: £4,202.55","اجاره: £4,202.55"
+number-33-error,error,number,"Rent: £4,202.55","اجاره: £4,212.55"
+number-34-valid,valid,number,"Outstanding balance: £4,329.90",مانده بدهی: £۴٬۳۲۹٫۹۰
+number-34-error,error,number,"Outstanding balance: £4,329.90",مانده بدهی: £۴٬۳۳۹٫۹۰
+number-35-valid,valid,number,"Travel allowance: £4,457.25",کمک‌هزینه سفر: £٤٬٤٥٧٫٢٥
+number-35-error,error,number,"Travel allowance: £4,457.25",کمک‌هزینه سفر: £٤٬٤٦٧٫٢٥
+number-36-valid,valid,number,"Deposit: £4,584.60","بیعانه: £4,584.60"
+number-36-error,error,number,"Deposit: £4,584.60","بیعانه: £4,594.60"
+number-37-valid,valid,number,"Shipping cost: £4,711.95",هزینه ارسال: £۴٬۷۱۱٫۹۵
+number-37-error,error,number,"Shipping cost: £4,711.95",هزینه ارسال: £۴٬۷۲۱٫۹۵
+number-38-valid,valid,number,"Total: £4,839.30",مجموع: £٤٬٨٣٩٫٣٠
+number-38-error,error,number,"Total: £4,839.30",مجموع: £٤٬٨٤٩٫٣٠
+number-39-valid,valid,number,"Discount: £4,966.65","تخفیف: £4,966.65"
+number-39-error,error,number,"Discount: £4,966.65","تخفیف: £4,976.65"
+number-40-valid,valid,number,"Tax: £5,094.00",مالیات: £۵٬۰۹۴٫۰۰
+number-40-error,error,number,"Tax: £5,094.00",مالیات: £۵٬۱۰۴٫۰۰
+number-41-valid,valid,number,"Registration fee: £5,221.35",هزینه ثبت: £٥٬٢٢١٫٣٥
+number-41-error,error,number,"Registration fee: £5,221.35",هزینه ثبت: £٥٬٢٣١٫٣٥
+number-42-valid,valid,number,"Refund: £5,348.70","بازپرداخت: £5,348.70"
+number-42-error,error,number,"Refund: £5,348.70","بازپرداخت: £5,358.70"
+number-43-valid,valid,number,"Rent: £5,476.05",اجاره: £۵٬۴۷۶٫۰۵
+number-43-error,error,number,"Rent: £5,476.05",اجاره: £۵٬۴۸۶٫۰۵
+number-44-valid,valid,number,"Outstanding balance: £5,603.40",مانده بدهی: £٥٬٦٠٣٫٤٠
+number-44-error,error,number,"Outstanding balance: £5,603.40",مانده بدهی: £٥٬٦١٣٫٤٠
+number-45-valid,valid,number,"Travel allowance: £5,730.75","کمک‌هزینه سفر: £5,730.75"
+number-45-error,error,number,"Travel allowance: £5,730.75","کمک‌هزینه سفر: £5,740.75"
+number-46-valid,valid,number,"Deposit: £5,858.10",بیعانه: £۵٬۸۵۸٫۱۰
+number-46-error,error,number,"Deposit: £5,858.10",بیعانه: £۵٬۸۶۸٫۱۰
+number-47-valid,valid,number,"Shipping cost: £5,985.45",هزینه ارسال: £٥٬٩٨٥٫٤٥
+number-47-error,error,number,"Shipping cost: £5,985.45",هزینه ارسال: £٥٬٩٩٥٫٤٥
+number-48-valid,valid,number,"Total: £6,112.80","مجموع: £6,112.80"
+number-48-error,error,number,"Total: £6,112.80","مجموع: £6,122.80"
+number-49-valid,valid,number,"Discount: £6,240.15",تخفیف: £۶٬۲۴۰٫۱۵
+number-49-error,error,number,"Discount: £6,240.15",تخفیف: £۶٬۲۵۰٫۱۵
+number-50-valid,valid,number,"Tax: £6,367.50",مالیات: £٦٬٣٦٧٫٥٠
+number-50-error,error,number,"Tax: £6,367.50",مالیات: £٦٬٣٧٧٫٥٠
+currency-01-valid,valid,currency,Registration fee: 13 euros,هزینه ثبت: ۱۳ یورو
+currency-01-error,error,currency,Registration fee: 13 euros,هزینه ثبت: ۱۳ پوند
+currency-02-valid,valid,currency,Refund: 20 pounds,بازپرداخت: ٢٠ پوند
+currency-02-error,error,currency,Refund: 20 pounds,بازپرداخت: ٢٠ یورو
+currency-03-valid,valid,currency,Rent: 27 tomans,اجاره: 27 تومان
+currency-03-error,error,currency,Rent: 27 tomans,اجاره: 27 ریال
+currency-04-valid,valid,currency,Outstanding balance: 34 Iranian rials,مانده بدهی: ۳۴ ریال
+currency-04-error,error,currency,Outstanding balance: 34 Iranian rials,مانده بدهی: ۳۴ تومان
+currency-05-valid,valid,currency,Travel allowance: 41 US dollars,کمک‌هزینه سفر: ٤١ دلار آمریکا
+currency-05-error,error,currency,Travel allowance: 41 US dollars,کمک‌هزینه سفر: ٤١ پوند
+currency-06-valid,valid,currency,Deposit: 48 euros,بیعانه: 48 یورو
+currency-06-error,error,currency,Deposit: 48 euros,بیعانه: 48 پوند
+currency-07-valid,valid,currency,Shipping cost: 55 pounds,هزینه ارسال: ۵۵ پوند
+currency-07-error,error,currency,Shipping cost: 55 pounds,هزینه ارسال: ۵۵ یورو
+currency-08-valid,valid,currency,Total: 62 tomans,مجموع: ٦٢ تومان
+currency-08-error,error,currency,Total: 62 tomans,مجموع: ٦٢ ریال
+currency-09-valid,valid,currency,Discount: 69 Iranian rials,تخفیف: 69 ریال
+currency-09-error,error,currency,Discount: 69 Iranian rials,تخفیف: 69 تومان
+currency-10-valid,valid,currency,Tax: 76 US dollars,مالیات: ۷۶ دلار آمریکا
+currency-10-error,error,currency,Tax: 76 US dollars,مالیات: ۷۶ پوند
+currency-11-valid,valid,currency,Registration fee: 83 euros,هزینه ثبت: ٨٣ یورو
+currency-11-error,error,currency,Registration fee: 83 euros,هزینه ثبت: ٨٣ پوند
+currency-12-valid,valid,currency,Refund: 90 pounds,بازپرداخت: 90 پوند
+currency-12-error,error,currency,Refund: 90 pounds,بازپرداخت: 90 یورو
+currency-13-valid,valid,currency,Rent: 97 tomans,اجاره: ۹۷ تومان
+currency-13-error,error,currency,Rent: 97 tomans,اجاره: ۹۷ ریال
+currency-14-valid,valid,currency,Outstanding balance: 104 Iranian rials,مانده بدهی: ١٠٤ ریال
+currency-14-error,error,currency,Outstanding balance: 104 Iranian rials,مانده بدهی: ١٠٤ تومان
+currency-15-valid,valid,currency,Travel allowance: 111 US dollars,کمک‌هزینه سفر: 111 دلار آمریکا
+currency-15-error,error,currency,Travel allowance: 111 US dollars,کمک‌هزینه سفر: 111 پوند
+currency-16-valid,valid,currency,Deposit: 118 euros,بیعانه: ۱۱۸ یورو
+currency-16-error,error,currency,Deposit: 118 euros,بیعانه: ۱۱۸ پوند
+currency-17-valid,valid,currency,Shipping cost: 125 pounds,هزینه ارسال: ١٢٥ پوند
+currency-17-error,error,currency,Shipping cost: 125 pounds,هزینه ارسال: ١٢٥ یورو
+currency-18-valid,valid,currency,Total: 132 tomans,مجموع: 132 تومان
+currency-18-error,error,currency,Total: 132 tomans,مجموع: 132 ریال
+currency-19-valid,valid,currency,Discount: 139 Iranian rials,تخفیف: ۱۳۹ ریال
+currency-19-error,error,currency,Discount: 139 Iranian rials,تخفیف: ۱۳۹ تومان
+currency-20-valid,valid,currency,Tax: 146 US dollars,مالیات: ١٤٦ دلار آمریکا
+currency-20-error,error,currency,Tax: 146 US dollars,مالیات: ١٤٦ پوند
+currency-21-valid,valid,currency,Registration fee: 153 euros,هزینه ثبت: 153 یورو
+currency-21-error,error,currency,Registration fee: 153 euros,هزینه ثبت: 153 پوند
+currency-22-valid,valid,currency,Refund: 160 pounds,بازپرداخت: ۱۶۰ پوند
+currency-22-error,error,currency,Refund: 160 pounds,بازپرداخت: ۱۶۰ یورو
+currency-23-valid,valid,currency,Rent: 167 tomans,اجاره: ١٦٧ تومان
+currency-23-error,error,currency,Rent: 167 tomans,اجاره: ١٦٧ ریال
+currency-24-valid,valid,currency,Outstanding balance: 174 Iranian rials,مانده بدهی: 174 ریال
+currency-24-error,error,currency,Outstanding balance: 174 Iranian rials,مانده بدهی: 174 تومان
+currency-25-valid,valid,currency,Travel allowance: 181 US dollars,کمک‌هزینه سفر: ۱۸۱ دلار آمریکا
+currency-25-error,error,currency,Travel allowance: 181 US dollars,کمک‌هزینه سفر: ۱۸۱ پوند
+currency-26-valid,valid,currency,Deposit: 188 euros,بیعانه: ١٨٨ یورو
+currency-26-error,error,currency,Deposit: 188 euros,بیعانه: ١٨٨ پوند
+currency-27-valid,valid,currency,Shipping cost: 195 pounds,هزینه ارسال: 195 پوند
+currency-27-error,error,currency,Shipping cost: 195 pounds,هزینه ارسال: 195 یورو
+currency-28-valid,valid,currency,Total: 202 tomans,مجموع: ۲۰۲ تومان
+currency-28-error,error,currency,Total: 202 tomans,مجموع: ۲۰۲ ریال
+currency-29-valid,valid,currency,Discount: 209 Iranian rials,تخفیف: ٢٠٩ ریال
+currency-29-error,error,currency,Discount: 209 Iranian rials,تخفیف: ٢٠٩ تومان
+currency-30-valid,valid,currency,Tax: 216 US dollars,مالیات: 216 دلار آمریکا
+currency-30-error,error,currency,Tax: 216 US dollars,مالیات: 216 پوند
+currency-31-valid,valid,currency,Registration fee: 223 euros,هزینه ثبت: ۲۲۳ یورو
+currency-31-error,error,currency,Registration fee: 223 euros,هزینه ثبت: ۲۲۳ پوند
+currency-32-valid,valid,currency,Refund: 230 pounds,بازپرداخت: ٢٣٠ پوند
+currency-32-error,error,currency,Refund: 230 pounds,بازپرداخت: ٢٣٠ یورو
+currency-33-valid,valid,currency,Rent: 237 tomans,اجاره: 237 تومان
+currency-33-error,error,currency,Rent: 237 tomans,اجاره: 237 ریال
+currency-34-valid,valid,currency,Outstanding balance: 244 Iranian rials,مانده بدهی: ۲۴۴ ریال
+currency-34-error,error,currency,Outstanding balance: 244 Iranian rials,مانده بدهی: ۲۴۴ تومان
+currency-35-valid,valid,currency,Travel allowance: 251 US dollars,کمک‌هزینه سفر: ٢٥١ دلار آمریکا
+currency-35-error,error,currency,Travel allowance: 251 US dollars,کمک‌هزینه سفر: ٢٥١ پوند
+currency-36-valid,valid,currency,Deposit: 258 euros,بیعانه: 258 یورو
+currency-36-error,error,currency,Deposit: 258 euros,بیعانه: 258 پوند
+currency-37-valid,valid,currency,Shipping cost: 265 pounds,هزینه ارسال: ۲۶۵ پوند
+currency-37-error,error,currency,Shipping cost: 265 pounds,هزینه ارسال: ۲۶۵ یورو
+currency-38-valid,valid,currency,Total: 272 tomans,مجموع: ٢٧٢ تومان
+currency-38-error,error,currency,Total: 272 tomans,مجموع: ٢٧٢ ریال
+currency-39-valid,valid,currency,Discount: 279 Iranian rials,تخفیف: 279 ریال
+currency-39-error,error,currency,Discount: 279 Iranian rials,تخفیف: 279 تومان
+currency-40-valid,valid,currency,Tax: 286 US dollars,مالیات: ۲۸۶ دلار آمریکا
+currency-40-error,error,currency,Tax: 286 US dollars,مالیات: ۲۸۶ پوند
+currency-41-valid,valid,currency,Registration fee: 293 euros,هزینه ثبت: ٢٩٣ یورو
+currency-41-error,error,currency,Registration fee: 293 euros,هزینه ثبت: ٢٩٣ پوند
+currency-42-valid,valid,currency,Refund: 300 pounds,بازپرداخت: 300 پوند
+currency-42-error,error,currency,Refund: 300 pounds,بازپرداخت: 300 یورو
+currency-43-valid,valid,currency,Rent: 307 tomans,اجاره: ۳۰۷ تومان
+currency-43-error,error,currency,Rent: 307 tomans,اجاره: ۳۰۷ ریال
+currency-44-valid,valid,currency,Outstanding balance: 314 Iranian rials,مانده بدهی: ٣١٤ ریال
+currency-44-error,error,currency,Outstanding balance: 314 Iranian rials,مانده بدهی: ٣١٤ تومان
+currency-45-valid,valid,currency,Travel allowance: 321 US dollars,کمک‌هزینه سفر: 321 دلار آمریکا
+currency-45-error,error,currency,Travel allowance: 321 US dollars,کمک‌هزینه سفر: 321 پوند
+currency-46-valid,valid,currency,Deposit: 328 euros,بیعانه: ۳۲۸ یورو
+currency-46-error,error,currency,Deposit: 328 euros,بیعانه: ۳۲۸ پوند
+currency-47-valid,valid,currency,Shipping cost: 335 pounds,هزینه ارسال: ٣٣٥ پوند
+currency-47-error,error,currency,Shipping cost: 335 pounds,هزینه ارسال: ٣٣٥ یورو
+currency-48-valid,valid,currency,Total: 342 tomans,مجموع: 342 تومان
+currency-48-error,error,currency,Total: 342 tomans,مجموع: 342 ریال
+currency-49-valid,valid,currency,Discount: 349 Iranian rials,تخفیف: ۳۴۹ ریال
+currency-49-error,error,currency,Discount: 349 Iranian rials,تخفیف: ۳۴۹ تومان
+currency-50-valid,valid,currency,Tax: 356 US dollars,مالیات: ٣٥٦ دلار آمریکا
+currency-50-error,error,currency,Tax: 356 US dollars,مالیات: ٣٥٦ پوند
+date-01-valid,valid,date,Start date: 2027-01-01,تاریخ آغاز: ۲۰۲۷-۰۱-۰۱
+date-01-error,error,date,Start date: 2027-01-01,تاریخ آغاز: ۲۰۲۷-۰۱-۰۲
+date-02-valid,valid,date,Expiry date: 2028-02-02,تاریخ انقضا: ٢٠٢٨/٠٢/٠٢
+date-02-error,error,date,Expiry date: 2028-02-02,تاریخ انقضا: ٢٠٢٨/٠٢/٠٣
+date-03-valid,valid,date,Hearing: 2029-03-03,جلسه رسیدگی: 2029-03-03
+date-03-error,error,date,Hearing: 2029-03-03,جلسه رسیدگی: 2029-03-04
+date-04-valid,valid,date,Collection: 2027-04-04,تحویل گرفتن: ۲۰۲۷/۰۴/۰۴
+date-04-error,error,date,Collection: 2027-04-04,تحویل گرفتن: ۲۰۲۷/۰۴/۰۵
+date-05-valid,valid,date,Interview: 2028-05-05,مصاحبه: ٢٠٢٨-٠٥-٠٥
+date-05-error,error,date,Interview: 2028-05-05,مصاحبه: ٢٠٢٨-٠٥-٠٦
+date-06-valid,valid,date,Deadline: 2029-06-06,مهلت: 2029/06/06
+date-06-error,error,date,Deadline: 2029-06-06,مهلت: 2029/06/07
+date-07-valid,valid,date,Publication: 2027-07-07,انتشار: ۲۰۲۷-۰۷-۰۷
+date-07-error,error,date,Publication: 2027-07-07,انتشار: ۲۰۲۷-۰۷-۰۸
+date-08-valid,valid,date,Arrival: 2028-08-08,ورود: ٢٠٢٨/٠٨/٠٨
+date-08-error,error,date,Arrival: 2028-08-08,ورود: ٢٠٢٨/٠٨/٠٩
+date-09-valid,valid,date,Inspection: 2029-09-09,بازرسی: 2029-09-09
+date-09-error,error,date,Inspection: 2029-09-09,بازرسی: 2029-09-10
+date-10-valid,valid,date,Payment: 2027-10-10,پرداخت: ۲۰۲۷/۱۰/۱۰
+date-10-error,error,date,Payment: 2027-10-10,پرداخت: ۲۰۲۷/۱۰/۱۱
+date-11-valid,valid,date,Start date: 2028-11-11,تاریخ آغاز: ٢٠٢٨-١١-١١
+date-11-error,error,date,Start date: 2028-11-11,تاریخ آغاز: ٢٠٢٨-١١-١٢
+date-12-valid,valid,date,Expiry date: 2029-12-12,تاریخ انقضا: 2029/12/12
+date-12-error,error,date,Expiry date: 2029-12-12,تاریخ انقضا: 2029/12/13
+date-13-valid,valid,date,Hearing: 2027-01-13,جلسه رسیدگی: ۲۰۲۷-۰۱-۱۳
+date-13-error,error,date,Hearing: 2027-01-13,جلسه رسیدگی: ۲۰۲۷-۰۱-۱۴
+date-14-valid,valid,date,Collection: 2028-02-14,تحویل گرفتن: ٢٠٢٨/٠٢/١٤
+date-14-error,error,date,Collection: 2028-02-14,تحویل گرفتن: ٢٠٢٨/٠٢/١٥
+date-15-valid,valid,date,Interview: 2029-03-15,مصاحبه: 2029-03-15
+date-15-error,error,date,Interview: 2029-03-15,مصاحبه: 2029-03-16
+date-16-valid,valid,date,Deadline: 2027-04-16,مهلت: ۲۰۲۷/۰۴/۱۶
+date-16-error,error,date,Deadline: 2027-04-16,مهلت: ۲۰۲۷/۰۴/۱۷
+date-17-valid,valid,date,Publication: 2028-05-17,انتشار: ٢٠٢٨-٠٥-١٧
+date-17-error,error,date,Publication: 2028-05-17,انتشار: ٢٠٢٨-٠٥-١٨
+date-18-valid,valid,date,Arrival: 2029-06-18,ورود: 2029/06/18
+date-18-error,error,date,Arrival: 2029-06-18,ورود: 2029/06/19
+date-19-valid,valid,date,Inspection: 2027-07-19,بازرسی: ۲۰۲۷-۰۷-۱۹
+date-19-error,error,date,Inspection: 2027-07-19,بازرسی: ۲۰۲۷-۰۷-۲۰
+date-20-valid,valid,date,Payment: 2028-08-20,پرداخت: ٢٠٢٨/٠٨/٢٠
+date-20-error,error,date,Payment: 2028-08-20,پرداخت: ٢٠٢٨/٠٨/٢١
+date-21-valid,valid,date,Start date: 2029-09-21,تاریخ آغاز: 2029-09-21
+date-21-error,error,date,Start date: 2029-09-21,تاریخ آغاز: 2029-09-22
+date-22-valid,valid,date,Expiry date: 2027-10-22,تاریخ انقضا: ۲۰۲۷/۱۰/۲۲
+date-22-error,error,date,Expiry date: 2027-10-22,تاریخ انقضا: ۲۰۲۷/۱۰/۲۳
+date-23-valid,valid,date,Hearing: 2028-11-23,جلسه رسیدگی: ٢٠٢٨-١١-٢٣
+date-23-error,error,date,Hearing: 2028-11-23,جلسه رسیدگی: ٢٠٢٨-١١-٢٤
+date-24-valid,valid,date,Collection: 2029-12-24,تحویل گرفتن: 2029/12/24
+date-24-error,error,date,Collection: 2029-12-24,تحویل گرفتن: 2029/12/25
+date-25-valid,valid,date,Interview: 2027-01-25,مصاحبه: ۲۰۲۷-۰۱-۲۵
+date-25-error,error,date,Interview: 2027-01-25,مصاحبه: ۲۰۲۷-۰۱-۲۶
+date-26-valid,valid,date,Deadline: 2028-02-26,مهلت: ٢٠٢٨/٠٢/٢٦
+date-26-error,error,date,Deadline: 2028-02-26,مهلت: ٢٠٢٨/٠٢/٢٧
+date-27-valid,valid,date,Publication: 2029-03-01,انتشار: 2029-03-01
+date-27-error,error,date,Publication: 2029-03-01,انتشار: 2029-03-02
+date-28-valid,valid,date,Arrival: 2027-04-02,ورود: ۲۰۲۷/۰۴/۰۲
+date-28-error,error,date,Arrival: 2027-04-02,ورود: ۲۰۲۷/۰۴/۰۳
+date-29-valid,valid,date,Inspection: 2028-05-03,بازرسی: ٢٠٢٨-٠٥-٠٣
+date-29-error,error,date,Inspection: 2028-05-03,بازرسی: ٢٠٢٨-٠٥-٠٤
+date-30-valid,valid,date,Payment: 2029-06-04,پرداخت: 2029/06/04
+date-30-error,error,date,Payment: 2029-06-04,پرداخت: 2029/06/05
+date-31-valid,valid,date,Start date: 2027-07-05,تاریخ آغاز: ۲۰۲۷-۰۷-۰۵
+date-31-error,error,date,Start date: 2027-07-05,تاریخ آغاز: ۲۰۲۷-۰۷-۰۶
+date-32-valid,valid,date,Expiry date: 2028-08-06,تاریخ انقضا: ٢٠٢٨/٠٨/٠٦
+date-32-error,error,date,Expiry date: 2028-08-06,تاریخ انقضا: ٢٠٢٨/٠٨/٠٧
+date-33-valid,valid,date,Hearing: 2029-09-07,جلسه رسیدگی: 2029-09-07
+date-33-error,error,date,Hearing: 2029-09-07,جلسه رسیدگی: 2029-09-08
+date-34-valid,valid,date,Collection: 2027-10-08,تحویل گرفتن: ۲۰۲۷/۱۰/۰۸
+date-34-error,error,date,Collection: 2027-10-08,تحویل گرفتن: ۲۰۲۷/۱۰/۰۹
+date-35-valid,valid,date,Interview: 2028-11-09,مصاحبه: ٢٠٢٨-١١-٠٩
+date-35-error,error,date,Interview: 2028-11-09,مصاحبه: ٢٠٢٨-١١-١٠
+date-36-valid,valid,date,Deadline: 2029-12-10,مهلت: 2029/12/10
+date-36-error,error,date,Deadline: 2029-12-10,مهلت: 2029/12/11
+date-37-valid,valid,date,Publication: 2027-01-11,انتشار: ۲۰۲۷-۰۱-۱۱
+date-37-error,error,date,Publication: 2027-01-11,انتشار: ۲۰۲۷-۰۱-۱۲
+date-38-valid,valid,date,Arrival: 2028-02-12,ورود: ٢٠٢٨/٠٢/١٢
+date-38-error,error,date,Arrival: 2028-02-12,ورود: ٢٠٢٨/٠٢/١٣
+date-39-valid,valid,date,Inspection: 2029-03-13,بازرسی: 2029-03-13
+date-39-error,error,date,Inspection: 2029-03-13,بازرسی: 2029-03-14
+date-40-valid,valid,date,Payment: 2027-04-14,پرداخت: ۲۰۲۷/۰۴/۱۴
+date-40-error,error,date,Payment: 2027-04-14,پرداخت: ۲۰۲۷/۰۴/۱۵
+date-41-valid,valid,date,Start date: 2028-05-15,تاریخ آغاز: ٢٠٢٨-٠٥-١٥
+date-41-error,error,date,Start date: 2028-05-15,تاریخ آغاز: ٢٠٢٨-٠٥-١٦
+date-42-valid,valid,date,Expiry date: 2029-06-16,تاریخ انقضا: 2029/06/16
+date-42-error,error,date,Expiry date: 2029-06-16,تاریخ انقضا: 2029/06/17
+date-43-valid,valid,date,Hearing: 2027-07-17,جلسه رسیدگی: ۲۰۲۷-۰۷-۱۷
+date-43-error,error,date,Hearing: 2027-07-17,جلسه رسیدگی: ۲۰۲۷-۰۷-۱۸
+date-44-valid,valid,date,Collection: 2028-08-18,تحویل گرفتن: ٢٠٢٨/٠٨/١٨
+date-44-error,error,date,Collection: 2028-08-18,تحویل گرفتن: ٢٠٢٨/٠٨/١٩
+date-45-valid,valid,date,Interview: 2029-09-19,مصاحبه: 2029-09-19
+date-45-error,error,date,Interview: 2029-09-19,مصاحبه: 2029-09-20
+date-46-valid,valid,date,Deadline: 2027-10-20,مهلت: ۲۰۲۷/۱۰/۲۰
+date-46-error,error,date,Deadline: 2027-10-20,مهلت: ۲۰۲۷/۱۰/۲۱
+date-47-valid,valid,date,Publication: 2028-11-21,انتشار: ٢٠٢٨-١١-٢١
+date-47-error,error,date,Publication: 2028-11-21,انتشار: ٢٠٢٨-١١-٢٢
+date-48-valid,valid,date,Arrival: 2029-12-22,ورود: 2029/12/22
+date-48-error,error,date,Arrival: 2029-12-22,ورود: 2029/12/23
+date-49-valid,valid,date,Inspection: 2027-01-23,بازرسی: ۲۰۲۷-۰۱-۲۳
+date-49-error,error,date,Inspection: 2027-01-23,بازرسی: ۲۰۲۷-۰۱-۲۴
+date-50-valid,valid,date,Payment: 2028-02-24,پرداخت: ٢٠٢٨/٠٢/٢٤
+date-50-error,error,date,Payment: 2028-02-24,پرداخت: ٢٠٢٨/٠٢/٢٥
+reference-01-valid,valid,reference,Invoice AA-13,فاکتور AA-۱۳
+reference-01-error,error,reference,Invoice AA-13,فاکتور AZ-۱۳
+reference-02-valid,valid,reference,Case BA-20,پرونده BA-٢٠
+reference-02-error,error,reference,Case BA-20,پرونده BZ-٢٠
+reference-03-valid,valid,reference,Reference CA-27,شماره مرجع CA-27
+reference-03-error,error,reference,Reference CA-27,شماره مرجع CZ-27
+reference-04-valid,valid,reference,Claim DA-34,شماره درخواست DA-۳۴
+reference-04-error,error,reference,Claim DA-34,شماره درخواست DZ-۳۴
+reference-05-valid,valid,reference,Identifier EA-41,شناسه EA-٤١
+reference-05-error,error,reference,Identifier EA-41,شناسه EZ-٤١
+reference-06-valid,valid,reference,Invoice FB-48,فاکتور FB-48
+reference-06-error,error,reference,Invoice FB-48,فاکتور FZ-48
+reference-07-valid,valid,reference,Case GB-55,پرونده GB-۵۵
+reference-07-error,error,reference,Case GB-55,پرونده GZ-۵۵
+reference-08-valid,valid,reference,Reference HB-62,شماره مرجع HB-٦٢
+reference-08-error,error,reference,Reference HB-62,شماره مرجع HZ-٦٢
+reference-09-valid,valid,reference,Claim IB-69,شماره درخواست IB-69
+reference-09-error,error,reference,Claim IB-69,شماره درخواست IZ-69
+reference-10-valid,valid,reference,Identifier JB-76,شناسه JB-۷۶
+reference-10-error,error,reference,Identifier JB-76,شناسه JZ-۷۶
+reference-11-valid,valid,reference,Invoice KC-83,فاکتور KC-٨٣
+reference-11-error,error,reference,Invoice KC-83,فاکتور KZ-٨٣
+reference-12-valid,valid,reference,Case LC-90,پرونده LC-90
+reference-12-error,error,reference,Case LC-90,پرونده LZ-90
+reference-13-valid,valid,reference,Reference MC-97,شماره مرجع MC-۹۷
+reference-13-error,error,reference,Reference MC-97,شماره مرجع MZ-۹۷
+reference-14-valid,valid,reference,Claim NC-104,شماره درخواست NC-١٠٤
+reference-14-error,error,reference,Claim NC-104,شماره درخواست NZ-١٠٤
+reference-15-valid,valid,reference,Identifier OC-111,شناسه OC-111
+reference-15-error,error,reference,Identifier OC-111,شناسه OZ-111
+reference-16-valid,valid,reference,Invoice PD-118,فاکتور PD-۱۱۸
+reference-16-error,error,reference,Invoice PD-118,فاکتور PZ-۱۱۸
+reference-17-valid,valid,reference,Case QD-125,پرونده QD-١٢٥
+reference-17-error,error,reference,Case QD-125,پرونده QZ-١٢٥
+reference-18-valid,valid,reference,Reference RD-132,شماره مرجع RD-132
+reference-18-error,error,reference,Reference RD-132,شماره مرجع RZ-132
+reference-19-valid,valid,reference,Claim SD-139,شماره درخواست SD-۱۳۹
+reference-19-error,error,reference,Claim SD-139,شماره درخواست SZ-۱۳۹
+reference-20-valid,valid,reference,Identifier TD-146,شناسه TD-١٤٦
+reference-20-error,error,reference,Identifier TD-146,شناسه TZ-١٤٦
+reference-21-valid,valid,reference,Invoice AE-153,فاکتور AE-153
+reference-21-error,error,reference,Invoice AE-153,فاکتور AZ-153
+reference-22-valid,valid,reference,Case BE-160,پرونده BE-۱۶۰
+reference-22-error,error,reference,Case BE-160,پرونده BZ-۱۶۰
+reference-23-valid,valid,reference,Reference CE-167,شماره مرجع CE-١٦٧
+reference-23-error,error,reference,Reference CE-167,شماره مرجع CZ-١٦٧
+reference-24-valid,valid,reference,Claim DE-174,شماره درخواست DE-174
+reference-24-error,error,reference,Claim DE-174,شماره درخواست DZ-174
+reference-25-valid,valid,reference,Identifier EE-181,شناسه EE-۱۸۱
+reference-25-error,error,reference,Identifier EE-181,شناسه EZ-۱۸۱
+reference-26-valid,valid,reference,Invoice FF-188,فاکتور FF-١٨٨
+reference-26-error,error,reference,Invoice FF-188,فاکتور FZ-١٨٨
+reference-27-valid,valid,reference,Case GF-195,پرونده GF-195
+reference-27-error,error,reference,Case GF-195,پرونده GZ-195
+reference-28-valid,valid,reference,Reference HF-202,شماره مرجع HF-۲۰۲
+reference-28-error,error,reference,Reference HF-202,شماره مرجع HZ-۲۰۲
+reference-29-valid,valid,reference,Claim IF-209,شماره درخواست IF-٢٠٩
+reference-29-error,error,reference,Claim IF-209,شماره درخواست IZ-٢٠٩
+reference-30-valid,valid,reference,Identifier JF-216,شناسه JF-216
+reference-30-error,error,reference,Identifier JF-216,شناسه JZ-216
+reference-31-valid,valid,reference,Invoice KG-223,فاکتور KG-۲۲۳
+reference-31-error,error,reference,Invoice KG-223,فاکتور KZ-۲۲۳
+reference-32-valid,valid,reference,Case LG-230,پرونده LG-٢٣٠
+reference-32-error,error,reference,Case LG-230,پرونده LZ-٢٣٠
+reference-33-valid,valid,reference,Reference MG-237,شماره مرجع MG-237
+reference-33-error,error,reference,Reference MG-237,شماره مرجع MZ-237
+reference-34-valid,valid,reference,Claim NG-244,شماره درخواست NG-۲۴۴
+reference-34-error,error,reference,Claim NG-244,شماره درخواست NZ-۲۴۴
+reference-35-valid,valid,reference,Identifier OG-251,شناسه OG-٢٥١
+reference-35-error,error,reference,Identifier OG-251,شناسه OZ-٢٥١
+reference-36-valid,valid,reference,Invoice PH-258,فاکتور PH-258
+reference-36-error,error,reference,Invoice PH-258,فاکتور PZ-258
+reference-37-valid,valid,reference,Case QH-265,پرونده QH-۲۶۵
+reference-37-error,error,reference,Case QH-265,پرونده QZ-۲۶۵
+reference-38-valid,valid,reference,Reference RH-272,شماره مرجع RH-٢٧٢
+reference-38-error,error,reference,Reference RH-272,شماره مرجع RZ-٢٧٢
+reference-39-valid,valid,reference,Claim SH-279,شماره درخواست SH-279
+reference-39-error,error,reference,Claim SH-279,شماره درخواست SZ-279
+reference-40-valid,valid,reference,Identifier TH-286,شناسه TH-۲۸۶
+reference-40-error,error,reference,Identifier TH-286,شناسه TZ-۲۸۶
+reference-41-valid,valid,reference,Invoice AI-293,فاکتور AI-٢٩٣
+reference-41-error,error,reference,Invoice AI-293,فاکتور AZ-٢٩٣
+reference-42-valid,valid,reference,Case BI-300,پرونده BI-300
+reference-42-error,error,reference,Case BI-300,پرونده BZ-300
+reference-43-valid,valid,reference,Reference CI-307,شماره مرجع CI-۳۰۷
+reference-43-error,error,reference,Reference CI-307,شماره مرجع CZ-۳۰۷
+reference-44-valid,valid,reference,Claim DI-314,شماره درخواست DI-٣١٤
+reference-44-error,error,reference,Claim DI-314,شماره درخواست DZ-٣١٤
+reference-45-valid,valid,reference,Identifier EI-321,شناسه EI-321
+reference-45-error,error,reference,Identifier EI-321,شناسه EZ-321
+reference-46-valid,valid,reference,Invoice FJ-328,فاکتور FJ-۳۲۸
+reference-46-error,error,reference,Invoice FJ-328,فاکتور FZ-۳۲۸
+reference-47-valid,valid,reference,Case GJ-335,پرونده GJ-٣٣٥
+reference-47-error,error,reference,Case GJ-335,پرونده GZ-٣٣٥
+reference-48-valid,valid,reference,Reference HJ-342,شماره مرجع HJ-342
+reference-48-error,error,reference,Reference HJ-342,شماره مرجع HZ-342
+reference-49-valid,valid,reference,Claim IJ-349,شماره درخواست IJ-۳۴۹
+reference-49-error,error,reference,Claim IJ-349,شماره درخواست IZ-۳۴۹
+reference-50-valid,valid,reference,Identifier JJ-356,شناسه JJ-٣٥٦
+reference-50-error,error,reference,Identifier JJ-356,شناسه JZ-٣٥٦
+unit-01-valid,valid,unit,Height: 13 metres,ارتفاع: ۱۳ متر
+unit-01-error,error,unit,Height: 13 metres,ارتفاع: ۱۳ سانتی‌متر
+unit-02-valid,valid,unit,Length: 20 cm,طول: ٢٠ سانتی‌متر
+unit-02-error,error,unit,Length: 20 cm,طول: ٢٠ میلی‌متر
+unit-03-valid,valid,unit,Distance: 27 km,مسافت: 27 کیلومتر
+unit-03-error,error,unit,Distance: 27 km,مسافت: 27 متر
+unit-04-valid,valid,unit,Mass: 34 grams,جرم: ۳۴ گرم
+unit-04-error,error,unit,Mass: 34 grams,جرم: ۳۴ کیلوگرم
+unit-05-valid,valid,unit,Width: 41 mm,عرض: ٤١ میلی‌متر
+unit-05-error,error,unit,Width: 41 mm,عرض: ٤١ متر
+unit-06-valid,valid,unit,Weight: 48 kg,وزن: 48 کیلوگرم
+unit-06-error,error,unit,Weight: 48 kg,وزن: 48 گرم
+unit-07-valid,valid,unit,Thickness: 55 mm,ضخامت: ۵۵ میلی‌متر
+unit-07-error,error,unit,Thickness: 55 mm,ضخامت: ۵۵ سانتی‌متر
+unit-08-valid,valid,unit,Depth: 62 metres,عمق: ٦٢ متر
+unit-08-error,error,unit,Depth: 62 metres,عمق: ٦٢ کیلومتر
+unit-09-valid,valid,unit,Radius: 69 cm,شعاع: 69 سانتی‌متر
+unit-09-error,error,unit,Radius: 69 cm,شعاع: 69 متر
+unit-10-valid,valid,unit,Net weight: 76 grams,وزن خالص: ۷۶ گرم
+unit-10-error,error,unit,Net weight: 76 grams,وزن خالص: ۷۶ میلی‌گرم
+unit-11-valid,valid,unit,Height: 83 metres,ارتفاع: ٨٣ متر
+unit-11-error,error,unit,Height: 83 metres,ارتفاع: ٨٣ سانتی‌متر
+unit-12-valid,valid,unit,Length: 90 cm,طول: 90 سانتی‌متر
+unit-12-error,error,unit,Length: 90 cm,طول: 90 میلی‌متر
+unit-13-valid,valid,unit,Distance: 97 km,مسافت: ۹۷ کیلومتر
+unit-13-error,error,unit,Distance: 97 km,مسافت: ۹۷ متر
+unit-14-valid,valid,unit,Mass: 104 grams,جرم: ١٠٤ گرم
+unit-14-error,error,unit,Mass: 104 grams,جرم: ١٠٤ کیلوگرم
+unit-15-valid,valid,unit,Width: 111 mm,عرض: 111 میلی‌متر
+unit-15-error,error,unit,Width: 111 mm,عرض: 111 متر
+unit-16-valid,valid,unit,Weight: 118 kg,وزن: ۱۱۸ کیلوگرم
+unit-16-error,error,unit,Weight: 118 kg,وزن: ۱۱۸ گرم
+unit-17-valid,valid,unit,Thickness: 125 mm,ضخامت: ١٢٥ میلی‌متر
+unit-17-error,error,unit,Thickness: 125 mm,ضخامت: ١٢٥ سانتی‌متر
+unit-18-valid,valid,unit,Depth: 132 metres,عمق: 132 متر
+unit-18-error,error,unit,Depth: 132 metres,عمق: 132 کیلومتر
+unit-19-valid,valid,unit,Radius: 139 cm,شعاع: ۱۳۹ سانتی‌متر
+unit-19-error,error,unit,Radius: 139 cm,شعاع: ۱۳۹ متر
+unit-20-valid,valid,unit,Net weight: 146 grams,وزن خالص: ١٤٦ گرم
+unit-20-error,error,unit,Net weight: 146 grams,وزن خالص: ١٤٦ میلی‌گرم
+unit-21-valid,valid,unit,Height: 153 metres,ارتفاع: 153 متر
+unit-21-error,error,unit,Height: 153 metres,ارتفاع: 153 سانتی‌متر
+unit-22-valid,valid,unit,Length: 160 cm,طول: ۱۶۰ سانتی‌متر
+unit-22-error,error,unit,Length: 160 cm,طول: ۱۶۰ میلی‌متر
+unit-23-valid,valid,unit,Distance: 167 km,مسافت: ١٦٧ کیلومتر
+unit-23-error,error,unit,Distance: 167 km,مسافت: ١٦٧ متر
+unit-24-valid,valid,unit,Mass: 174 grams,جرم: 174 گرم
+unit-24-error,error,unit,Mass: 174 grams,جرم: 174 کیلوگرم
+unit-25-valid,valid,unit,Width: 181 mm,عرض: ۱۸۱ میلی‌متر
+unit-25-error,error,unit,Width: 181 mm,عرض: ۱۸۱ متر
+unit-26-valid,valid,unit,Weight: 188 kg,وزن: ١٨٨ کیلوگرم
+unit-26-error,error,unit,Weight: 188 kg,وزن: ١٨٨ گرم
+unit-27-valid,valid,unit,Thickness: 195 mm,ضخامت: 195 میلی‌متر
+unit-27-error,error,unit,Thickness: 195 mm,ضخامت: 195 سانتی‌متر
+unit-28-valid,valid,unit,Depth: 202 metres,عمق: ۲۰۲ متر
+unit-28-error,error,unit,Depth: 202 metres,عمق: ۲۰۲ کیلومتر
+unit-29-valid,valid,unit,Radius: 209 cm,شعاع: ٢٠٩ سانتی‌متر
+unit-29-error,error,unit,Radius: 209 cm,شعاع: ٢٠٩ متر
+unit-30-valid,valid,unit,Net weight: 216 grams,وزن خالص: 216 گرم
+unit-30-error,error,unit,Net weight: 216 grams,وزن خالص: 216 میلی‌گرم
+unit-31-valid,valid,unit,Height: 223 metres,ارتفاع: ۲۲۳ متر
+unit-31-error,error,unit,Height: 223 metres,ارتفاع: ۲۲۳ سانتی‌متر
+unit-32-valid,valid,unit,Length: 230 cm,طول: ٢٣٠ سانتی‌متر
+unit-32-error,error,unit,Length: 230 cm,طول: ٢٣٠ میلی‌متر
+unit-33-valid,valid,unit,Distance: 237 km,مسافت: 237 کیلومتر
+unit-33-error,error,unit,Distance: 237 km,مسافت: 237 متر
+unit-34-valid,valid,unit,Mass: 244 grams,جرم: ۲۴۴ گرم
+unit-34-error,error,unit,Mass: 244 grams,جرم: ۲۴۴ کیلوگرم
+unit-35-valid,valid,unit,Width: 251 mm,عرض: ٢٥١ میلی‌متر
+unit-35-error,error,unit,Width: 251 mm,عرض: ٢٥١ متر
+unit-36-valid,valid,unit,Weight: 258 kg,وزن: 258 کیلوگرم
+unit-36-error,error,unit,Weight: 258 kg,وزن: 258 گرم
+unit-37-valid,valid,unit,Thickness: 265 mm,ضخامت: ۲۶۵ میلی‌متر
+unit-37-error,error,unit,Thickness: 265 mm,ضخامت: ۲۶۵ سانتی‌متر
+unit-38-valid,valid,unit,Depth: 272 metres,عمق: ٢٧٢ متر
+unit-38-error,error,unit,Depth: 272 metres,عمق: ٢٧٢ کیلومتر
+unit-39-valid,valid,unit,Radius: 279 cm,شعاع: 279 سانتی‌متر
+unit-39-error,error,unit,Radius: 279 cm,شعاع: 279 متر
+unit-40-valid,valid,unit,Net weight: 286 grams,وزن خالص: ۲۸۶ گرم
+unit-40-error,error,unit,Net weight: 286 grams,وزن خالص: ۲۸۶ میلی‌گرم
+unit-41-valid,valid,unit,Height: 293 metres,ارتفاع: ٢٩٣ متر
+unit-41-error,error,unit,Height: 293 metres,ارتفاع: ٢٩٣ سانتی‌متر
+unit-42-valid,valid,unit,Length: 300 cm,طول: 300 سانتی‌متر
+unit-42-error,error,unit,Length: 300 cm,طول: 300 میلی‌متر
+unit-43-valid,valid,unit,Distance: 307 km,مسافت: ۳۰۷ کیلومتر
+unit-43-error,error,unit,Distance: 307 km,مسافت: ۳۰۷ متر
+unit-44-valid,valid,unit,Mass: 314 grams,جرم: ٣١٤ گرم
+unit-44-error,error,unit,Mass: 314 grams,جرم: ٣١٤ کیلوگرم
+unit-45-valid,valid,unit,Width: 321 mm,عرض: 321 میلی‌متر
+unit-45-error,error,unit,Width: 321 mm,عرض: 321 متر
+unit-46-valid,valid,unit,Weight: 328 kg,وزن: ۳۲۸ کیلوگرم
+unit-46-error,error,unit,Weight: 328 kg,وزن: ۳۲۸ گرم
+unit-47-valid,valid,unit,Thickness: 335 mm,ضخامت: ٣٣٥ میلی‌متر
+unit-47-error,error,unit,Thickness: 335 mm,ضخامت: ٣٣٥ سانتی‌متر
+unit-48-valid,valid,unit,Depth: 342 metres,عمق: 342 متر
+unit-48-error,error,unit,Depth: 342 metres,عمق: 342 کیلومتر
+unit-49-valid,valid,unit,Radius: 349 cm,شعاع: ۳۴۹ سانتی‌متر
+unit-49-error,error,unit,Radius: 349 cm,شعاع: ۳۴۹ متر
+unit-50-valid,valid,unit,Net weight: 356 grams,وزن خالص: ٣٥٦ گرم
+unit-50-error,error,unit,Net weight: 356 grams,وزن خالص: ٣٥٦ میلی‌گرم
+field-01-valid,valid,field,Balance: %(balance).2f,مانده: %(balance).2f
+field-01-error,error,field,Balance: %(balance).2f,مانده: %(other).2f
+field-02-valid,valid,field,Interest: %(interest).2f,سود: %(interest).2f
+field-02-error,error,field,Interest: %(interest).2f,سود: %(other).2f
+field-03-valid,valid,field,Total: %(total).2f,جمع: %(total).2f
+field-03-error,error,field,Total: %(total).2f,جمع: %(other).2f
+field-04-valid,valid,field,Shipping: %(shipping).2f,هزینه ارسال: %(shipping).2f
+field-04-error,error,field,Shipping: %(shipping).2f,هزینه ارسال: %(other).2f
+field-05-valid,valid,field,Price: %(price).2f,قیمت: %(price).2f
+field-05-error,error,field,Price: %(price).2f,قیمت: %(other).2f
+field-06-valid,valid,field,Length: %(length).2f,طول: %(length).2f
+field-06-error,error,field,Length: %(length).2f,طول: %(other).2f
+field-07-valid,valid,field,Rate: %(rate).2f,نرخ: %(rate).2f
+field-07-error,error,field,Rate: %(rate).2f,نرخ: %(other).2f
+field-08-valid,valid,field,Credit: %(credit).2f,اعتبار: %(credit).2f
+field-08-error,error,field,Credit: %(credit).2f,اعتبار: %(other).2f
+field-09-valid,valid,field,Mass: %(mass).2f,جرم: %(mass).2f
+field-09-error,error,field,Mass: %(mass).2f,جرم: %(other).2f
+field-10-valid,valid,field,Fee: %(fee).2f,هزینه: %(fee).2f
+field-10-error,error,field,Fee: %(fee).2f,هزینه: %(other).2f
+field-11-valid,valid,field,Balance: %(balance)08.2f,مانده: %(balance)08.2f
+field-11-error,error,field,Balance: %(balance)08.2f,مانده: %(other)08.2f
+field-12-valid,valid,field,Interest: %(interest)08.2f,سود: %(interest)08.2f
+field-12-error,error,field,Interest: %(interest)08.2f,سود: %(other)08.2f
+field-13-valid,valid,field,Total: %(total)08.2f,جمع: %(total)08.2f
+field-13-error,error,field,Total: %(total)08.2f,جمع: %(other)08.2f
+field-14-valid,valid,field,Shipping: %(shipping)08.2f,هزینه ارسال: %(shipping)08.2f
+field-14-error,error,field,Shipping: %(shipping)08.2f,هزینه ارسال: %(other)08.2f
+field-15-valid,valid,field,Price: %(price)08.2f,قیمت: %(price)08.2f
+field-15-error,error,field,Price: %(price)08.2f,قیمت: %(other)08.2f
+field-16-valid,valid,field,Length: %(length)08.2f,طول: %(length)08.2f
+field-16-error,error,field,Length: %(length)08.2f,طول: %(other)08.2f
+field-17-valid,valid,field,Rate: %(rate)08.2f,نرخ: %(rate)08.2f
+field-17-error,error,field,Rate: %(rate)08.2f,نرخ: %(other)08.2f
+field-18-valid,valid,field,Credit: %(credit)08.2f,اعتبار: %(credit)08.2f
+field-18-error,error,field,Credit: %(credit)08.2f,اعتبار: %(other)08.2f
+field-19-valid,valid,field,Mass: %(mass)08.2f,جرم: %(mass)08.2f
+field-19-error,error,field,Mass: %(mass)08.2f,جرم: %(other)08.2f
+field-20-valid,valid,field,Fee: %(fee)08.2f,هزینه: %(fee)08.2f
+field-20-error,error,field,Fee: %(fee)08.2f,هزینه: %(other)08.2f
+field-21-valid,valid,field,Balance: %(balance).3f,مانده: %(balance).3f
+field-21-error,error,field,Balance: %(balance).3f,مانده: %(other).3f
+field-22-valid,valid,field,Interest: %(interest).3f,سود: %(interest).3f
+field-22-error,error,field,Interest: %(interest).3f,سود: %(other).3f
+field-23-valid,valid,field,Total: %(total).3f,جمع: %(total).3f
+field-23-error,error,field,Total: %(total).3f,جمع: %(other).3f
+field-24-valid,valid,field,Shipping: %(shipping).3f,هزینه ارسال: %(shipping).3f
+field-24-error,error,field,Shipping: %(shipping).3f,هزینه ارسال: %(other).3f
+field-25-valid,valid,field,Price: %(price).3f,قیمت: %(price).3f
+field-25-error,error,field,Price: %(price).3f,قیمت: %(other).3f
+field-26-valid,valid,field,Length: %(length).3f,طول: %(length).3f
+field-26-error,error,field,Length: %(length).3f,طول: %(other).3f
+field-27-valid,valid,field,Rate: %(rate).3f,نرخ: %(rate).3f
+field-27-error,error,field,Rate: %(rate).3f,نرخ: %(other).3f
+field-28-valid,valid,field,Credit: %(credit).3f,اعتبار: %(credit).3f
+field-28-error,error,field,Credit: %(credit).3f,اعتبار: %(other).3f
+field-29-valid,valid,field,Mass: %(mass).3f,جرم: %(mass).3f
+field-29-error,error,field,Mass: %(mass).3f,جرم: %(other).3f
+field-30-valid,valid,field,Fee: %(fee).3f,هزینه: %(fee).3f
+field-30-error,error,field,Fee: %(fee).3f,هزینه: %(other).3f
+field-31-valid,valid,field,Balance: %(balance)+.1f,مانده: %(balance)+.1f
+field-31-error,error,field,Balance: %(balance)+.1f,مانده: %(other)+.1f
+field-32-valid,valid,field,Interest: %(interest)+.1f,سود: %(interest)+.1f
+field-32-error,error,field,Interest: %(interest)+.1f,سود: %(other)+.1f
+field-33-valid,valid,field,Total: %(total)+.1f,جمع: %(total)+.1f
+field-33-error,error,field,Total: %(total)+.1f,جمع: %(other)+.1f
+field-34-valid,valid,field,Shipping: %(shipping)+.1f,هزینه ارسال: %(shipping)+.1f
+field-34-error,error,field,Shipping: %(shipping)+.1f,هزینه ارسال: %(other)+.1f
+field-35-valid,valid,field,Price: %(price)+.1f,قیمت: %(price)+.1f
+field-35-error,error,field,Price: %(price)+.1f,قیمت: %(other)+.1f
+field-36-valid,valid,field,Length: %(length)+.1f,طول: %(length)+.1f
+field-36-error,error,field,Length: %(length)+.1f,طول: %(other)+.1f
+field-37-valid,valid,field,Rate: %(rate)+.1f,نرخ: %(rate)+.1f
+field-37-error,error,field,Rate: %(rate)+.1f,نرخ: %(other)+.1f
+field-38-valid,valid,field,Credit: %(credit)+.1f,اعتبار: %(credit)+.1f
+field-38-error,error,field,Credit: %(credit)+.1f,اعتبار: %(other)+.1f
+field-39-valid,valid,field,Mass: %(mass)+.1f,جرم: %(mass)+.1f
+field-39-error,error,field,Mass: %(mass)+.1f,جرم: %(other)+.1f
+field-40-valid,valid,field,Fee: %(fee)+.1f,هزینه: %(fee)+.1f
+field-40-error,error,field,Fee: %(fee)+.1f,هزینه: %(other)+.1f
+field-41-valid,valid,field,Balance: %(balance)04d,مانده: %(balance)04d
+field-41-error,error,field,Balance: %(balance)04d,مانده: %(other)04d
+field-42-valid,valid,field,Interest: %(interest)04d,سود: %(interest)04d
+field-42-error,error,field,Interest: %(interest)04d,سود: %(other)04d
+field-43-valid,valid,field,Total: %(total)04d,جمع: %(total)04d
+field-43-error,error,field,Total: %(total)04d,جمع: %(other)04d
+field-44-valid,valid,field,Shipping: %(shipping)04d,هزینه ارسال: %(shipping)04d
+field-44-error,error,field,Shipping: %(shipping)04d,هزینه ارسال: %(other)04d
+field-45-valid,valid,field,Price: %(price)04d,قیمت: %(price)04d
+field-45-error,error,field,Price: %(price)04d,قیمت: %(other)04d
+field-46-valid,valid,field,Length: %(length)04d,طول: %(length)04d
+field-46-error,error,field,Length: %(length)04d,طول: %(other)04d
+field-47-valid,valid,field,Rate: %(rate)04d,نرخ: %(rate)04d
+field-47-error,error,field,Rate: %(rate)04d,نرخ: %(other)04d
+field-48-valid,valid,field,Credit: %(credit)04d,اعتبار: %(credit)04d
+field-48-error,error,field,Credit: %(credit)04d,اعتبار: %(other)04d
+field-49-valid,valid,field,Mass: %(mass)04d,جرم: %(mass)04d
+field-49-error,error,field,Mass: %(mass)04d,جرم: %(other)04d
+field-50-valid,valid,field,Fee: %(fee)04d,هزینه: %(fee)04d
+field-50-error,error,field,Fee: %(fee)04d,هزینه: %(other)04d
+weekday-01-valid,valid,weekday,Meeting: Monday,جلسه: دوشنبه
+weekday-01-error,error,weekday,Meeting: Monday,جلسه: چهارشنبه
+weekday-02-valid,valid,weekday,Departure: Tuesday,حرکت: سه‌شنبه
+weekday-02-error,error,weekday,Departure: Tuesday,حرکت: پنج‌شنبه
+weekday-03-valid,valid,weekday,Class: Wednesday,کلاس: چهارشنبه
+weekday-03-error,error,weekday,Class: Wednesday,کلاس: جمعه
+weekday-04-valid,valid,weekday,Delivery: Thursday,تحویل: پنج‌شنبه
+weekday-04-error,error,weekday,Delivery: Thursday,تحویل: شنبه
+weekday-05-valid,valid,weekday,Registration: Friday,ثبت نام: جمعه
+weekday-05-error,error,weekday,Registration: Friday,ثبت نام: یکشنبه
+weekday-06-valid,valid,weekday,Return: Saturday,بازگشت: شنبه
+weekday-06-error,error,weekday,Return: Saturday,بازگشت: دوشنبه
+weekday-07-valid,valid,weekday,Rehearsal: Sunday,تمرین: یکشنبه
+weekday-07-error,error,weekday,Rehearsal: Sunday,تمرین: سه‌شنبه
+weekday-08-valid,valid,weekday,Appointment: Monday,قرار ملاقات: دوشنبه
+weekday-08-error,error,weekday,Appointment: Monday,قرار ملاقات: چهارشنبه
+weekday-09-valid,valid,weekday,Visit: Tuesday,بازدید: سه‌شنبه
+weekday-09-error,error,weekday,Visit: Tuesday,بازدید: پنج‌شنبه
+weekday-10-valid,valid,weekday,Exam: Wednesday,آزمون: چهارشنبه
+weekday-10-error,error,weekday,Exam: Wednesday,آزمون: جمعه
+weekday-11-valid,valid,weekday,Meeting: Thursday,جلسه: پنج‌شنبه
+weekday-11-error,error,weekday,Meeting: Thursday,جلسه: شنبه
+weekday-12-valid,valid,weekday,Departure: Friday,حرکت: جمعه
+weekday-12-error,error,weekday,Departure: Friday,حرکت: یکشنبه
+weekday-13-valid,valid,weekday,Class: Saturday,کلاس: شنبه
+weekday-13-error,error,weekday,Class: Saturday,کلاس: دوشنبه
+weekday-14-valid,valid,weekday,Delivery: Sunday,تحویل: یکشنبه
+weekday-14-error,error,weekday,Delivery: Sunday,تحویل: سه‌شنبه
+weekday-15-valid,valid,weekday,Registration: Monday,ثبت نام: دوشنبه
+weekday-15-error,error,weekday,Registration: Monday,ثبت نام: چهارشنبه
+weekday-16-valid,valid,weekday,Return: Tuesday,بازگشت: سه‌شنبه
+weekday-16-error,error,weekday,Return: Tuesday,بازگشت: پنج‌شنبه
+weekday-17-valid,valid,weekday,Rehearsal: Wednesday,تمرین: چهارشنبه
+weekday-17-error,error,weekday,Rehearsal: Wednesday,تمرین: جمعه
+weekday-18-valid,valid,weekday,Appointment: Thursday,قرار ملاقات: پنج‌شنبه
+weekday-18-error,error,weekday,Appointment: Thursday,قرار ملاقات: شنبه
+weekday-19-valid,valid,weekday,Visit: Friday,بازدید: جمعه
+weekday-19-error,error,weekday,Visit: Friday,بازدید: یکشنبه
+weekday-20-valid,valid,weekday,Exam: Saturday,آزمون: شنبه
+weekday-20-error,error,weekday,Exam: Saturday,آزمون: دوشنبه
+weekday-21-valid,valid,weekday,Meeting: Sunday,جلسه: یکشنبه
+weekday-21-error,error,weekday,Meeting: Sunday,جلسه: سه‌شنبه
+weekday-22-valid,valid,weekday,Departure: Monday,حرکت: دوشنبه
+weekday-22-error,error,weekday,Departure: Monday,حرکت: چهارشنبه
+weekday-23-valid,valid,weekday,Class: Tuesday,کلاس: سه‌شنبه
+weekday-23-error,error,weekday,Class: Tuesday,کلاس: پنج‌شنبه
+weekday-24-valid,valid,weekday,Delivery: Wednesday,تحویل: چهارشنبه
+weekday-24-error,error,weekday,Delivery: Wednesday,تحویل: جمعه
+weekday-25-valid,valid,weekday,Registration: Thursday,ثبت نام: پنج‌شنبه
+weekday-25-error,error,weekday,Registration: Thursday,ثبت نام: شنبه
+weekday-26-valid,valid,weekday,Return: Friday,بازگشت: جمعه
+weekday-26-error,error,weekday,Return: Friday,بازگشت: یکشنبه
+weekday-27-valid,valid,weekday,Rehearsal: Saturday,تمرین: شنبه
+weekday-27-error,error,weekday,Rehearsal: Saturday,تمرین: دوشنبه
+weekday-28-valid,valid,weekday,Appointment: Sunday,قرار ملاقات: یکشنبه
+weekday-28-error,error,weekday,Appointment: Sunday,قرار ملاقات: سه‌شنبه
+weekday-29-valid,valid,weekday,Visit: Monday,بازدید: دوشنبه
+weekday-29-error,error,weekday,Visit: Monday,بازدید: چهارشنبه
+weekday-30-valid,valid,weekday,Exam: Tuesday,آزمون: سه‌شنبه
+weekday-30-error,error,weekday,Exam: Tuesday,آزمون: پنج‌شنبه
+weekday-31-valid,valid,weekday,Meeting: Wednesday,جلسه: چهارشنبه
+weekday-31-error,error,weekday,Meeting: Wednesday,جلسه: جمعه
+weekday-32-valid,valid,weekday,Departure: Thursday,حرکت: پنج‌شنبه
+weekday-32-error,error,weekday,Departure: Thursday,حرکت: شنبه
+weekday-33-valid,valid,weekday,Class: Friday,کلاس: جمعه
+weekday-33-error,error,weekday,Class: Friday,کلاس: یکشنبه
+weekday-34-valid,valid,weekday,Delivery: Saturday,تحویل: شنبه
+weekday-34-error,error,weekday,Delivery: Saturday,تحویل: دوشنبه
+weekday-35-valid,valid,weekday,Registration: Sunday,ثبت نام: یکشنبه
+weekday-35-error,error,weekday,Registration: Sunday,ثبت نام: سه‌شنبه
+weekday-36-valid,valid,weekday,Return: Monday,بازگشت: دوشنبه
+weekday-36-error,error,weekday,Return: Monday,بازگشت: چهارشنبه
+weekday-37-valid,valid,weekday,Rehearsal: Tuesday,تمرین: سه‌شنبه
+weekday-37-error,error,weekday,Rehearsal: Tuesday,تمرین: پنج‌شنبه
+weekday-38-valid,valid,weekday,Appointment: Wednesday,قرار ملاقات: چهارشنبه
+weekday-38-error,error,weekday,Appointment: Wednesday,قرار ملاقات: جمعه
+weekday-39-valid,valid,weekday,Visit: Thursday,بازدید: پنج‌شنبه
+weekday-39-error,error,weekday,Visit: Thursday,بازدید: شنبه
+weekday-40-valid,valid,weekday,Exam: Friday,آزمون: جمعه
+weekday-40-error,error,weekday,Exam: Friday,آزمون: یکشنبه
+weekday-41-valid,valid,weekday,Meeting: Saturday,جلسه: شنبه
+weekday-41-error,error,weekday,Meeting: Saturday,جلسه: دوشنبه
+weekday-42-valid,valid,weekday,Departure: Sunday,حرکت: یکشنبه
+weekday-42-error,error,weekday,Departure: Sunday,حرکت: سه‌شنبه
+weekday-43-valid,valid,weekday,Class: Monday,کلاس: دوشنبه
+weekday-43-error,error,weekday,Class: Monday,کلاس: چهارشنبه
+weekday-44-valid,valid,weekday,Delivery: Tuesday,تحویل: سه‌شنبه
+weekday-44-error,error,weekday,Delivery: Tuesday,تحویل: پنج‌شنبه
+weekday-45-valid,valid,weekday,Registration: Wednesday,ثبت نام: چهارشنبه
+weekday-45-error,error,weekday,Registration: Wednesday,ثبت نام: جمعه
+weekday-46-valid,valid,weekday,Return: Thursday,بازگشت: پنج‌شنبه
+weekday-46-error,error,weekday,Return: Thursday,بازگشت: شنبه
+weekday-47-valid,valid,weekday,Rehearsal: Friday,تمرین: جمعه
+weekday-47-error,error,weekday,Rehearsal: Friday,تمرین: یکشنبه
+weekday-48-valid,valid,weekday,Appointment: Saturday,قرار ملاقات: شنبه
+weekday-48-error,error,weekday,Appointment: Saturday,قرار ملاقات: دوشنبه
+weekday-49-valid,valid,weekday,Visit: Sunday,بازدید: یکشنبه
+weekday-49-error,error,weekday,Visit: Sunday,بازدید: سه‌شنبه
+weekday-50-valid,valid,weekday,Exam: Monday,آزمون: دوشنبه
+weekday-50-error,error,weekday,Exam: Monday,آزمون: چهارشنبه
+timing-01-valid,valid,timing,Call after the meeting.,پس از جلسه تماس بگیرید.
+timing-01-error,error,timing,Call after the meeting.,پیش از جلسه تماس بگیرید.
+timing-02-valid,valid,timing,Register before the meeting.,قبل از جلسه ثبت نام کنید.
+timing-02-error,error,timing,Register before the meeting.,بعد از جلسه ثبت نام کنید.
+timing-03-valid,valid,timing,Pay after the meeting.,پس از جلسه پرداخت کنید.
+timing-03-error,error,timing,Pay after the meeting.,پیش از جلسه پرداخت کنید.
+timing-04-valid,valid,timing,Arrive before the meeting.,قبل از جلسه حاضر شوید.
+timing-04-error,error,timing,Arrive before the meeting.,بعد از جلسه حاضر شوید.
+timing-05-valid,valid,timing,Sign after the meeting.,پس از جلسه امضا کنید.
+timing-05-error,error,timing,Sign after the meeting.,پیش از جلسه امضا کنید.
+timing-06-valid,valid,timing,Call before the class.,قبل از کلاس تماس بگیرید.
+timing-06-error,error,timing,Call before the class.,بعد از کلاس تماس بگیرید.
+timing-07-valid,valid,timing,Register after the class.,پس از کلاس ثبت نام کنید.
+timing-07-error,error,timing,Register after the class.,پیش از کلاس ثبت نام کنید.
+timing-08-valid,valid,timing,Pay before the class.,قبل از کلاس پرداخت کنید.
+timing-08-error,error,timing,Pay before the class.,بعد از کلاس پرداخت کنید.
+timing-09-valid,valid,timing,Arrive after the class.,پس از کلاس حاضر شوید.
+timing-09-error,error,timing,Arrive after the class.,پیش از کلاس حاضر شوید.
+timing-10-valid,valid,timing,Sign before the class.,قبل از کلاس امضا کنید.
+timing-10-error,error,timing,Sign before the class.,بعد از کلاس امضا کنید.
+timing-11-valid,valid,timing,Call after the interview.,پس از مصاحبه تماس بگیرید.
+timing-11-error,error,timing,Call after the interview.,پیش از مصاحبه تماس بگیرید.
+timing-12-valid,valid,timing,Register before the interview.,قبل از مصاحبه ثبت نام کنید.
+timing-12-error,error,timing,Register before the interview.,بعد از مصاحبه ثبت نام کنید.
+timing-13-valid,valid,timing,Pay after the interview.,پس از مصاحبه پرداخت کنید.
+timing-13-error,error,timing,Pay after the interview.,پیش از مصاحبه پرداخت کنید.
+timing-14-valid,valid,timing,Arrive before the interview.,قبل از مصاحبه حاضر شوید.
+timing-14-error,error,timing,Arrive before the interview.,بعد از مصاحبه حاضر شوید.
+timing-15-valid,valid,timing,Sign after the interview.,پس از مصاحبه امضا کنید.
+timing-15-error,error,timing,Sign after the interview.,پیش از مصاحبه امضا کنید.
+timing-16-valid,valid,timing,Call before the visit.,قبل از بازدید تماس بگیرید.
+timing-16-error,error,timing,Call before the visit.,بعد از بازدید تماس بگیرید.
+timing-17-valid,valid,timing,Register after the visit.,پس از بازدید ثبت نام کنید.
+timing-17-error,error,timing,Register after the visit.,پیش از بازدید ثبت نام کنید.
+timing-18-valid,valid,timing,Pay before the visit.,قبل از بازدید پرداخت کنید.
+timing-18-error,error,timing,Pay before the visit.,بعد از بازدید پرداخت کنید.
+timing-19-valid,valid,timing,Arrive after the visit.,پس از بازدید حاضر شوید.
+timing-19-error,error,timing,Arrive after the visit.,پیش از بازدید حاضر شوید.
+timing-20-valid,valid,timing,Sign before the visit.,قبل از بازدید امضا کنید.
+timing-20-error,error,timing,Sign before the visit.,بعد از بازدید امضا کنید.
+timing-21-valid,valid,timing,Call after the test.,پس از آزمون تماس بگیرید.
+timing-21-error,error,timing,Call after the test.,پیش از آزمون تماس بگیرید.
+timing-22-valid,valid,timing,Register before the test.,قبل از آزمون ثبت نام کنید.
+timing-22-error,error,timing,Register before the test.,بعد از آزمون ثبت نام کنید.
+timing-23-valid,valid,timing,Pay after the test.,پس از آزمون پرداخت کنید.
+timing-23-error,error,timing,Pay after the test.,پیش از آزمون پرداخت کنید.
+timing-24-valid,valid,timing,Arrive before the test.,قبل از آزمون حاضر شوید.
+timing-24-error,error,timing,Arrive before the test.,بعد از آزمون حاضر شوید.
+timing-25-valid,valid,timing,Sign after the test.,پس از آزمون امضا کنید.
+timing-25-error,error,timing,Sign after the test.,پیش از آزمون امضا کنید.
+timing-26-valid,valid,timing,Call before the session.,قبل از نشست تماس بگیرید.
+timing-26-error,error,timing,Call before the session.,بعد از نشست تماس بگیرید.
+timing-27-valid,valid,timing,Register after the session.,پس از نشست ثبت نام کنید.
+timing-27-error,error,timing,Register after the session.,پیش از نشست ثبت نام کنید.
+timing-28-valid,valid,timing,Pay before the session.,قبل از نشست پرداخت کنید.
+timing-28-error,error,timing,Pay before the session.,بعد از نشست پرداخت کنید.
+timing-29-valid,valid,timing,Arrive after the session.,پس از نشست حاضر شوید.
+timing-29-error,error,timing,Arrive after the session.,پیش از نشست حاضر شوید.
+timing-30-valid,valid,timing,Sign before the session.,قبل از نشست امضا کنید.
+timing-30-error,error,timing,Sign before the session.,بعد از نشست امضا کنید.
+timing-31-valid,valid,timing,Call after the trip.,پس از سفر تماس بگیرید.
+timing-31-error,error,timing,Call after the trip.,پیش از سفر تماس بگیرید.
+timing-32-valid,valid,timing,Register before the trip.,قبل از سفر ثبت نام کنید.
+timing-32-error,error,timing,Register before the trip.,بعد از سفر ثبت نام کنید.
+timing-33-valid,valid,timing,Pay after the trip.,پس از سفر پرداخت کنید.
+timing-33-error,error,timing,Pay after the trip.,پیش از سفر پرداخت کنید.
+timing-34-valid,valid,timing,Arrive before the trip.,قبل از سفر حاضر شوید.
+timing-34-error,error,timing,Arrive before the trip.,بعد از سفر حاضر شوید.
+timing-35-valid,valid,timing,Sign after the trip.,پس از سفر امضا کنید.
+timing-35-error,error,timing,Sign after the trip.,پیش از سفر امضا کنید.
+timing-36-valid,valid,timing,Call before the workshop.,قبل از کارگاه تماس بگیرید.
+timing-36-error,error,timing,Call before the workshop.,بعد از کارگاه تماس بگیرید.
+timing-37-valid,valid,timing,Register after the workshop.,پس از کارگاه ثبت نام کنید.
+timing-37-error,error,timing,Register after the workshop.,پیش از کارگاه ثبت نام کنید.
+timing-38-valid,valid,timing,Pay before the workshop.,قبل از کارگاه پرداخت کنید.
+timing-38-error,error,timing,Pay before the workshop.,بعد از کارگاه پرداخت کنید.
+timing-39-valid,valid,timing,Arrive after the workshop.,پس از کارگاه حاضر شوید.
+timing-39-error,error,timing,Arrive after the workshop.,پیش از کارگاه حاضر شوید.
+timing-40-valid,valid,timing,Sign before the workshop.,قبل از کارگاه امضا کنید.
+timing-40-error,error,timing,Sign before the workshop.,بعد از کارگاه امضا کنید.
+timing-41-valid,valid,timing,Call after the rehearsal.,پس از تمرین تماس بگیرید.
+timing-41-error,error,timing,Call after the rehearsal.,پیش از تمرین تماس بگیرید.
+timing-42-valid,valid,timing,Register before the rehearsal.,قبل از تمرین ثبت نام کنید.
+timing-42-error,error,timing,Register before the rehearsal.,بعد از تمرین ثبت نام کنید.
+timing-43-valid,valid,timing,Pay after the rehearsal.,پس از تمرین پرداخت کنید.
+timing-43-error,error,timing,Pay after the rehearsal.,پیش از تمرین پرداخت کنید.
+timing-44-valid,valid,timing,Arrive before the rehearsal.,قبل از تمرین حاضر شوید.
+timing-44-error,error,timing,Arrive before the rehearsal.,بعد از تمرین حاضر شوید.
+timing-45-valid,valid,timing,Sign after the rehearsal.,پس از تمرین امضا کنید.
+timing-45-error,error,timing,Sign after the rehearsal.,پیش از تمرین امضا کنید.
+timing-46-valid,valid,timing,Call before the inspection.,قبل از بازرسی تماس بگیرید.
+timing-46-error,error,timing,Call before the inspection.,بعد از بازرسی تماس بگیرید.
+timing-47-valid,valid,timing,Register after the inspection.,پس از بازرسی ثبت نام کنید.
+timing-47-error,error,timing,Register after the inspection.,پیش از بازرسی ثبت نام کنید.
+timing-48-valid,valid,timing,Pay before the inspection.,قبل از بازرسی پرداخت کنید.
+timing-48-error,error,timing,Pay before the inspection.,بعد از بازرسی پرداخت کنید.
+timing-49-valid,valid,timing,Arrive after the inspection.,پس از بازرسی حاضر شوید.
+timing-49-error,error,timing,Arrive after the inspection.,پیش از بازرسی حاضر شوید.
+timing-50-valid,valid,timing,Sign before the inspection.,قبل از بازرسی امضا کنید.
+timing-50-error,error,timing,Sign before the inspection.,بعد از بازرسی امضا کنید.
+negation-01-valid,valid,negation,The receipt was not sent.,رسید ارسال نشد.
+negation-01-error,error,negation,The receipt was not sent.,رسید ارسال شد.
+negation-02-valid,valid,negation,The invoice was sent.,فاکتور ارسال شد.
+negation-02-error,error,negation,The invoice was sent.,فاکتور ارسال نشد.
+negation-03-valid,valid,negation,The request was not sent.,درخواست ارسال نشد.
+negation-03-error,error,negation,The request was not sent.,درخواست ارسال شد.
+negation-04-valid,valid,negation,The report was sent.,گزارش ارسال شد.
+negation-04-error,error,negation,The report was sent.,گزارش ارسال نشد.
+negation-05-valid,valid,negation,The message was not sent.,پیام ارسال نشد.
+negation-05-error,error,negation,The message was not sent.,پیام ارسال شد.
+negation-06-valid,valid,negation,The file was sent.,پرونده ارسال شد.
+negation-06-error,error,negation,The file was sent.,پرونده ارسال نشد.
+negation-07-valid,valid,negation,The form was not sent.,فرم ارسال نشد.
+negation-07-error,error,negation,The form was not sent.,فرم ارسال شد.
+negation-08-valid,valid,negation,The letter was sent.,نامه ارسال شد.
+negation-08-error,error,negation,The letter was sent.,نامه ارسال نشد.
+negation-09-valid,valid,negation,The notice was not sent.,اطلاعیه ارسال نشد.
+negation-09-error,error,negation,The notice was not sent.,اطلاعیه ارسال شد.
+negation-10-valid,valid,negation,The order was sent.,سفارش ارسال شد.
+negation-10-error,error,negation,The order was sent.,سفارش ارسال نشد.
+negation-11-valid,valid,negation,The receipt was not received.,رسید دریافت نشد.
+negation-11-error,error,negation,The receipt was not received.,رسید دریافت شد.
+negation-12-valid,valid,negation,The invoice was received.,فاکتور دریافت شد.
+negation-12-error,error,negation,The invoice was received.,فاکتور دریافت نشد.
+negation-13-valid,valid,negation,The request was not received.,درخواست دریافت نشد.
+negation-13-error,error,negation,The request was not received.,درخواست دریافت شد.
+negation-14-valid,valid,negation,The report was received.,گزارش دریافت شد.
+negation-14-error,error,negation,The report was received.,گزارش دریافت نشد.
+negation-15-valid,valid,negation,The message was not received.,پیام دریافت نشد.
+negation-15-error,error,negation,The message was not received.,پیام دریافت شد.
+negation-16-valid,valid,negation,The file was received.,پرونده دریافت شد.
+negation-16-error,error,negation,The file was received.,پرونده دریافت نشد.
+negation-17-valid,valid,negation,The form was not received.,فرم دریافت نشد.
+negation-17-error,error,negation,The form was not received.,فرم دریافت شد.
+negation-18-valid,valid,negation,The letter was received.,نامه دریافت شد.
+negation-18-error,error,negation,The letter was received.,نامه دریافت نشد.
+negation-19-valid,valid,negation,The notice was not received.,اطلاعیه دریافت نشد.
+negation-19-error,error,negation,The notice was not received.,اطلاعیه دریافت شد.
+negation-20-valid,valid,negation,The order was received.,سفارش دریافت شد.
+negation-20-error,error,negation,The order was received.,سفارش دریافت نشد.
+negation-21-valid,valid,negation,The receipt was not recorded.,رسید ثبت نشد.
+negation-21-error,error,negation,The receipt was not recorded.,رسید ثبت شد.
+negation-22-valid,valid,negation,The invoice was recorded.,فاکتور ثبت شد.
+negation-22-error,error,negation,The invoice was recorded.,فاکتور ثبت نشد.
+negation-23-valid,valid,negation,The request was not recorded.,درخواست ثبت نشد.
+negation-23-error,error,negation,The request was not recorded.,درخواست ثبت شد.
+negation-24-valid,valid,negation,The report was recorded.,گزارش ثبت شد.
+negation-24-error,error,negation,The report was recorded.,گزارش ثبت نشد.
+negation-25-valid,valid,negation,The message was not recorded.,پیام ثبت نشد.
+negation-25-error,error,negation,The message was not recorded.,پیام ثبت شد.
+negation-26-valid,valid,negation,The file was recorded.,پرونده ثبت شد.
+negation-26-error,error,negation,The file was recorded.,پرونده ثبت نشد.
+negation-27-valid,valid,negation,The form was not recorded.,فرم ثبت نشد.
+negation-27-error,error,negation,The form was not recorded.,فرم ثبت شد.
+negation-28-valid,valid,negation,The letter was recorded.,نامه ثبت شد.
+negation-28-error,error,negation,The letter was recorded.,نامه ثبت نشد.
+negation-29-valid,valid,negation,The notice was not recorded.,اطلاعیه ثبت نشد.
+negation-29-error,error,negation,The notice was not recorded.,اطلاعیه ثبت شد.
+negation-30-valid,valid,negation,The order was recorded.,سفارش ثبت شد.
+negation-30-error,error,negation,The order was recorded.,سفارش ثبت نشد.
+negation-31-valid,valid,negation,The receipt was not checked.,رسید بررسی نشد.
+negation-31-error,error,negation,The receipt was not checked.,رسید بررسی شد.
+negation-32-valid,valid,negation,The invoice was checked.,فاکتور بررسی شد.
+negation-32-error,error,negation,The invoice was checked.,فاکتور بررسی نشد.
+negation-33-valid,valid,negation,The request was not checked.,درخواست بررسی نشد.
+negation-33-error,error,negation,The request was not checked.,درخواست بررسی شد.
+negation-34-valid,valid,negation,The report was checked.,گزارش بررسی شد.
+negation-34-error,error,negation,The report was checked.,گزارش بررسی نشد.
+negation-35-valid,valid,negation,The message was not checked.,پیام بررسی نشد.
+negation-35-error,error,negation,The message was not checked.,پیام بررسی شد.
+negation-36-valid,valid,negation,The file was checked.,پرونده بررسی شد.
+negation-36-error,error,negation,The file was checked.,پرونده بررسی نشد.
+negation-37-valid,valid,negation,The form was not checked.,فرم بررسی نشد.
+negation-37-error,error,negation,The form was not checked.,فرم بررسی شد.
+negation-38-valid,valid,negation,The letter was checked.,نامه بررسی شد.
+negation-38-error,error,negation,The letter was checked.,نامه بررسی نشد.
+negation-39-valid,valid,negation,The notice was not checked.,اطلاعیه بررسی نشد.
+negation-39-error,error,negation,The notice was not checked.,اطلاعیه بررسی شد.
+negation-40-valid,valid,negation,The order was checked.,سفارش بررسی شد.
+negation-40-error,error,negation,The order was checked.,سفارش بررسی نشد.
+negation-41-valid,valid,negation,The receipt was not deleted.,رسید حذف نشد.
+negation-41-error,error,negation,The receipt was not deleted.,رسید حذف شد.
+negation-42-valid,valid,negation,The invoice was deleted.,فاکتور حذف شد.
+negation-42-error,error,negation,The invoice was deleted.,فاکتور حذف نشد.
+negation-43-valid,valid,negation,The request was not deleted.,درخواست حذف نشد.
+negation-43-error,error,negation,The request was not deleted.,درخواست حذف شد.
+negation-44-valid,valid,negation,The report was deleted.,گزارش حذف شد.
+negation-44-error,error,negation,The report was deleted.,گزارش حذف نشد.
+negation-45-valid,valid,negation,The message was not deleted.,پیام حذف نشد.
+negation-45-error,error,negation,The message was not deleted.,پیام حذف شد.
+negation-46-valid,valid,negation,The file was deleted.,پرونده حذف شد.
+negation-46-error,error,negation,The file was deleted.,پرونده حذف نشد.
+negation-47-valid,valid,negation,The form was not deleted.,فرم حذف نشد.
+negation-47-error,error,negation,The form was not deleted.,فرم حذف شد.
+negation-48-valid,valid,negation,The letter was deleted.,نامه حذف شد.
+negation-48-error,error,negation,The letter was deleted.,نامه حذف نشد.
+negation-49-valid,valid,negation,The notice was not deleted.,اطلاعیه حذف نشد.
+negation-49-error,error,negation,The notice was not deleted.,اطلاعیه حذف شد.
+negation-50-valid,valid,negation,The order was deleted.,سفارش حذف شد.
+negation-50-error,error,negation,The order was deleted.,سفارش حذف نشد.
+destination-01-valid,valid,destination,Go to the library.,به کتابخانه بروید.
+destination-01-error,error,destination,Go to the library.,به آزمایشگاه بروید.
+destination-02-valid,valid,destination,Return to the library.,به کتابخانه برگردید.
+destination-02-error,error,destination,Return to the library.,به آزمایشگاه برگردید.
+destination-03-valid,valid,destination,Walk to the library.,به کتابخانه پیاده بروید.
+destination-03-error,error,destination,Walk to the library.,به آزمایشگاه پیاده بروید.
+destination-04-valid,valid,destination,Drive to the library.,به کتابخانه با خودرو بروید.
+destination-04-error,error,destination,Drive to the library.,به آزمایشگاه با خودرو بروید.
+destination-05-valid,valid,destination,Take a taxi to the library.,به کتابخانه با تاکسی بروید.
+destination-05-error,error,destination,Take a taxi to the library.,به آزمایشگاه با تاکسی بروید.
+destination-06-valid,valid,destination,Go to the bank.,به بانک بروید.
+destination-06-error,error,destination,Go to the bank.,به اداره پست بروید.
+destination-07-valid,valid,destination,Return to the bank.,به بانک برگردید.
+destination-07-error,error,destination,Return to the bank.,به اداره پست برگردید.
+destination-08-valid,valid,destination,Walk to the bank.,به بانک پیاده بروید.
+destination-08-error,error,destination,Walk to the bank.,به اداره پست پیاده بروید.
+destination-09-valid,valid,destination,Drive to the bank.,به بانک با خودرو بروید.
+destination-09-error,error,destination,Drive to the bank.,به اداره پست با خودرو بروید.
+destination-10-valid,valid,destination,Take a taxi to the bank.,به بانک با تاکسی بروید.
+destination-10-error,error,destination,Take a taxi to the bank.,به اداره پست با تاکسی بروید.
+destination-11-valid,valid,destination,Go to the airport.,به فرودگاه بروید.
+destination-11-error,error,destination,Go to the airport.,به ایستگاه بروید.
+destination-12-valid,valid,destination,Return to the airport.,به فرودگاه برگردید.
+destination-12-error,error,destination,Return to the airport.,به ایستگاه برگردید.
+destination-13-valid,valid,destination,Walk to the airport.,به فرودگاه پیاده بروید.
+destination-13-error,error,destination,Walk to the airport.,به ایستگاه پیاده بروید.
+destination-14-valid,valid,destination,Drive to the airport.,به فرودگاه با خودرو بروید.
+destination-14-error,error,destination,Drive to the airport.,به ایستگاه با خودرو بروید.
+destination-15-valid,valid,destination,Take a taxi to the airport.,به فرودگاه با تاکسی بروید.
+destination-15-error,error,destination,Take a taxi to the airport.,به ایستگاه با تاکسی بروید.
+destination-16-valid,valid,destination,Go to the school.,به مدرسه بروید.
+destination-16-error,error,destination,Go to the school.,به دانشگاه بروید.
+destination-17-valid,valid,destination,Return to the school.,به مدرسه برگردید.
+destination-17-error,error,destination,Return to the school.,به دانشگاه برگردید.
+destination-18-valid,valid,destination,Walk to the school.,به مدرسه پیاده بروید.
+destination-18-error,error,destination,Walk to the school.,به دانشگاه پیاده بروید.
+destination-19-valid,valid,destination,Drive to the school.,به مدرسه با خودرو بروید.
+destination-19-error,error,destination,Drive to the school.,به دانشگاه با خودرو بروید.
+destination-20-valid,valid,destination,Take a taxi to the school.,به مدرسه با تاکسی بروید.
+destination-20-error,error,destination,Take a taxi to the school.,به دانشگاه با تاکسی بروید.
+destination-21-valid,valid,destination,Go to the stadium.,به ورزشگاه بروید.
+destination-21-error,error,destination,Go to the stadium.,به پارک بروید.
+destination-22-valid,valid,destination,Return to the stadium.,به ورزشگاه برگردید.
+destination-22-error,error,destination,Return to the stadium.,به پارک برگردید.
+destination-23-valid,valid,destination,Walk to the stadium.,به ورزشگاه پیاده بروید.
+destination-23-error,error,destination,Walk to the stadium.,به پارک پیاده بروید.
+destination-24-valid,valid,destination,Drive to the stadium.,به ورزشگاه با خودرو بروید.
+destination-24-error,error,destination,Drive to the stadium.,به پارک با خودرو بروید.
+destination-25-valid,valid,destination,Take a taxi to the stadium.,به ورزشگاه با تاکسی بروید.
+destination-25-error,error,destination,Take a taxi to the stadium.,به پارک با تاکسی بروید.
+destination-26-valid,valid,destination,Go to the market.,به بازار بروید.
+destination-26-error,error,destination,Go to the market.,به بانک بروید.
+destination-27-valid,valid,destination,Return to the market.,به بازار برگردید.
+destination-27-error,error,destination,Return to the market.,به بانک برگردید.
+destination-28-valid,valid,destination,Walk to the market.,به بازار پیاده بروید.
+destination-28-error,error,destination,Walk to the market.,به بانک پیاده بروید.
+destination-29-valid,valid,destination,Drive to the market.,به بازار با خودرو بروید.
+destination-29-error,error,destination,Drive to the market.,به بانک با خودرو بروید.
+destination-30-valid,valid,destination,Take a taxi to the market.,به بازار با تاکسی بروید.
+destination-30-error,error,destination,Take a taxi to the market.,به بانک با تاکسی بروید.
+destination-31-valid,valid,destination,Go to the theatre.,به تئاتر بروید.
+destination-31-error,error,destination,Go to the theatre.,به سینما بروید.
+destination-32-valid,valid,destination,Return to the theatre.,به تئاتر برگردید.
+destination-32-error,error,destination,Return to the theatre.,به سینما برگردید.
+destination-33-valid,valid,destination,Walk to the theatre.,به تئاتر پیاده بروید.
+destination-33-error,error,destination,Walk to the theatre.,به سینما پیاده بروید.
+destination-34-valid,valid,destination,Drive to the theatre.,به تئاتر با خودرو بروید.
+destination-34-error,error,destination,Drive to the theatre.,به سینما با خودرو بروید.
+destination-35-valid,valid,destination,Take a taxi to the theatre.,به تئاتر با تاکسی بروید.
+destination-35-error,error,destination,Take a taxi to the theatre.,به سینما با تاکسی بروید.
+destination-36-valid,valid,destination,Go to the hotel.,به هتل بروید.
+destination-36-error,error,destination,Go to the hotel.,به موزه بروید.
+destination-37-valid,valid,destination,Return to the hotel.,به هتل برگردید.
+destination-37-error,error,destination,Return to the hotel.,به موزه برگردید.
+destination-38-valid,valid,destination,Walk to the hotel.,به هتل پیاده بروید.
+destination-38-error,error,destination,Walk to the hotel.,به موزه پیاده بروید.
+destination-39-valid,valid,destination,Drive to the hotel.,به هتل با خودرو بروید.
+destination-39-error,error,destination,Drive to the hotel.,به موزه با خودرو بروید.
+destination-40-valid,valid,destination,Take a taxi to the hotel.,به هتل با تاکسی بروید.
+destination-40-error,error,destination,Take a taxi to the hotel.,به موزه با تاکسی بروید.
+destination-41-valid,valid,destination,Go to the office.,به دفتر بروید.
+destination-41-error,error,destination,Go to the office.,به خانه بروید.
+destination-42-valid,valid,destination,Return to the office.,به دفتر برگردید.
+destination-42-error,error,destination,Return to the office.,به خانه برگردید.
+destination-43-valid,valid,destination,Walk to the office.,به دفتر پیاده بروید.
+destination-43-error,error,destination,Walk to the office.,به خانه پیاده بروید.
+destination-44-valid,valid,destination,Drive to the office.,به دفتر با خودرو بروید.
+destination-44-error,error,destination,Drive to the office.,به خانه با خودرو بروید.
+destination-45-valid,valid,destination,Take a taxi to the office.,به دفتر با تاکسی بروید.
+destination-45-error,error,destination,Take a taxi to the office.,به خانه با تاکسی بروید.
+destination-46-valid,valid,destination,Go to the station.,به ایستگاه بروید.
+destination-46-error,error,destination,Go to the station.,به فرودگاه بروید.
+destination-47-valid,valid,destination,Return to the station.,به ایستگاه برگردید.
+destination-47-error,error,destination,Return to the station.,به فرودگاه برگردید.
+destination-48-valid,valid,destination,Walk to the station.,به ایستگاه پیاده بروید.
+destination-48-error,error,destination,Walk to the station.,به فرودگاه پیاده بروید.
+destination-49-valid,valid,destination,Drive to the station.,به ایستگاه با خودرو بروید.
+destination-49-error,error,destination,Drive to the station.,به فرودگاه با خودرو بروید.
+destination-50-valid,valid,destination,Take a taxi to the station.,به ایستگاه با تاکسی بروید.
+destination-50-error,error,destination,Take a taxi to the station.,به فرودگاه با تاکسی بروید.

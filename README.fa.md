@@ -4,6 +4,10 @@
 
 [English](README.md) · [نتایج آزمون](docs/VALIDATION.md#browser-reference-currency-and-unit-checks) · [نسخه‌های آزمایشی](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [امنیت](SECURITY.md) · مجوز MIT
 
+[نصب نسخهٔ پایتون](docs/INSTALL.md) · [مقایسه با بابل](docs/COMPARISON.md) · [مجموعهٔ آزمایشی هزارردیفی](data/README.md)
+
+این مجموعه از نمونه‌های ساختگی تشکیل شده است. در آزمون مرورگر، هیچ‌یک از ۵۰ تغییر نام مقصد شناسایی نشد. بازبینی انسانی ضروری است.
+
 ## بررسی ترجمهٔ نرم‌افزار
 
 در مرورگر «نمونهٔ متغیر» را بزنید تا اختلاف نام متغیرها را ببینید. برای بررسی فایل‌های PO، دو فایل JSON یا یک CSV دوزبانه، در محیط مجازی پایتون و پوشهٔ پروژه دستورهای زیر را اجرا کنید.

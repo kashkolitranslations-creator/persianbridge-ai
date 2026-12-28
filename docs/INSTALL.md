@@ -1,0 +1,37 @@
+# Install PersianBridge 0.3.0
+
+Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.3.0). These files are distributed through GitHub. No package index account or API key is required.
+
+~~~sh
+python -m venv .venv
+# Linux or macOS
+. .venv/bin/activate
+# Windows PowerShell users can activate with .\.venv\Scripts\Activate.ps1 instead.
+python -m pip install ./persianbridge_ai-0.3.0-py3-none-any.whl
+pb-check --help
+~~~
+
+Compare the file hash to SHA256SUMS before installing. For example, use sha256sum on Linux, shasum -a 256 on macOS or Get-FileHash on Windows. The checksum helps detect a damaged download.
+
+To enable PO files, install the pinned dependency from the source checkout with the command below. CSV and JSON need only the wheel.
+
+~~~sh
+python -m pip install --require-hashes --only-binary=:all: -r requirements-po.txt
+pb-check examples/plural.po
+pb-check examples/precision.csv
+pb-check examples/precision-mismatch.csv
+~~~
+
+The first two examples should pass. The last one should return exit code 1 with a placeholder warning. A malformed or missing file exits 2. The files are included in the source distribution and repository. The browser version can be used without Python.
+
+## Rebuild
+
+From the repository root, use Python 3.12 and an isolated build. Release builds use setuptools 84.2.1 and build 1.6.1.
+
+~~~sh
+python -m pip install build==1.6.1 twine==7.0.0
+python -m build
+python -m twine check --strict dist/*
+~~~
+
+Document readers require requirements-docs.txt. The desktop interface also requires Tk. Use trusted inputs and keep real translations out of CI and public issues.
