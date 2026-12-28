@@ -50,6 +50,18 @@ jobs:
         run: node tools/check_interface.cjs
       - name: Check bilingual context prompts and controls
         run: node tools/check_context.cjs
+      - name: Check 1,000 paired English and Persian examples
+        run: |
+          python tools/make_challenges.py
+          git diff --exit-code -- data/persian-challenges.csv
+          node tools/check_challenges.cjs
+      - name: Verify precision controls without logging translation text
+        run: |
+          python catalog.py examples/precision.csv
+          status=0
+          python catalog.py examples/precision-mismatch.csv > "$RUNNER_TEMP/precision.log" || status=$?
+          test "$status" = 1
+          grep -qx 'row 1: placeholder_mismatch' "$RUNNER_TEMP/precision.log"
       - name: Review a bilingual plural entry
         uses: ./
         with:
@@ -77,3 +89,27 @@ jobs:
       - run: ruff format --check .
       - run: python -m unittest discover -v
       - run: pip-audit -r requirements-docs.txt --no-deps --disable-pip
+
+  distribution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and validate archives
+        run: |
+          python -m pip install build==1.6.1 twine==7.0.0
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Install into an empty environment and exercise the console command
+        run: |
+          python -m venv "$RUNNER_TEMP/pb-clean"
+          "$RUNNER_TEMP/pb-clean/bin/python" -m pip install --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          pb-clean/bin/pb-check "$GITHUB_WORKSPACE/examples/precision.csv"
+          code=0
+          pb-clean/bin/pb-check "$GITHUB_WORKSPACE/examples/precision-mismatch.csv" || code=$?
+          test "$code" = 1

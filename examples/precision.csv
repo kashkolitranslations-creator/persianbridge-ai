@@ -1,0 +1,3 @@
+source,target
+Total %(amount).2f,مجموع %(amount).2f
+Balance %(value)08.2f,مانده %(value)08.2f

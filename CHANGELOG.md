@@ -1,6 +1,10 @@
 # Change history
 
-## Unreleased
+## 0.3.0
+
+- Detect changes to supported percent placeholders with decimal precision and fixed widths, including renamed fields and reordered unnumbered arguments.
+- Add a reproducible comparison against Babel, paired positive and negative controls and a 1,000-row English–Persian development set.
+- Build the Python wheel and source distribution from the same project metadata and check installation on a clean environment.
 
 - Compare selected legal roles, permission, obligation, weekdays and relative timing in English–Persian text and CSV. Try the eight-row example in the browser.
 - Test corrections and add local review notes. Export values and notes only by opting into the separate text handover. The standard CSV keeps its existing format.

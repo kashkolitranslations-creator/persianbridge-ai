@@ -4,11 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "persianbridge-ai"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.10"
 license = "MIT"
 description = "Offline Persian–English translation review tools"
 readme = "README.md"
+
+keywords = ["Persian", "localisation", "gettext", "translation", "quality assurance"]
+
+[project.urls]
+Homepage = "https://kashkolitranslations-creator.github.io/persianbridge-ai/"
+Repository = "https://github.com/kashkolitranslations-creator/persianbridge-ai"
+Issues = "https://github.com/kashkolitranslations-creator/persianbridge-ai/issues"
+Changelog = "https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 po = ["polib==1.2.0"]

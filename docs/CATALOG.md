@@ -10,10 +10,10 @@ Use Python 3.10 or newer in an active virtual environment. From a checkout, one 
 python -m pip install ".[po]"
 ```
 
-To install the earlier singular-only version directly from its tested revision with Git available, use this instead.
+For the packaged release, see [installation and verification](INSTALL.md). For a checkout of the release with Git available, use this command after the release tag is published.
 
 ```sh
-python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@661fee3af0ad892d2c47bbf1fb092f34b0ba6cb8"
+python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@v0.3.0"
 ```
 
 ## Try a check
@@ -39,7 +39,7 @@ Exit 0 means no structural findings in supported entries. Exit 1 means review fi
 
 Use trusted UTF-8 files up to 5 MB each, 50,000 rows, 20,000 characters per field and at most 32 nested JSON object levels. Avoid sensitive file names. The browser accepts text and CSV. Use the command line for PO and paired JSON.
 
-Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$d` and `%s`. Names are case-sensitive ASCII identifiers. Percent conversions cover s, d, i and f. Counts must match. Named and indexed fields can move, but unnumbered percent conversions must retain their sequence. Literal double percent is ignored. These checks cannot distinguish every template dialect or literal brace, evaluate ICU messages, validate plural rules, parse complex format specifications or detect swapped values with identical argument types.
+Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$d` and `%s`. Names are case-sensitive ASCII identifiers. Percent conversions cover s, d, i and f with optional fixed widths and decimal precision, such as %(price)08.2f. The complete token must match. Dynamic widths, space flags and other percent dialects are outside the supported subset. Counts must match. Named and indexed fields can move, but unnumbered percent conversions must retain their sequence. Literal double percent is ignored. These checks cannot distinguish every template dialect or literal brace, evaluate ICU messages, validate plural rules, parse complex format specifications or detect swapped values with identical argument types.
 
 ## GitHub Actions
 
@@ -60,10 +60,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: kashkolitranslations-creator/persianbridge-ai@661fee3af0ad892d2c47bbf1fb092f34b0ba6cb8
+      - uses: kashkolitranslations-creator/persianbridge-ai@v0.3.0
         with:
           source: examples/en.json
           target: examples/fa.json
 ```
 
-For a PO or CSV, omit the source input and set target to the file path. Each step checks one target. The Action runs Bash and Python on the runner. It fetches a hash-checked polib wheel for PO files only. The target must be inside the workspace. Do not use private client data in pull requests, logs or examples. See [the Action test run](https://github.com/kashkolitranslations-creator/persianbridge-ai/actions/runs/52324819863) and [measurements](CATALOG_RESULTS.md).
+For a PO or CSV, omit the source input and set target to the file path. Each step checks one target. The Action runs Bash and Python on the runner. It fetches a hash-checked polib wheel for PO files only. The target must be inside the workspace. Do not use private client data in pull requests, logs or examples. Pin the Action to a reviewed full commit SHA in production. See [the latest test runs](https://github.com/kashkolitranslations-creator/persianbridge-ai/actions) and [measurements](CATALOG_RESULTS.md).
