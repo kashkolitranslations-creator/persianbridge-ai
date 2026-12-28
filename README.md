@@ -20,6 +20,12 @@ A second translator reported trying PersianBridge and highlighted its potential 
 
 — PersianBridge pilot tester, 28 December 2026. Shared anonymously.
 
+Tom Mehri reported trying the translation reviewer and finding it straightforward to use. He said he would use it again.
+
+> I would also confidently recommend it to other Persian–English language professionals as a useful supplementary quality assurance tool.
+
+— Tom Mehri, Persian–English translator, 28 December 2026. Quoted with permission.
+
 ## Try it without installing Python
 
 Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
