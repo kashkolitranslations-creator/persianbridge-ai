@@ -79,7 +79,7 @@ const el=id=>document.getElementById(id);
 const copy={
 title:['Review a translation','بررسی ترجمه'],
 intro:['1. Try an example. 2. Inspect the warnings. 3. Show the correction.','۱. نمونه را باز کنید. ۲. هشدارها را بخوانید. ۳. نمونهٔ اصلاح‌شده را ببینید.'],
-scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است.'],
+scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -. Also checks selected written currencies, units and labelled references.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است. برخی نام‌های ارز، واحدها و شماره‌های مرجع نیز بررسی می‌شوند.'],
 src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
 fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
 foot:['Local checks only · Currency and percentage symbols £ € $ ﷼ % ٪. Check meaning and date calendars manually. Use Python for preferred terms and checks across rows.','بررسی روی دستگاه شما انجام می‌شود. نمادهای قابل بررسی £ € $ ﷼ % ٪ هستند. معنا و تقویم تاریخ‌ها را دستی بررسی کنید. برای بررسی واژه‌های ترجیحی و مقایسهٔ ردیف‌ها از پایتون استفاده کنید.'],
@@ -99,6 +99,9 @@ batchSource:['Source text missing.','متن مبدأ وارد نشده است.']
 offlineDownload:['Download offline reviewer','دریافت نسخهٔ آفلاین'],
 offlineHelp:['Save the HTML file while connected. Open it in your browser later to review text and CSV files without internet.','این فایل HTML را هنگام اتصال ذخیره کنید. بعداً آن را در مرورگر باز کنید تا بدون اینترنت متن و فایل CSV را بررسی کنید.'],
 batchCaution:['Review meaning, negation, and omissions manually, even when no rows are flagged.','معنا، منفی بودن جمله و موارد حذف‌شده را دستی بررسی کنید، حتی اگر هیچ ردیفی هشدار ندارد.'],
+identifier:['Labelled references differ.','شماره‌های مرجع متفاوت‌اند.'],
+writtenMoney:['Check the written currency for the same amount.','نام ارز را برای مبلغ یکسان بررسی کنید.'],
+unit:['Check the unit for the same number.','واحد را برای عدد یکسان بررسی کنید.'],
 batchRow:['Row','ردیف'],noValue:['No value found','مقداری پیدا نشد'],
 wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
 missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
@@ -230,6 +233,55 @@ function contextualAmounts(values,all,currency,percentage){
  const bindings=uniqueBindings([...(currency??[]),...(percentage??[])]);
  return values.map(value=>repeated.has(value)?value:bindings.get(value)??value);
 }
+const referenceContext=/\b(?:case|references?|docket|identifiers?|claim|file\s+no)\b|شماره|شناسه|پرونده|مرجع/iu;
+const referenceId=/(?<![\p{L}\p{N}])[A-Za-z]{2,8}-[0-9]{2,10}(?![\p{L}\p{N}])/gu;
+const termAliases=new Map();
+const termGroups=[
+ ['writtenMoney','GBP',['british pounds','pounds sterling','pounds','pound','پوند بریتانیا','پوند']],
+ ['writtenMoney','EUR',['euros','euro','یورو']],
+ ['writtenMoney','USD',['us dollars','us dollar','دلار آمریکا','دلار امریکا']],
+ ['writtenMoney','IRR',['iranian rials','iranian rial','ریال ایران','ریال']],
+ ['writtenMoney','IRT',['tomans','toman','تومان']],
+ ['unit','km',['kilometres','kilometre','kilometers','kilometer','km','کیلومتر','کیلو متر']],
+ ['unit','m',['metres','metre','meters','meter','متر']],
+ ['unit','cm',['centimetres','centimetre','centimeters','centimeter','cm','سانتیمتر','سانتی متر']],
+ ['unit','mm',['millimetres','millimetre','millimeters','millimeter','mm','میلیمتر','میلی متر']],
+ ['unit','kg',['kilograms','kilogram','kg','کیلوگرم','کیلو گرم']],
+ ['unit','g',['grams','gram','گرم']],
+ ['unit','mg',['milligrams','milligram','mg','میلیگرم','میلی گرم']],
+];
+for(const [kind,code,aliases] of termGroups){
+ for(const alias of aliases)termAliases.set(alias,{kind,code});
+}
+const followingTerm=new RegExp(
+ '^\\s*('+[...termAliases.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\p{N}])',
+ 'iu'
+);
+function termsByAmount(text){
+ const groups={writtenMoney:new Map(),unit:new Map()};
+ const normalized=latin(text).replace(/[\u200c\u200d\u200e\u200f]/gu,'');
+ for(const m of normalized.matchAll(numeric)){
+  const end=m.index+m[0].length;
+  const alias=normalized.slice(end,end+64).match(followingTerm)?.[1];
+  if(!alias)continue;
+  const {kind,code}=termAliases.get(alias.toLowerCase());
+  const amount=canonical(m[0]);
+  const group=groups[kind];
+  group.set(amount,group.has(amount)?null:{code,label:amount+' '+alias});
+ }
+ return groups;
+}
+function termChanges(before,after){
+ const change=[[],[]];
+ for(const [amount,term] of before){
+  const translated=after.get(amount);
+  if(term&&translated&&term.code!==translated.code){
+   change[0].push(term.label);
+   change[1].push(translated.label);
+  }
+ }
+ return change;
+}
 const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
 function inspectPair(a,b){
  if(blank(a))return {flags:['empty'],changes:{}};
@@ -270,12 +322,22 @@ function inspectPair(a,b){
  if(sourceSigns.length!==translationSigns.length||(!numbersChanged&&rateDifference&&hasDifference(rateDifference))){
   changes.percent=rateDifference??differences(sourceSigns.map(()=>'%'),translationSigns.map(()=>'%'));
  }
+ if(referenceContext.test(a)||referenceContext.test(b)){
+  const refs=differences(latin(a).match(referenceId)||[],latin(b).match(referenceId)||[]);
+  if(hasDifference(refs))changes.identifier=refs;
+ }
+ const sourceTerms=termsByAmount(a),translationTerms=termsByAmount(b);
+ for(const key of ['writtenMoney','unit']){
+  const change=termChanges(sourceTerms[key],translationTerms[key]);
+  if(hasDifference(change))changes[key]=change;
+ }
  return {flags:Object.keys(changes),changes};
 }
 function check(){
  reviewed=true;
  const {flags,changes}=inspectPair(el('a').value,el('b').value);
- show(flags,amountDetails(changes.number));
+ const details=['number','identifier','writtenMoney','unit'].flatMap(key=>amountDetails(changes[key]));
+ show(flags,details);
  if(!flags.length)el('out').textContent=txt('ok');
 }
 el('check').onclick=check;
@@ -289,7 +351,8 @@ const csvSizeLimit=2*1024*1024;
 const csvRowLimit=2000;
 const warningCodes={
  empty:'empty_source',missing:'empty_target',number:'number_mismatch',
- date:'date_mismatch',money:'currency_mismatch',percent:'percent_mismatch'
+ date:'date_mismatch',money:'currency_mismatch',percent:'percent_mismatch',
+ identifier:'identifier_mismatch',writtenMoney:'written_currency_mismatch',unit:'unit_mismatch'
 };
 const csvExample=[
  'source,target',
@@ -399,7 +462,7 @@ function renderValues([source,translation]){
   const description=document.createElement('dd');
   if(values.length){
    const text=document.createElement('bdi');
-   text.dir='ltr';
+   text.dir=values.some(value=>/\p{Script=Arabic}/u.test(value))?'auto':'ltr';
    text.textContent=displayValues(values);
    description.append(text);
   }else{
