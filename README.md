@@ -6,6 +6,14 @@
 
 Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
 
+## Translator pilot feedback
+
+Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He compared how the tool presents source and translated values for numerical information, dates and references.
+
+> I believe it could become a valuable addition to a translator’s quality assurance workflow, improving efficiency without compromising the importance of human linguistic judgement.
+
+— Mehdi Arami, Persian translator, 28 December 2026. Quoted with permission.
+
 ## Try it without installing Python
 
 Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
