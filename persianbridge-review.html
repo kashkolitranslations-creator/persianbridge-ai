@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>PersianBridge AI · Offline Persian–English translation QA | بررسی ترجمه فارسی</title>
+<meta name="description" content="Check Persian and English numbers, currencies and percentages locally. ابزار رایگان کنترل کیفیت ترجمه فارسی و انگلیسی">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#102e37;font:17px/1.6 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:5vw 4vw}
+header,label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid #176659;padding-bottom:1em;color:#16564c;font-weight:bold}
+h1{font-size:clamp(24px,4vw,36px);margin:1em 0 .25em}
+p{margin:.4em 0 1.3em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:650}
+textarea,button{font:inherit;color:inherit;background:white;border:1px solid #688087;border-radius:8px;padding:.6em 1em}
+textarea{width:100%;margin-top:8px;resize:vertical;min-height:135px;font-weight:400;line-height:1.8}
+button{cursor:pointer;min-height:48px}
+#check{background:#105e53;color:white;border-color:#105e53}
+nav{justify-content:start;margin-top:15px}
+:focus-visible{outline:3px solid #934208;outline-offset:3px}
+output{display:block;margin-top:24px;padding:18px;border-inline-start:5px solid #166657;background:#e2efeb;white-space:pre-line;overflow-wrap:anywhere}
+output.warn{background:#fff1d9;border-color:#984509;color:#652e02}
+.batch{display:block;margin-top:36px;padding-top:20px;border-top:1px solid #a2b7b3}
+.batch h2{margin:0}
+.batch input{max-width:100%;font:inherit}
+.batch ol{padding-inline-start:2.6em;overflow-wrap:anywhere}
+.batch li{padding-inline-start:.4em}
+.batch #batch-results>li{padding-block:.6em;border-bottom:1px solid #c8d7d4}
+.batch-warnings{padding-inline-start:0;list-style:none}
+.batch-warnings li{padding-inline-start:0;margin-block:.25em}
+.warning-values{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:.15em 0 .5em;font-size:.94em}
+.warning-values div{min-width:0}
+.warning-values dt{font-weight:650}
+.warning-values dd{margin:0;overflow-wrap:anywhere}
+button:disabled{opacity:.55;cursor:default}
+footer{margin-top:24px;font-size:15px}
+@media(max-width:650px){section{grid-template-columns:1fr}textarea{min-height:100px}}
+</style>
+<main>
+<header>PersianBridge AI
+<div class="header-actions">
+<a id="offline-download" download="persianbridge-review.html" hidden></a>
+<button id="lang" lang="fa">فارسی</button>
+</div>
+</header>
+<h1 id="title"></h1><p id="intro"></p>
+<p id="scope"></p>
+<p id="offline-help" hidden></p>
+<section>
+<label><span id="src"></span><textarea dir="auto" id="a" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
+<label><span id="dst"></span><textarea dir="auto" id="b" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
+</section>
+<nav><button id="check"></button><button id="demo"></button><button id="fix" hidden></button><button id="clear"></button></nav>
+<output id="out" aria-live="polite"></output>
+<section class="batch" aria-labelledby="batch-title">
+<h2 id="batch-title"></h2>
+<p id="batch-intro"></p>
+<label for="batch-file" id="batch-file-label"></label>
+<input id="batch-file" type="file" accept=".csv,text/csv" aria-describedby="batch-intro">
+<nav>
+<button id="batch-demo"></button>
+<button id="batch-download" disabled></button>
+<button id="batch-clear"></button>
+</nav>
+<p id="batch-status" role="status"></p>
+<p id="batch-caution" hidden></p>
+<ol id="batch-results" hidden></ol>
+</section>
+<footer>
+<span id="foot"></span><br>
+<a id="pilot-feedback" href="https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md" target="_blank" rel="noopener noreferrer"></a>
+</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const copy={
+title:['Review a translation','بررسی ترجمه'],
+intro:['1. Try an example. 2. Inspect the warnings. 3. Show the correction.','۱. نمونه را باز کنید. ۲. هشدارها را بخوانید. ۳. نمونهٔ اصلاح‌شده را ببینید.'],
+scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است.'],
+src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
+fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
+foot:['Local checks only · Currency and percentage symbols £ € $ ﷼ % ٪. Check meaning and date calendars manually. Use Python for preferred terms and checks across rows.','بررسی روی دستگاه شما انجام می‌شود. نمادهای قابل بررسی £ € $ ﷼ % ٪ هستند. معنا و تقویم تاریخ‌ها را دستی بررسی کنید. برای بررسی واژه‌های ترجیحی و مقایسهٔ ردیف‌ها از پایتون استفاده کنید.'],
+pilotFeedback:['Share pilot feedback on GitHub','بازخوردتان را در گیت‌هاب ثبت کنید'],
+batchTitle:['Review a CSV','بررسی فایل CSV'],
+batchIntro:['Choose a UTF-8 CSV with source and target columns, up to 2 MiB and 2,000 rows. Each row is checked on this device.','یک فایل CSV با رمزگذاری UTF-8 و ستون‌های source و target انتخاب کنید. حداکثر حجم ۲ مِبی‌بایت و تعداد ردیف‌ها ۲٬۰۰۰ است. بررسی هر ردیف روی دستگاه شما انجام می‌شود.'],
+batchFile:['Translation CSV','فایل CSV ترجمه'],batchDemo:['Try a CSV example','آزمایش با نمونهٔ CSV'],
+batchDownload:['Download CSV report','دریافت گزارش CSV'],batchClear:['Clear CSV review','پاک کردن بررسی CSV'],
+batchLoading:['Reading CSV…','در حال خواندن CSV…'],
+batchSize:['Choose a CSV file no larger than 2 MiB.','فایل CSV باید حداکثر ۲ مِبی‌بایت حجم داشته باشد.'],
+batchRows:['The CSV has more than 2,000 data rows.','فایل CSV بیش از ۲٬۰۰۰ ردیف داده دارد.'],
+batchFormat:['Check the CSV quotes and column count.','گیومه‌ها و تعداد ستون‌های CSV را بررسی کنید.'],
+batchHeaders:['Use unique column headers including source and target.','سرستون‌ها باید یکتا باشند و source و target را داشته باشند.'],
+batchEmpty:['Add at least one data row after the headers.','پس از سرستون‌ها دست‌کم یک ردیف داده وارد کنید.'],
+batchRead:['Could not read the file as UTF-8.','خواندن فایل با رمزگذاری UTF-8 ممکن نبود.'],
+batchSource:['Source text missing.','متن مبدأ وارد نشده است.'],
+offlineDownload:['Download offline reviewer','دریافت نسخهٔ آفلاین'],
+offlineHelp:['Save the HTML file while connected. Open it in your browser later to review text and CSV files without internet.','این فایل HTML را هنگام اتصال ذخیره کنید. بعداً آن را در مرورگر باز کنید تا بدون اینترنت متن و فایل CSV را بررسی کنید.'],
+batchCaution:['Review meaning, negation, and omissions manually, even when no rows are flagged.','معنا، منفی بودن جمله و موارد حذف‌شده را دستی بررسی کنید، حتی اگر هیچ ردیفی هشدار ندارد.'],
+batchRow:['Row','ردیف'],noValue:['No value found','مقداری پیدا نشد'],
+wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
+missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
+date:['Year-first dates differ. Check the format and calendar in both texts.','تاریخ‌هایی که با سال شروع می‌شوند متفاوت‌اند. قالب و تقویم را در هر دو متن بررسی کنید.'],
+sourceOnly:['Only in the source','فقط در متن مبدأ'],translationOnly:['Only in the translation','فقط در ترجمه'],
+money:['Currency symbols or associated amounts differ.','نماد ارز یا مبلغ مربوط به آن متفاوت است.'],percent:['Percentage signs or associated amounts differ.','نشانهٔ درصد یا مقدار آن متفاوت است.'],
+ok:['No warnings from these checks. Please verify meaning, dates, units and who receives each payment.','این بررسی‌ها هشداری نشان ندادند. لطفاً معنا، تاریخ‌ها، واحدها و دریافت‌کنندهٔ هر پرداخت را بررسی کنید.']};
+let fa=0, reviewed=false;
+const txt=id=>copy[id][fa];
+function show(keys=[],details=[]){
+ el('out').className=keys.length?'warn':'';
+ el('out').textContent=keys.length?[...keys.map(txt),...details].join('\n'):txt('wait');
+}
+function render(){
+ document.documentElement.lang=fa?'fa':'en';
+ document.documentElement.dir=fa?'rtl':'ltr';
+ el('lang').lang=fa?'en':'fa';
+ el('lang').textContent=fa?'English':'فارسی';
+ for(const id of ['title','intro','scope','src','dst','check','demo','fix','clear','foot'])el(id).textContent=txt(id);
+ el('pilot-feedback').textContent=txt('pilotFeedback');
+ el('offline-download').textContent=txt('offlineDownload');
+ el('offline-help').textContent=txt('offlineHelp');
+ el('batch-caution').textContent=txt('batchCaution');
+ const batchLabels={'batch-title':'batchTitle','batch-intro':'batchIntro','batch-file-label':'batchFile',
+  'batch-demo':'batchDemo','batch-download':'batchDownload','batch-clear':'batchClear'};
+ for(const [id,key] of Object.entries(batchLabels))el(id).textContent=txt(key);
+ if(reviewed)check(); else show();
+ renderBatch();
+}
+const latin=s=>s.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16)).replaceAll('٫','.').replaceAll('٬',',').replaceAll('−','-');
+const numeric=/(?<!\d)[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/g;
+function canonical(x){
+ x=x.replaceAll(',','').replace(/^\+/,'').replace(/^(-?)\./,(_,sign)=>sign+'0.');
+ return x.includes('.')?x.replace(/0+$/,'').replace(/\.$/,''):x;
+}
+function amounts(s){
+ const fractions=s.match(/[¼½¾⅐-⅞↉]/g);
+ return [...(latin(s).match(numeric)||[]).map(canonical),...(fractions||[])];
+}
+const yearFirstDate=/(?<![\p{L}\p{N}])(?<!\d[./-])(\d{4})([/-])(0?[1-9]|1[0-2])\2(0?[1-9]|[12]\d|3[01])(?![\p{L}\p{N}]|[./-]\d)/gu;
+function yearFirstDates(text){
+ const values=[];
+ const remaining=latin(text).replace(yearFirstDate,(match,year,_separator,month,day)=>{
+  if(year==='0000')return match;
+  values.push([year,month.padStart(2,'0'),day.padStart(2,'0')].join('-'));
+  return ' ';
+ });
+ return {values,remaining};
+}
+function unmatchedAmounts(values,other){
+ const available=new Map();
+ for(const value of other)available.set(value,(available.get(value)||0)+1);
+ return values.filter(value=>{
+  const count=available.get(value)||0;
+  if(!count)return true;
+  available.set(value,count-1);
+  return false;
+ });
+}
+function differences(source,translation){
+ return [unmatchedAmounts(source,translation),unmatchedAmounts(translation,source)];
+}
+const hasDifference=diff=>diff.some(values=>values.length);
+function displayValues(values){
+ const list=values.map(value=>value.startsWith('%')?value.slice(1)+'%':value).join(fa?'، ':', ');
+ return fa?list.replaceAll('.','٫').replaceAll('%','٪').replace(/[0-9]/g,digit=>'۰۱۲۳۴۵۶۷۸۹'[Number(digit)]):list;
+}
+function amountDetails(change){
+ if(!change)return [];
+ return change.flatMap((values,index)=>values.length?[
+  txt(index===0?'sourceOnly':'translationOnly')+' · '+displayValues(values)
+ ]:[]);
+}
+const symbols=s=>(s.match(/[£€$﷼]/g)||[]).sort().join('');
+function paired(s,percent){
+ const text=latin(s);
+ const markers=percent?/[%٪]/g:/[£€$﷼]/g;
+ const parts=[...text.matchAll(numeric),...text.matchAll(markers)].sort((a,b)=>a.index-b.index);
+ const prices=[];
+ for(let i=0;i<parts.length;i++){
+  const item=parts[i];
+  if(/\d/.test(item[0]))continue;
+  const candidates=[];
+  for(const j of percent?[i-1]:[i-1,i+1]){
+   const near=parts[j];
+   if(!near||!(/\d/.test(near[0])))continue;
+   const [left,right]=j<i?[near,item]:[item,near];
+   const gap=text.slice(left.index+left[0].length,right.index);
+   if(!gap.trim())candidates.push([gap,canonical(near[0])]);
+  }
+  const tight=candidates.filter(([gap])=>!gap);
+  const matches=tight.length?tight:candidates;
+  if(matches.length!==1)return null;
+  prices.push((percent?'%':item[0])+matches[0][1]);
+ }
+ return prices.sort();
+}
+
+function uniqueBindings(pairs){
+ const bindings=new Map();
+ for(const pair of pairs){
+  const amount=pair.slice(1);
+  bindings.set(amount,bindings.has(amount)?null:pair);
+ }
+ return bindings;
+}
+
+function reassignedCurrency(source,translation){
+ const bySource=uniqueBindings(source);
+ const byTranslation=uniqueBindings(translation);
+ const change=[[],[]];
+ for(const [amount,before] of bySource){
+  const after=byTranslation.get(amount);
+  if(before&&after&&before!==after){
+   change[0].push(before);
+   change[1].push(after);
+  }
+ }
+ return change;
+}
+
+function contextualAmounts(values,all,currency,percentage){
+ const repeated=new Set();
+ const seen=new Set();
+ for(const value of all){
+  if(seen.has(value))repeated.add(value);
+  seen.add(value);
+ }
+ const bindings=uniqueBindings([...(currency??[]),...(percentage??[])]);
+ return values.map(value=>repeated.has(value)?value:bindings.get(value)??value);
+}
+const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
+function inspectPair(a,b){
+ if(blank(a))return {flags:['empty'],changes:{}};
+ if(blank(b))return {flags:['missing'],changes:{}};
+ const changes={};
+ const sourceDates=yearFirstDates(a);
+ const translationDates=yearFirstDates(b);
+ const bothHaveDates=sourceDates.values.length>0&&translationDates.values.length>0;
+ const sourceAmounts=amounts(bothHaveDates?sourceDates.remaining:a);
+ const translationAmounts=amounts(bothHaveDates?translationDates.remaining:b);
+ const numberDifference=differences(sourceAmounts,translationAmounts);
+ const numbersChanged=hasDifference(numberDifference);
+
+ const sourceSymbols=symbols(a),translationSymbols=symbols(b);
+ const sourceMoney=sourceSymbols?paired(a,false):[];
+ const translationMoney=translationSymbols?paired(b,false):[];
+ const sourceSigns=a.match(/[%٪]/g)||[],translationSigns=b.match(/[%٪]/g)||[];
+ const sourceRates=sourceSigns.length?paired(a,true):[];
+ const translationRates=translationSigns.length?paired(b,true):[];
+
+ if(numbersChanged)changes.number=[
+  contextualAmounts(numberDifference[0],sourceAmounts,sourceMoney,sourceRates),
+  contextualAmounts(numberDifference[1],translationAmounts,translationMoney,translationRates)
+ ];
+ const dateDifference=differences(sourceDates.values,translationDates.values);
+ if(hasDifference(dateDifference))changes.date=dateDifference;
+
+ const moneyDifference=sourceMoney&&translationMoney?differences(sourceMoney,translationMoney):null;
+ const currencyDifference=differences([...sourceSymbols],[...translationSymbols]);
+ if(hasDifference(currencyDifference)||(!numbersChanged&&moneyDifference&&hasDifference(moneyDifference))){
+  changes.money=moneyDifference??currencyDifference;
+ }else if(numbersChanged&&moneyDifference&&hasDifference(moneyDifference)){
+  const reassigned=reassignedCurrency(sourceMoney,translationMoney);
+  if(hasDifference(reassigned))changes.money=reassigned;
+ }
+
+ const rateDifference=sourceRates&&translationRates?differences(sourceRates,translationRates):null;
+ if(sourceSigns.length!==translationSigns.length||(!numbersChanged&&rateDifference&&hasDifference(rateDifference))){
+  changes.percent=rateDifference??differences(sourceSigns.map(()=>'%'),translationSigns.map(()=>'%'));
+ }
+ return {flags:Object.keys(changes),changes};
+}
+function check(){
+ reviewed=true;
+ const {flags,changes}=inspectPair(el('a').value,el('b').value);
+ show(flags,amountDetails(changes.number));
+ if(!flags.length)el('out').textContent=txt('ok');
+}
+el('check').onclick=check;
+el('lang').onclick=()=>{fa=1-fa;render()};
+function reset(){reviewed=false;el('fix').hidden=true;show()}
+el('clear').onclick=()=>{reset();el('a').value=el('b').value='';show();el('a').focus()};
+el('fix').onclick=()=>{el('b').value='هزینه با احتساب مالیات ۱۲۵٫۵۰ £ است.';el('fix').hidden=true;check();el('b').focus()};
+el('demo').onclick=()=>{el('fix').hidden=false;el('a').value='The fee is £125.50 including tax.';el('b').value='هزینه با احتساب مالیات ۱۵۲٫۵۰ € است.';check()};
+for(const id of ['a','b'])el(id).oninput=reset;
+const csvSizeLimit=2*1024*1024;
+const csvRowLimit=2000;
+const warningCodes={
+ empty:'empty_source',missing:'empty_target',number:'number_mismatch',
+ date:'date_mismatch',money:'currency_mismatch',percent:'percent_mismatch'
+};
+const csvExample=[
+ 'source,target',
+ 'Application fee: £300.,هزینه درخواست: £۳۸۰.',
+ 'Hearing fee: £380.,هزینه جلسه: £۳۰۰.',
+ 'Application: 2027/04/08.,درخواست: ۲۰۲۷/۰۴/۰۹.',
+ 'Hearing: 2027/04/09.,جلسه: ۲۰۲۷/۰۴/۰۸.',
+ 'Travel: €50. Filing: £300.,هزینه سفر: £۵۰. هزینه ثبت: €۳۱۰.',
+ 'Discount: 10%.,تخفیف: ۱۰.',
+ 'Deposit: £50.,بیعانه: £۵۰.'
+].join('\n');
+
+function csvRows(text){
+ const rows=[];
+ let row=[],field='',quoted=false,closedQuote=false;
+ for(let i=0;i<text.length;i++){
+  const char=text[i];
+  if(quoted){
+   if(char!=='"')field+=char;
+   else if(text[i+1]==='"'){field+='"';i++}
+   else{quoted=false;closedQuote=true}
+   continue;
+  }
+  if(char===','||char==='\r'||char==='\n'){
+   row.push(field);
+   field='';
+   closedQuote=false;
+   if(char===',')continue;
+   rows.push(row);
+   row=[];
+   if(rows.length>csvRowLimit+1)return {error:'batchRows'};
+   if(char==='\r'&&text[i+1]==='\n')i++;
+  }else if(closedQuote){
+   return {error:'batchFormat'};
+  }else if(char==='"'){
+   if(field)return {error:'batchFormat'};
+   quoted=true;
+  }else{
+   field+=char;
+  }
+ }
+ if(quoted)return {error:'batchFormat'};
+ if(row.length||field||closedQuote)rows.push([...row,field]);
+ if(rows.length>csvRowLimit+1)return {error:'batchRows'};
+ return {rows};
+}
+
+function reviewCsv(text){
+ const parsed=csvRows(text.replace(/^\uFEFF/,''));
+ if(parsed.error)return parsed;
+ const [headers=[],...rows]=parsed.rows;
+ const source=headers.indexOf('source'),target=headers.indexOf('target');
+ if(source<0||target<0||new Set(headers).size!==headers.length)return {error:'batchHeaders'};
+ if(!rows.length)return {error:'batchEmpty'};
+ const malformed=rows.findIndex(row=>row.length!==headers.length);
+ if(malformed!==-1)return {error:'batchFormat',row:malformed+1};
+ const findings=[];
+ rows.forEach((row,index)=>{
+  const result=inspectPair(row[source],row[target]);
+  if(result.flags.length)findings.push({row:index+1,...result});
+ });
+ return {total:rows.length,findings};
+}
+
+let batchResult=null,batchRequest=0;
+function renderBatch(){
+ const list=el('batch-results');
+ const format=new Intl.NumberFormat(fa?'fa':'en',{useGrouping:false});
+ const labelRow=row=>txt('batchRow')+' '+format.format(row);
+ el('batch-download').disabled=!batchResult?.findings;
+ el('batch-caution').hidden=!batchResult?.findings;
+ el('batch-status').textContent='';
+ list.replaceChildren();
+ list.hidden=!batchResult?.findings?.length;
+ if(!batchResult)return;
+ if(batchResult.error){
+  const note=batchResult.row?' ('+labelRow(batchResult.row)+')':'';
+  el('batch-status').textContent=txt(batchResult.error)+note;
+  return;
+ }
+ const n=format.format(batchResult.findings.length),total=format.format(batchResult.total);
+ el('batch-status').textContent=fa?n+' ردیف از '+total+' ردیف هشدار دارد.':n+' of '+total+' rows flagged.';
+ for(const {row,flags,changes} of batchResult.findings){
+  const item=document.createElement('li');
+  item.value=row;
+  const warnings=document.createElement('ul');
+  warnings.className='batch-warnings';
+  for(const flag of flags){
+   const warning=document.createElement('li');
+   warning.dataset.warning=warningCodes[flag];
+   warning.textContent=txt(flag==='empty'?'batchSource':flag);
+   if(changes[flag])warning.append(renderValues(changes[flag]));
+   warnings.append(warning);
+  }
+  item.append(warnings);
+  list.append(item);
+ }
+}
+
+function renderValues([source,translation]){
+ const list=document.createElement('dl');
+ list.className='warning-values';
+ for(const [label,values] of [['src',source],['dst',translation]]){
+  const pair=document.createElement('div');
+  const term=document.createElement('dt');
+  term.textContent=txt(label);
+  const description=document.createElement('dd');
+  if(values.length){
+   const text=document.createElement('bdi');
+   text.dir='ltr';
+   text.textContent=displayValues(values);
+   description.append(text);
+  }else{
+   description.textContent=txt('noValue');
+  }
+  pair.append(term,description);
+  list.append(pair);
+ }
+ return list;
+}
+
+el('batch-file').onchange=async()=>{
+ const request=++batchRequest;
+ const file=el('batch-file').files[0];
+ batchResult=file?{error:file.size>csvSizeLimit?'batchSize':'batchLoading'}:null;
+ renderBatch();
+ if(!file||file.size>csvSizeLimit)return;
+ let text;
+ try{
+  text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+ }catch{
+  if(request===batchRequest){batchResult={error:'batchRead'};renderBatch()}
+  return;
+ }
+ if(request!==batchRequest)return;
+ batchResult=reviewCsv(text);
+ renderBatch();
+};
+el('batch-demo').onclick=()=>{
+ batchRequest++;
+ el('batch-file').value='';
+ batchResult=reviewCsv(csvExample);
+ renderBatch();
+};
+el('batch-clear').onclick=()=>{
+ batchRequest++;
+ el('batch-file').value='';
+ batchResult=null;
+ renderBatch();
+ el('batch-file').focus();
+};
+el('batch-download').onclick=()=>{
+ if(!batchResult?.findings)return;
+ const lines=['row,warnings',...batchResult.findings.map(({row,flags})=>
+  row+','+flags.map(flag=>warningCodes[flag]).join(';')
+ )];
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download='persianbridge-review.csv';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+if(document.location.protocol==='http:'||document.location.protocol==='https:'){
+ el('offline-download').href='persianbridge-review.html';
+ el('offline-download').hidden=false;
+ el('offline-help').hidden=false;
+}
+render();
+</script></html>
