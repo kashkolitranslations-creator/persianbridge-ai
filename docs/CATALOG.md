@@ -43,7 +43,7 @@ Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$
 
 ## GitHub Actions
 
-In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example pins the earlier singular-only revision and uses read-only permissions. For plural checks, pin a reviewed commit containing examples/plural.po. This example uses a GitHub-hosted Linux runner with Python 3.12.
+In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example uses the 0.3.0 release with singular and plural PO support, read-only permissions and a GitHub-hosted Linux runner with Python 3.12. A [dedicated Action](https://github.com/kashkolitranslations-creator/persianbridge-check) provides the same inputs and pins the underlying checker to a specific commit.
 
 ```yaml
 name: Check translations

@@ -1,5 +1,5 @@
 include README.fa.md CHANGELOG.md SECURITY.md CONTRIBUTING.md requirements-*.txt action.yml review.html glossary.csv .coveragerc
-include browser_benchmark.cjs
+include browser_benchmark.cjs browser_checks.py test_*.py
 recursive-include tools *.py *.cjs *.json
 recursive-include examples *.csv *.json *.po *.xlf *.md
 recursive-include docs *.md *.png

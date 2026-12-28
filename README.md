@@ -16,7 +16,7 @@ The CLI now checks translated plural forms and counts skipped PO entries. Run `n
 
 A software update can rename a field while preserving its displayed precision. [Compare six examples with Babel](docs/COMPARISON.md), including a real Persian validation error. [Try the 1,000-row dataset](data/README.md) to see which errors the browser catches and where human review is essential. The set includes 50 destination changes that the reviewer misses.
 
-[Python package and installation](docs/INSTALL.md) · [Maintenance workflow](docs/MAINTAINER.md)
+[GitHub Action](https://github.com/kashkolitranslations-creator/persianbridge-check) · [Python package and installation](docs/INSTALL.md) · [Maintenance workflow](docs/MAINTAINER.md)
 
 ## For software translators and maintainers
 
