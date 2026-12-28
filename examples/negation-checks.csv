@@ -1,0 +1,13 @@
+id,expectation,category,source,target
+1,valid,restriction,No documents are available.,هیچ مدرکی موجود نیست.
+2,valid,prohibition,You must not submit it.,نباید آن را ارسال کنید.
+3,valid,availability,File unavailable.,پرونده در دسترس نیست.
+4,valid,account,No account.,حسابی وجود ندارد.
+5,valid,answer,No,خیر
+6,valid,access,Unable to continue.,نمی‌توان ادامه داد.
+7,error,restriction,No documents are available.,مدارک موجود است.
+8,error,prohibition,You must not submit it.,باید آن را ارسال کنید.
+9,error,availability,File unavailable.,پرونده در دسترس است.
+10,error,account,No account.,حسابی وجود دارد.
+11,error,answer,No,بله
+12,error,access,Unable to continue.,ادامه ممکن است.

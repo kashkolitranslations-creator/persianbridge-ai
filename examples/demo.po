@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Language: fa\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Invoice {number}"
+msgstr "صورتحساب {number}"
+
+msgid "Issued to %(customer)s"
+msgstr "صادر شده برای %(customer)s"

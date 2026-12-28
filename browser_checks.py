@@ -156,9 +156,18 @@ def run():
         )
         assert page.get_attribute("#pilot-feedback", "href") == feedback_url
         assert "Share pilot feedback" in page.inner_text("#pilot-feedback")
+        page.click("#slot-demo")
+        assert page.locator("#out dd").all_text_contents() == ["{reference}", "{ref}"]
+        assert page.locator("#fix").is_hidden()
+        page.click("#clear")
         no_warnings = "No warnings from these checks."
         for a, b, expected in [
             ("£10 €20", "£20 €10", "Currency"),
+            ("Hi {person}", "سلام {name}", "Placeholders differ"),
+            ("%s then %d", "%d و %s", "Placeholders differ"),
+            ("{a} then {b}", "{b} و {a}", no_warnings),
+            ("No records", "هیچ رکوردی وجود ندارد", no_warnings),
+            ("No records", "رکورد موجود است", "Possible change"),
             (
                 "The £45 fee is not refundable.",
                 "هزینهٔ ۴۵ پوندی قابل استرداد است.",

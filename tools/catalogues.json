@@ -1,0 +1,32 @@
+[
+  {
+    "name": "django",
+    "url": "https://raw.githubusercontent.com/django/django/4840ab09651e4770e24d72895bc701d70d8e4f34/django/conf/locale/fa/LC_MESSAGES/django.po",
+    "sha256": "b2ff44fac76e87038f9c6036ba4c691d4122a3c589cfefeb14f65dccef756e2f"
+  },
+  {
+    "name": "weblate",
+    "url": "https://raw.githubusercontent.com/weblateorg/weblate/50078aea5b191639c8c16dd843e60a85f4f116c1/weblate/locale/fa/LC_MESSAGES/django.po",
+    "sha256": "67b67ab71d684a272b33603273f64f32ad634e8ceb07beaaafd6521fb0ed1bf9"
+  },
+  {
+    "name": "django-debug-toolbar",
+    "url": "https://raw.githubusercontent.com/django-commons/django-debug-toolbar/62c0bbc069be7241bbe7569514e6e79e049c92bc/debug_toolbar/locale/fa/LC_MESSAGES/django.po",
+    "sha256": "c107e801ba8c1031cb96a67fa463940bd3f7e074c30d1d0a6d30f6155d8f2fc4"
+  },
+  {
+    "name": "django-rest-framework",
+    "url": "https://raw.githubusercontent.com/encode/django-rest-framework/84e629ef4795fde8bf053c253256f10436041824/rest_framework/locale/fa/LC_MESSAGES/django.po",
+    "sha256": "65f3a92f8ee9bfa176cde860c34ef50e0becab850e24e29556f7b587c379b810"
+  },
+  {
+    "name": "wagtail",
+    "url": "https://raw.githubusercontent.com/wagtail/wagtail/d4c3ef1a72cf4e203c303a0d3cb816fa06ce434e/wagtail/admin/locale/fa/LC_MESSAGES/django.po",
+    "sha256": "a0a645dbcea0aaab568f81c3240b3b6c5ca49363b2cdb630f082d25264e87e9a"
+  },
+  {
+    "name": "django-allauth",
+    "url": "https://raw.githubusercontent.com/pennersr/django-allauth/e1661f5ad56f7ee0d529ae70136e1a3e49f4c8e3/allauth/locale/fa/LC_MESSAGES/django.po",
+    "sha256": "e0f20419fcec0f2658fda5016ea59ce34f30cb8742d6b762c6e2f94965fae068"
+  }
+]

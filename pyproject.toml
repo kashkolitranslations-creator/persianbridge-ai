@@ -10,7 +10,11 @@ license = "MIT"
 description = "Offline Persian–English translation review tools"
 readme = "README.md"
 
+[project.optional-dependencies]
+po = ["polib==1.2.0"]
+
 [project.scripts]
+pb-check = "catalog:main"
 pb-normalize = "persianbridge:main"
 pb-audit = "audit_csv:main"
 pb-search = "search_glossary:main"
@@ -18,7 +22,7 @@ pb-doc = "documents:main"
 pb-desktop = "desktop_app:main"
 
 [tool.setuptools]
-py-modules = ["persianbridge","audit_csv","search_glossary","desktop_app","documents"]
+py-modules = ["catalog","persianbridge","audit_csv","search_glossary","desktop_app","documents"]
 packages = ["bridge_data"]
 
 [tool.setuptools.package-data]

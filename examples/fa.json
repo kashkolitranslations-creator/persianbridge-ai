@@ -1,0 +1,6 @@
+{
+  "invoice": {
+    "caption": "صورتحساب {number}",
+    "owner": "صادر شده برای %(customer)s"
+  }
+}

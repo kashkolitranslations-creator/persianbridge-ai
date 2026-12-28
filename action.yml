@@ -1,0 +1,29 @@
+name: PersianBridge catalogue check
+description: Check translated PO entries, bilingual CSV or paired JSON files for placeholder and key changes.
+inputs:
+  target:
+    description: Path from the workspace root to one translated PO, bilingual CSV or translated JSON.
+    required: true
+  source:
+    description: Reference JSON path from workspace root. Omit for PO or CSV.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Check translation structure
+      shell: bash
+      env:
+        PB_TARGET: ${{ inputs.target }}
+        PB_SOURCE: ${{ inputs.source }}
+      run: |
+        set -euo pipefail
+        cd "$GITHUB_WORKSPACE"
+        tmp="$(mktemp -d "$RUNNER_TEMP/pb-XXXXXXXX")"
+        trap 'rm -rf -- "$tmp"' EXIT
+        if [[ "$PB_TARGET" == *.[pP][oO] ]]; then
+          python3 -I -m pip --isolated install --no-deps --only-binary=:all: --require-hashes --disable-pip-version-check -q -t "$tmp" -r "$GITHUB_ACTION_PATH/requirements-po.txt"
+        fi
+        args=(--workspace="$GITHUB_WORKSPACE")
+        if [[ -n "$PB_SOURCE" ]]; then args+=(--source="$PB_SOURCE"); fi
+        python3 -I -c 'import sys; sys.path[:0] = sys.argv[1:3]; del sys.argv[1:3]; import catalog; sys.exit(catalog.main())' "$GITHUB_ACTION_PATH" "$tmp" "${args[@]}" -- "$PB_TARGET"

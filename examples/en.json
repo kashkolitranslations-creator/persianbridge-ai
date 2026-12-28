@@ -1,0 +1,6 @@
+{
+  "invoice": {
+    "caption": "Invoice {number}",
+    "owner": "Issued to %(customer)s"
+  }
+}

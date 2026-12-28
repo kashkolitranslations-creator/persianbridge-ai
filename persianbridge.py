@@ -145,10 +145,28 @@ def _has(text, term):
     return bool(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text))
 
 
+# Named / indexed fields may move. Unnumbered percent arguments may not.
+_FIELD = re.compile(
+    r"\$\{[A-Za-z_]\w*\}|\{\{[A-Za-z_]\w*\}\}|(?<!\{)\{(?:[A-Za-z_]\w*|[0-9]+)\}(?!\})"
+    r"|%%|%\([A-Za-z_]\w*\)[sdif]|%[1-9][0-9]*\$[sdif]|%[sdif]",
+    re.ASCII,
+)
+
+
+def placeholders_match(a, b):
+    def signature(text):
+        tokens = [x for x in _FIELD.findall(text) if x != "%%"]
+        return Counter(tokens), [x for x in tokens if len(x) == 2 and x.startswith("%")]
+
+    return signature(a) == signature(b)
+
+
 def check_translation(source, target, *, terms=()):
     """terms contains explicitly chosen source → target pairs."""
     a, b = key(source), key(target)
     warnings = []
+    if not placeholders_match(source, target):
+        warnings.append("placeholder_mismatch")
     if blank(b) and not blank(a):
         warnings.append("empty_target")
     if blank(a) and not blank(b):
