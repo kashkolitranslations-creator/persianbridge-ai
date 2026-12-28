@@ -80,6 +80,23 @@ def check_csv_review(page):
     assert records.count() == 1
     assert records.first.get_attribute("value") == "1"
     assert records.first.locator("dd").all_text_contents() == ["£175.5", "£157.5"]
+    load_csv(
+        Path("examples/browser-terms-benchmark.csv").read_bytes(),
+        "14 of 30 rows flagged.",
+    )
+    assert records.count() == 14
+    assert records.nth(0).get_attribute("value") == "1"
+    assert records.nth(0).locator("dd").all_text_contents() == ["ZX-28", "ZY-28"]
+    changed_currency = page.locator('[data-warning="written_currency_mismatch"]').first
+    assert changed_currency.locator("dd").all_text_contents() == ["70 euros", "70 پوند"]
+    changed_unit = page.locator('[data-warning="unit_mismatch"]').first
+    assert changed_unit.locator("dd").all_text_contents() == ["8 km", "8 متر"]
+    with page.expect_download() as report:
+        page.click("#batch-download")
+    exported = Path(report.value.path()).read_text().splitlines()
+    assert "1,identifier_mismatch" in exported
+    assert "5,written_currency_mismatch" in exported
+    assert "9,unit_mismatch" in exported
     load_csv(b"source,target,source\na,b,c", "unique column headers")
     load_csv(b"source,target\na,b\nmissing", "Row 2")
     load_csv(b'source,target\n"unclosed,b', "Check the CSV quotes")

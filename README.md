@@ -2,7 +2,7 @@
 
 [**Try the demo**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [Share pilot feedback](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md)
 
-[فارسی](README.fa.md) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
+[فارسی](README.fa.md) · [Pilot releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [Benchmark results](docs/VALIDATION.md#browser-reference-currency-and-unit-checks) · [Translate Toolkit workflow](docs/VALIDATION.md#review-a-translate-toolkit-export) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
 
 Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
 
@@ -16,7 +16,7 @@ For offline use, choose **Download offline reviewer** in the live demo while con
 
 ![Offline review showing the changed amount and currency](docs/review.png)
 
-The browser checks for empty fields and differences in signed numbers, four currency symbols, percentages and year-first dates such as `2027/04/08` or `2027-4-8`. It accepts English, Persian and Arabic-Indic digits. The date check compares values and counts. Review date order, ambiguous formats and calendar conversions manually. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
+The browser checks for empty fields and differences in signed numbers, four currency symbols, percentages and year-first dates such as `2027/04/08` or `2027-4-8`. It accepts English, Persian and Arabic-Indic digits. The browser also checks selected written currency names, explicit units and labelled references. The date check compares values and counts. Review date order, ambiguous formats and calendar conversions manually. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
 
 ### Review a CSV in the browser
 
@@ -80,4 +80,4 @@ Use exactly one worksheet with two plain text columns or one simple Word table h
 
 [Three-minute demo, date validation API, printable checklist and measured limitations](docs/VALIDATION.md) · [Report a synthetic example](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new/choose) · [Maintenance](ROADMAP.md)
 
-When using the browser, currency **words** and codes need manual review. Use Python for پوند, ریال and تومان. A matching count of currency signs can hide a wrong amount. Compare £5 €6 with £6 €5. Prefer explicit spacing around dates and unrelated numbers.
+Review unsupported currency names and codes, unit conversions, and ambiguous amounts manually. Prefer explicit spacing around dates and unrelated numbers.

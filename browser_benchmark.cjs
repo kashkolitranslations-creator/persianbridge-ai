@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const htmlPath = process.argv[2] || path.join(__dirname, 'review.html');
-const fixturePath = path.join(__dirname, 'examples', 'browser-benchmark.csv');
+const fixturePath = process.argv[3] || path.join(__dirname, 'examples', 'browser-benchmark.csv');
 const script = fs.readFileSync(htmlPath, 'utf8').split('<script>')[1]?.split('</script>')[0];
 if (!script) throw new Error('Expected the standalone browser checker script');
 

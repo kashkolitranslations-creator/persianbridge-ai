@@ -28,6 +28,25 @@ The runner calls the same CSV reader and reviewer as the standalone browser page
 
 To repeat the baseline, run `git show 0a6263321847fbc1e12187062f22b06254859efe:review.html > baseline-review.html` and then `node browser_benchmark.cjs baseline-review.html`. The offline and reminder changes address access and usability. Both builds missed negation, changed units, swapped same-currency amounts between people, a written-currency substitution and a changed identifier. Both flagged a valid written-out number and a valid date written in day-first order. Review meaning and these formats manually.
 
+## Browser reference, currency and unit checks
+
+The browser compares ASCII reference IDs such as `ZX-28` when the row uses a case or reference label. Persian and Arabic-Indic digits are normalized. For selected written currencies (such as pounds, euros and their Persian equivalents) and units (such as km, metres, mg and grams), the checker compares the term attached to the same number when each side has one matching occurrence. Ambiguous repetitions, unsupported terms and unit conversions need human review. The report uses `identifier_mismatch`, `written_currency_mismatch` and `unit_mismatch`.
+
+The [30 fictional cases](../examples/browser-terms-benchmark.csv) were [committed before implementation and scoring](https://github.com/kashkolitranslations-creator/persianbridge-ai/commit/24a9b951a159e1dda7b8f7bd16241b242f693966). The set contains 15 seeded error rows and 15 valid rows.
+
+| Browser build | Errors caught | Errors missed | False warnings | Correct rows clear |
+|---|---:|---:|---:|---:|
+| v0.2.0-pilot.2 | 5 / 15 | 10 / 15 | 1 / 15 | 14 / 15 |
+| Reference, currency and unit checks | 13 / 15 | 2 / 15 | 1 / 15 | 14 / 15 |
+
+```sh
+git show v0.2.0-pilot.2:review.html > baseline-review.html
+node browser_benchmark.cjs baseline-review.html examples/browser-terms-benchmark.csv
+node browser_benchmark.cjs review.html examples/browser-terms-benchmark.csv
+```
+
+The two remaining error rows involve dropped negation and amounts swapped between people. The false warning is an equivalent kilometre-to-metre conversion, which the browser leaves for manual judgment. In the original 28-row benchmark, the updated checker caught 12 of 14 seeded errors (previously 9) and flagged the same 2 of 14 valid rows. Both sets were designed by the maintainer side with fictional material. They demonstrate specific behavior and give no estimate of field accuracy.
+
 ## Review a Translate Toolkit export
 
 Use [Translate Toolkit’s po2csv command](https://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/csv2po.html) to export a bilingual Gettext PO file. This workflow is tested with version 3.21.4.
