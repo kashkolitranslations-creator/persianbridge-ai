@@ -2,7 +2,7 @@
 
 [**Try the demo**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [Share pilot feedback](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md)
 
-[فارسی](README.fa.md) · [Pilot releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [Benchmark results](docs/VALIDATION.md#browser-reference-currency-and-unit-checks) · [Translate Toolkit workflow](docs/VALIDATION.md#review-a-translate-toolkit-export) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
+[فارسی](README.fa.md) · [Releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [Benchmark results](docs/VALIDATION.md#browser-reference-currency-and-unit-checks) · [Translate Toolkit workflow](docs/VALIDATION.md#review-a-translate-toolkit-export) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
 
 Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
 
@@ -27,6 +27,10 @@ pb-check examples/demo.po
 The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn from six public Persian catalogues. These are controlled tests on public files. The projects have not been counted as users. The command-line check supports translated singular and plural PO entries, paired JSON objects and bilingual CSV. The browser supports text and CSV.
 
 ## Translator pilot feedback
+
+[**Four new responses and reproducible tests**](docs/PILOT_RESULTS.md) · [Try meaning checks](https://kashkolitranslations-creator.github.io/persianbridge-ai/#batch-title)
+
+Seven colleagues have provided requested feedback across two rounds. The latest four described AI-assisted exercises. Two agency owners expressed interest in ongoing use. Agency deployment remains unconfirmed. In the browser, select **Try meaning checks** to compare weekdays, timing, tenant and landlord roles, and permission versus obligation. Reviewers can now test corrections and prepare a handover. The demonstrations use fictional text.
 
 Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He highlighted numerical discrepancies, dates and reference numbers as risks in translation review.
 
@@ -86,7 +90,7 @@ The browser checks for empty fields and differences in signed numbers, four curr
 
 Choose **Try a CSV example** to see switched fees and deadlines, a currency reassignment alongside an amount change, and a missing percent sign. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
 
-The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves flagged row numbers and warning codes. Text remains in the browser. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks. To review a Gettext translation exported by Translate Toolkit, open its `po2csv` output directly. [Reproduce the example and browser benchmark](docs/VALIDATION.md#browser-benchmark).
+The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves original flagged row numbers and warning codes only. Open any flagged row to try a correction and add a note. The optional **Download handover (.txt)** export includes differing values and notes, which may be sensitive. Edits stay in the tab and do not update the input CSV. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks. To review a Gettext translation exported by Translate Toolkit, open its `po2csv` output directly. [Reproduce the example and browser benchmark](docs/VALIDATION.md#browser-benchmark).
 
 ## Python quick start
 

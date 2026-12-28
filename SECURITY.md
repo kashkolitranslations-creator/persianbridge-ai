@@ -4,7 +4,7 @@ Use synthetic examples in public. Never upload case files, translations, credent
 
 مشکل امنیتی را در صورت امکان از بخش خصوصی Security گزارش کنید. اگر این گزینه موجود نیست، فقط راه تماس خصوصی بخواهید. جزئیات آسیب‌پذیری یا متن واقعی را عمومی نکنید.
 
-Processing code does not send data or collect telemetry. File locations, shell arguments and browser sessions can persist in history, backups or extensions. Avoid confidential command arguments and shared or synced folders. Protect PDF output like the original. Reports disclose row positions and issue types. Use trusted files on an updated device. Document readers are not sandboxed. Size checks cannot prevent all resource exhaustion. Use small batches. Dependencies and build tools need periodic review.
+Processing code does not send data or collect telemetry. File locations, shell arguments and browser sessions can persist in history, backups or extensions. Avoid confidential command arguments and shared or synced folders. Protect PDF output like the original. The standard CSV report discloses row positions and issue types. The separate opt-in handover text file includes differing values and reviewer notes. Treat it like the original. Clearing the tab cannot delete files you already saved. Use trusted files on an updated device. Document readers are not sandboxed. Size checks cannot prevent all resource exhaustion. Use small batches. Dependencies and build tools need periodic review.
 
 ## Catalogue automation
 

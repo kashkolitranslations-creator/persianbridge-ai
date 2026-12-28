@@ -1,5 +1,11 @@
 # Change history
 
+## Unreleased
+
+- Compare selected legal roles, permission, obligation, weekdays and relative timing in English–Persian text and CSV. Try the eight-row example in the browser.
+- Test corrections and add local review notes. Export values and notes only by opting into the separate text handover. The standard CSV keeps its existing format.
+- Document [pilot evidence and limitations](docs/PILOT_RESULTS.md) and check context prompts in CI.
+
 ## 0.2.0
 - Review PO plural forms, flag missing forms in partial translations and report skipped entries. Verify the browser dictionary on every CI run.
 - Reproduce a Persian placeholder mismatch in the django-allauth validation layer with an isolated translation override.

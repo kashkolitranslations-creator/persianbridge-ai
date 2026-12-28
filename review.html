@@ -63,6 +63,15 @@ summary{font-weight:650;cursor:pointer}
 .batch input::file-selector-button{background:#e6f2f1;border:1px solid #608885;color:#154e4e;padding:10px 12px;border-radius:7px;cursor:pointer}
 footer{font-size:1rem}
 @media(max-width:520px){header{align-items:start}.header-actions{width:100%;justify-content:space-between}textarea{min-height:106px}button{font-size:.9rem}#check{flex:1 0 100%}}
+#handover:not([hidden]){display:block;background:#edf7f4;border:1px solid #bad5ce;padding:15px;border-radius:12px;margin-top:12px}
+#handover p,.row-review p{margin:.4em 0;font-size:.94em}
+#handover button,.row-review label{margin-top:10px}
+#handover input,.row-review input{width:18px;height:18px;margin-inline:0 9px;vertical-align:middle;accent-color:#105e53}
+.row-review{margin:.5em 0;padding:.45em .7em;border-radius:8px;background:#f4f8fa}
+.row-review textarea{min-height:70px;font-size:1rem;line-height:1.5}
+.row-review summary{padding:.25em;overflow-wrap:anywhere}
+#batch-results{padding-inline-start:1.9em}
+@media(max-width:520px){.warning-values{grid-template-columns:1fr}.batch button{max-width:100%;overflow-wrap:anywhere}}
 </style>
 <main>
 <header><span class="brand" dir="ltr"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#105e53"/><path d="M7 27V14m26 13V14M7 25Q20 5 33 25M7 28h26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11" r="3" fill="#ffc66b"/></svg>PersianBridge AI</span>
@@ -88,11 +97,20 @@ footer{font-size:1rem}
 <input id="batch-file" type="file" accept=".csv,text/csv" aria-describedby="batch-intro">
 <nav>
 <button id="batch-demo"></button>
+<button id="context-demo"></button>
 <button id="batch-download" disabled></button>
 <button id="batch-clear"></button>
 </nav>
 <p id="batch-status" role="status"></p>
 <p id="batch-caution" hidden></p>
+<div id="handover" hidden>
+<strong id="hand-title"></strong>
+<p id="handover-summary" role="status"></p>
+<p id="hand-help"></p>
+<p id="hand-privacy"></p>
+<label><input type="checkbox" id="hand-opt" autocomplete="off"><span id="hand-consent"></span></label>
+<button id="hand-download" disabled></button>
+</div>
 <ol id="batch-results" hidden></ol>
 </section>
 <footer>
@@ -103,13 +121,31 @@ footer{font-size:1rem}
 <script>
 const el=id=>document.getElementById(id);
 const copy={
+contextDemo:['Try meaning checks','نمونهٔ بررسی معنا'],
+handover:['Reviewer handover','تحویل به بازبین'],
+handHelp:['Open a flagged row to test a correction or leave a note. Edits stay in this tab and do not change your CSV. Save your notes before clearing, reloading or changing files.','برای آزمودن اصلاح یا افزودن یادداشت، ردیف هشدار را باز کنید. تغییرات فقط در این زبانه‌اند و فایل CSV را تغییر نمی‌دهند. پیش از پاک کردن، بارگذاری مجدد یا تغییر فایل، یادداشت‌ها را ذخیره کنید.'],
+handPrivacy:['The optional text report includes differing values and notes that may be sensitive. Keep it private. A review mark records your decision only.','گزارش متنی اختیاری شامل مقادیر متفاوت و یادداشت‌هایی است که ممکن است حساس باشند. آن را خصوصی نگه دارید. علامت بررسی فقط نظر شما را ثبت می‌کند.'],
+consent:['Include differing values and notes in a separate text file','مقادیر متفاوت و یادداشت‌ها در یک فایل متنی جداگانه ذخیره شوند'],
+handDownload:['Download handover (.txt)','دریافت گزارش بازبینی (.txt)'],
+openRow:['Review row','بازبینی ردیف'],marked:['Marked as reviewed','بررسی‌شده به انتخاب بازبین'],
+initial:['Original warnings','هشدارهای اولیه'],latest:['After recheck','پس از بررسی مجدد'],
+tryEdit:['Translation to recheck','ترجمه برای بررسی مجدد'],recheck:['Recheck translation','بررسی مجدد ترجمه'],
+needsCheck:['Edited. Run the check again.','ویرایش شد. دوباره بررسی کنید.'],
+note:['Reviewer note (optional)','یادداشت بازبین (اختیاری)'],
+markRow:['I reviewed this row','این ردیف را بررسی کردم'],
+flaggedRows:['Initially flagged','هشدار اولیه'],cleared:['Clear on recheck','بدون هشدار پس از بررسی مجدد'],
+reviewedCount:['Marked reviewed','بررسی‌شده'],pendingEdits:['Edited without recheck','ویرایش‌شده و در انتظار بررسی'],
+weekday:['Check the weekday. The day names differ.','نام روزهای هفته متفاوت است. روز را بررسی کنید.'],
+sequence:['Check the timing. Before and after may have been reversed.','زمان را بررسی کنید. ممکن است قبل و بعد جابه‌جا شده باشند.'],
+party:['Check the parties. The tenant and landlord may have been exchanged.','طرفین را بررسی کنید. ممکن است مستأجر و موجر جابه‌جا شده باشند.'],
+modality:['Check whether the text grants permission or imposes an obligation.','بررسی کنید که متن اجازه می‌دهد یا تکلیفی را الزامی می‌کند.'],
 'slot-demo':['Placeholder example','نمونهٔ متغیر'],
 limits:['What gets checked?','چه مواردی بررسی می‌شود؟'],
 dev:['Check PO and JSON files with the CLI or GitHub Action','راهنمای بررسی فایل‌های PO و JSON در خط فرمان و گیت‌هاب'],
 placeholder:['Placeholders differ. Check names, counts and argument order.','متغیرهای متن متفاوت‌اند. نام، تعداد و ترتیب آرگومان‌ها را بررسی کنید.'],
 title:['Review a translation','بررسی ترجمه'],
 intro:['Compare English and Persian on this device. Start with an example or paste a pair.','متن فارسی و انگلیسی را روی همین دستگاه مقایسه کنید. یک نمونه را باز کنید یا دو متن را وارد کنید.'],
-scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -. Also compares common placeholders, written currencies, units and labelled references. Check possible order and negation changes manually.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است. برخی متغیرها، نام‌های ارز، واحدها و شماره‌های مرجع نیز بررسی می‌شوند. ترتیب اعداد و منفی بودن جمله را دستی کنترل کنید.'],
+scope:['Checks for empty fields and differences in numbers, currency symbols, percentages and year-first dates written with / or -. Also compares common placeholders, written currencies, units and labelled references. Prompts compare selected weekdays, before and after, tenant and landlord, and permission and obligation. Multiple cues, omissions and paraphrases may be missed. Review meaning manually.','این ابزار خالی بودن کادرها، اعداد، نمادهای ارز، درصدها و تاریخ‌هایی را بررسی می‌کند که با سال شروع می‌شوند و جداکنندهٔ آن‌ها / یا - است. برخی متغیرها، نام‌های ارز، واحدها و شماره‌های مرجع نیز بررسی می‌شوند. برخی تفاوت‌های روز هفته، قبل و بعد، موجر و مستأجر، اجازه و الزام را گوشزد می‌کند. ممکن است حذف، بازنویسی یا نشانه‌های متعدد تشخیص داده نشوند. معنا را دستی کنترل کنید.'],
 src:['Source','متن مبدأ'],dst:['Translation','متن مقصد'],check:['Check text','بررسی متن'],
 fix:['Show corrected example','نمایش نمونهٔ اصلاح‌شده'],demo:['Try an example','نمونه'],clear:['Clear','پاک کردن'],
 foot:['Local checks only · Currency and percentage symbols £ € $ ﷼ % ٪. Check meaning and date calendars manually. Use Python for preferred terms and checks across rows.','بررسی روی دستگاه شما انجام می‌شود. نمادهای قابل بررسی £ € $ ﷼ % ٪ هستند. معنا و تقویم تاریخ‌ها را دستی بررسی کنید. برای بررسی واژه‌های ترجیحی و مقایسهٔ ردیف‌ها از پایتون استفاده کنید.'],
@@ -158,7 +194,9 @@ function render(){
  el('offline-help').textContent=txt('offlineHelp');
  el('batch-caution').textContent=txt('batchCaution');
  const batchLabels={'batch-title':'batchTitle','batch-intro':'batchIntro','batch-file-label':'batchFile',
-  'batch-demo':'batchDemo','batch-download':'batchDownload','batch-clear':'batchClear'};
+  'batch-demo':'batchDemo','context-demo':'contextDemo','batch-download':'batchDownload','batch-clear':'batchClear',
+  'hand-title':'handover','hand-help':'handHelp','hand-privacy':'handPrivacy',
+  'hand-consent':'consent','hand-download':'handDownload'};
  for(const [id,key] of Object.entries(batchLabels))el(id).textContent=txt(key);
  if(reviewed)check(); else show();
  renderBatch();
@@ -319,6 +357,45 @@ function fields(s){
 }
 const positional=t=>/^%[sdif]$/.test(t);
 
+// Only compare a single explicit cue on each side. No inference from missing words.
+const cueSets={
+ weekday:[
+  ['monday','دوشنبه'],['tuesday','سهشنبه'],['wednesday','چهارشنبه'],
+  ['thursday','پنجشنبه'],['friday','جمعه'],['saturday','شنبه'],['sunday','یکشنبه']
+ ],
+ sequence:[['before','قبل از','پیش از'],['after','بعد از','پس از']],
+ party:[['tenant','tenants','مستأجر','مستأجران','مستاجر','مستاجران'],['landlord','landlords','موجر','موجران']],
+ modality:[['may','میتواند','میتوانند','میتوانید','میتوانی','میتوانم','میتوانیم','مجاز است'],['must','باید','موظف است','ملزم است']]
+};
+const cueIndex=new Map();
+for(const [key,pairs] of Object.entries(cueSets)){
+ pairs.forEach((terms,index)=>terms.forEach(term=>cueIndex.set(term,{key,index})));
+}
+function contextCues(text){
+ const result=new Map();
+ const plain=text.replace(/\{[^{}\n]{0,100}\}|%\(\w+\)[sdif]/gu,' ')
+  .normalize('NFC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0640]/g,'');
+ const words=plain.match(/(?:یک|دو|سه|چهار|پنج)[ ‌]شنبه(?!\p{L})|می[ ‌]توان(?:ند|ید|یم|د|م|ی)(?!\p{L})|(?:قبل|بعد|پس|پیش) +از(?!\p{L})|(?:مجاز|ملزم|موظف) +است(?!\p{L})|[\p{L}\p{N}_‌]+/gu)||[];
+ for(const word of words){
+  const term=word.toLowerCase().replace(/ +/g,' ').replace(/[ ‌](?=شنبه|توان)/g,'');
+  const cue=cueIndex.get(term);
+  if(!cue)continue;
+  // "May" can be a month. Limit this prompt to explicit permission contexts.
+  if(term==='may'&&!/\b(?:you|we|they|he|she|it|party|tenant|landlord|buyer|seller|applicant|user|customer|visitor|employee|member|client|holder)s?\s+may\s+(?!not\b|be\b|have\b)[a-z]+\b/i.test(plain))continue;
+  result.set(cue.key,result.has(cue.key)?null:{...cue,word,english:/[A-Za-z]/.test(word)});
+ }
+ return result;
+}
+function compareCues(a,b,changes){
+ const source=contextCues(a),target=contextCues(b);
+ for(const [key,left] of source){
+  const right=target.get(key);
+  if(!left||!right||left.english===right.english||left.index===right.index)continue;
+  if(key==='modality'&&(negativeCue(a).length||negativeCue(b).length))continue;
+  changes[key]=[[left.word],[right.word]];
+ }
+}
+
 function inspectPair(a,b){
  if(blank(a))return {flags:['empty'],changes:{}};
  if(blank(b))return {flags:['missing'],changes:{}};
@@ -393,6 +470,7 @@ function inspectPair(a,b){
  }
  const arabicLetter=/\p{Script=Arabic}/u;
  if((/[A-Za-z]/.test(a)&&arabicLetter.test(b))||(/[A-Za-z]/.test(b)&&arabicLetter.test(a))){
+  compareCues(a,b,changes);
   const cues=[negativeCue(a),negativeCue(b)];
   if(cues[0].length!==cues[1].length){
    const other=cues[0].length?b:a;
@@ -439,6 +517,7 @@ for(const id of ['a','b'])el(id).oninput=reset;
 const csvSizeLimit=2*1024*1024;
 const csvRowLimit=2000;
 const warningCodes={
+ weekday:'weekday_review',sequence:'timing_review',party:'party_review',modality:'modality_review',
  empty:'empty_source',missing:'empty_target',number:'number_mismatch',
  date:'date_mismatch',money:'currency_mismatch',percent:'percent_mismatch',
  placeholder:'placeholder_mismatch',order:'number_order_review',negation:'negation_review',identifier:'identifier_mismatch',writtenMoney:'written_currency_mismatch',unit:'unit_mismatch'
@@ -501,18 +580,129 @@ function reviewCsv(text){
  const findings=[];
  rows.forEach((row,index)=>{
   const result=inspectPair(row[source],row[target]);
-  if(result.flags.length)findings.push({row:index+1,...result});
+  if(result.flags.length)findings.push({row:index+1,source:row[source],original:row[target],...result});
  });
  return {total:rows.length,findings};
 }
 
 let batchResult=null,batchRequest=0;
+// A separate, opt-in text file. Keep the standard CSV code-only.
+function reviewSummary(batch){
+ let checked=0,cleared=0,pending=0;
+ for(const f of batch.findings){
+  if(f.verified)checked++;
+  if(f.recheck&&!f.recheck.flags.length)cleared++;
+  if(f.draft!==undefined&&!f.recheck)pending++;
+ }
+ return [txt('flaggedRows')+': '+batch.findings.length,txt('cleared')+': '+cleared,
+  txt('reviewedCount')+': '+checked,txt('pendingEdits')+': '+pending].join(' · ');
+}
+function updateSummary(){
+ el('handover-summary').textContent=reviewSummary(batchResult);
+}
+function handoverText(batch){
+ const safe=value=>JSON.stringify(String(value)).replace(/[\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g,
+  ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'));
+ const lines=['PersianBridge AI · '+txt('handover'),reviewSummary(batch),txt('handPrivacy'),txt('batchCaution')];
+ function describe(result){
+  if(!result.flags.length)lines.push(txt('ok'));
+  for(const flag of result.flags){
+   lines.push(warningCodes[flag]+' · '+txt(flag==='empty'?'batchSource':flag));
+   const pair=result.changes[flag];
+   if(pair)lines.push(txt('src')+': '+pair[0].map(safe).join(' | '),txt('dst')+': '+pair[1].map(safe).join(' | '));
+  }
+ }
+ for(const f of batch.findings){
+  lines.push('',txt('batchRow')+' '+f.row+' · '+txt(f.verified?'marked':'openRow'),txt('initial'));
+  describe(f);
+  if(f.recheck){lines.push(txt('latest'));describe(f.recheck)}
+  else if(f.draft!==undefined)lines.push(txt('needsCheck'));
+  if(f.note)lines.push(txt('note')+': '+safe(f.note));
+ }
+ return lines.join('\n')+'\n';
+}
+function handoverRow(f){
+ const panel=document.createElement('details'),title=document.createElement('summary');
+ panel.className='row-review';
+ panel.append(title);
+ const label=()=>{title.textContent=txt('batchRow')+' '+f.row+' · '+txt(f.verified?'marked':'openRow')};
+ label();
+ panel.ontoggle=()=>{
+  f.expanded=panel.open;
+  if(!panel.open||panel.children.length>1)return;
+  const add=(tag,text)=>{
+   const element=document.createElement(tag);
+   if(text)element.textContent=text;
+   panel.append(element);
+   return element;
+  };
+  const field=(key,value,max)=>{
+   const wrapper=add('label',txt(key)),input=document.createElement('textarea');
+   input.value=value;
+   input.dir='auto';
+   input.autocomplete='off';
+   input.spellcheck=false;
+   input.maxLength=max;
+   wrapper.append(input);
+   return input;
+  };
+  const confirm=document.createElement('input');
+  confirm.type='checkbox';
+  confirm.checked=!!f.verified;
+  const state=()=>{
+   label();
+   updateSummary();
+  };
+  if(!f.flags.includes('empty')){
+   const editor=field('tryEdit',f.draft??f.original,Math.max(20000,f.original.length));
+   const button=add('button',txt('recheck'));
+   const result=add('p');
+   result.setAttribute('role','status');
+   const status=()=>{
+    confirm.disabled=f.draft!==undefined&&!f.recheck;
+    result.textContent=f.recheck?(f.recheck.flags.length?f.recheck.flags.map(txt).join(' '):txt('ok')):
+     (confirm.disabled?txt('needsCheck'):'');
+   };
+   editor.oninput=()=>{
+    f.draft=editor.value;
+    f.recheck=null;
+    f.verified=confirm.checked=false;
+    status();state();
+   };
+   button.onclick=()=>{
+    f.draft=editor.value;
+    f.recheck=inspectPair(f.source,f.draft);
+    f.verified=confirm.checked=false;
+    status();state();
+   };
+   status();
+  }
+  const note=field('note',f.note||'',500);
+  note.oninput=()=>{f.note=note.value};
+  const mark=add('label',txt('markRow'));
+  mark.prepend(confirm);
+  confirm.onchange=()=>{f.verified=confirm.checked;state()};
+ };
+ panel.open=!!f.expanded;
+ return panel;
+}
+el('hand-download').onclick=()=>{
+ if(!batchResult?.findings?.length||!el('hand-opt').checked)return;
+ downloadLocal(handoverText(batchResult),'text/plain','persianbridge-handover.txt');
+};
+el('hand-opt').onchange=()=>{el('hand-download').disabled=!el('hand-opt').checked};
+
 function renderBatch(){
  const list=el('batch-results');
  const format=new Intl.NumberFormat(fa?'fa':'en',{useGrouping:false});
  const labelRow=row=>txt('batchRow')+' '+format.format(row);
  el('batch-download').disabled=!batchResult?.findings;
  el('batch-caution').hidden=!batchResult?.findings;
+ el('handover').hidden=!batchResult?.findings?.length;
+ el('hand-opt').checked=false;
+ el('hand-download').disabled=true;
+ el('handover-summary').textContent='';
+ if(batchResult?.findings?.length)updateSummary();
  el('batch-status').textContent='';
  list.replaceChildren();
  list.hidden=!batchResult?.findings?.length;
@@ -524,7 +714,8 @@ function renderBatch(){
  }
  const n=format.format(batchResult.findings.length),total=format.format(batchResult.total);
  el('batch-status').textContent=fa?n+' ردیف از '+total+' ردیف هشدار دارد.':n+' of '+total+' rows flagged.';
- for(const {row,flags,changes} of batchResult.findings){
+ for(const finding of batchResult.findings){
+  const {row,flags,changes}=finding;
   const item=document.createElement('li');
   item.value=row;
   const warnings=document.createElement('ul');
@@ -536,7 +727,7 @@ function renderBatch(){
    if(changes[flag])warning.append(renderValues(changes[flag],flag));
    warnings.append(warning);
   }
-  item.append(warnings);
+  item.append(warnings,handoverRow(finding));
   list.append(item);
  }
 }
@@ -580,10 +771,23 @@ el('batch-file').onchange=async()=>{
  batchResult=reviewCsv(text);
  renderBatch();
 };
-el('batch-demo').onclick=()=>{
+const meaningExample=[
+ 'source,target',
+ 'The tenant pays.,موجر می‌پردازد.',
+ 'You may withdraw.,باید انصراف دهید.',
+ 'Closed on Friday.,شنبه تعطیل است.',
+ 'Call before the meeting.,پس از جلسه تماس بگیرید.',
+ 'The tenant pays.,مستأجر می‌پردازد.',
+ 'You may withdraw.,می‌توانید انصراف دهید.',
+ 'Closed on Friday.,جمعه تعطیل است.',
+ 'Call before the meeting.,پیش از جلسه تماس بگیرید.'
+].join('\n');
+el('context-demo').onclick=()=>loadExample(meaningExample);
+el('batch-demo').onclick=()=>loadExample(csvExample);
+function loadExample(example){
  batchRequest++;
  el('batch-file').value='';
- batchResult=reviewCsv(csvExample);
+ batchResult=reviewCsv(example);
  renderBatch();
 };
 el('batch-clear').onclick=()=>{
@@ -598,10 +802,13 @@ el('batch-download').onclick=()=>{
  const lines=['row,warnings',...batchResult.findings.map(({row,flags})=>
   row+','+flags.map(flag=>warningCodes[flag]).join(';')
  )];
- const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+ downloadLocal(lines.join('\r\n')+'\r\n','text/csv','persianbridge-review.csv');
+};
+function downloadLocal(body,mime,filename){
+ const url=URL.createObjectURL(new Blob([body],{type:mime+';charset=utf-8'}));
  const link=document.createElement('a');
  link.href=url;
- link.download='persianbridge-review.csv';
+ link.download=filename;
  link.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };

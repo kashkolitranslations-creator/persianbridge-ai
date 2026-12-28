@@ -28,7 +28,9 @@ def main():
                     if state == "results":
                         page.click("#slot-demo")
                         page.click("#batch-demo")
-                        page.locator("summary").click()
+                        page.locator(".row-review summary").first.click()
+                        page.locator(".row-review textarea").first.wait_for()
+                        page.locator("#limits").click()
                         assert page.locator("#out dd").all_text_contents() == [
                             "{reference}",
                             "{ref}",
@@ -42,7 +44,7 @@ def main():
                     print(width, lang, state, issues)
                     failures += len(issues)
                     if state == "results":
-                        page.locator("summary").click()
+                        page.locator("#limits").click()
             page.close()
         browser.close()
     if failures:

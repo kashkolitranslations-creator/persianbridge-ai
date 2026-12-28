@@ -135,6 +135,58 @@ def check_csv_review(page):
     )
 
 
+def check_handover(page):
+    page.click("#context-demo")
+    assert page.inner_text("#batch-status") == "4 of 8 rows flagged."
+    assert [
+        entry.get_attribute("data-warning")
+        for entry in page.locator(".batch-warnings li").all()
+    ] == ["party_review", "modality_review", "weekday_review", "timing_review"]
+    assert page.locator(".batch-warnings dd").first.inner_text() == "tenant"
+    page.click("#batch-demo")
+    first = page.locator(".row-review").first
+    first.locator("summary").click()
+    edit, note = first.locator("textarea").nth(0), first.locator("textarea").nth(1)
+    confirm = first.locator("input")
+    assert "۳۸۰" in edit.input_value()
+    assert page.locator("#hand-download").is_disabled()
+    edit.fill("هزینه درخواست: £۳۰۰.")
+    assert confirm.is_disabled()
+    first.locator("button").click()
+    expect(first.locator("[role=status]")).to_contain_text("No warnings")
+    note.fill("Verified with example\n<img> =123")
+    confirm.check()
+    expect(page.locator("#handover-summary")).to_contain_text("Clear on recheck: 1")
+    expect(page.locator("#handover-summary")).to_contain_text("Marked reviewed: 1")
+    page.check("#hand-opt")
+    with page.expect_download() as report:
+        page.click("#hand-download")
+    body = Path(report.value.path()).read_text()
+    assert report.value.suggested_filename == "persianbridge-handover.txt"
+    assert 'Source: "£300"' in body and 'Translation: "£380"' in body
+    assert "After recheck" in body and "Marked as reviewed" in body
+    assert "Verified with example\\n<img>" in body and "Application fee" not in body
+    with page.expect_download() as codes:
+        page.click("#batch-download")
+    csv = Path(codes.value.path()).read_text()
+    assert "Verified" not in csv and "£" not in csv and "1,number_mismatch" in csv
+    page.click("#lang")
+    assert page.locator("#hand-download").is_disabled()
+    assert confirm.is_checked() and "Verified" in note.input_value()
+    assert "۳۰۰" in edit.input_value() and not page.locator("img").count()
+    edit.fill("هزینه درخواست: £۴۲۰.")
+    assert not confirm.is_checked() and confirm.is_disabled()
+    first.locator("button").click()
+    expect(first.locator("[role=status]")).to_contain_text("اعداد")
+    page.click("#lang")
+    page.click("#batch-clear")
+    assert page.locator("#handover").is_hidden()
+    assert not page.locator(".row-review").count()
+    assert not page.is_checked("#hand-opt")
+    assert not page.inner_text("#handover-summary")
+    print("PASS handover, privacy, recheck, edit invalidation and clear")
+
+
 def run():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
@@ -242,6 +294,7 @@ def run():
             and page.locator("#a:focus").count()
         )
         check_csv_review(page)
+        check_handover(page)
         assert not external
         print(
             "PASS demo, Persian RTL, mobile width, keyboard focus after clear, no external requests"
