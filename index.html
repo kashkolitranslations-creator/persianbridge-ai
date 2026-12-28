@@ -31,8 +31,10 @@ output.warn{background:#fff1d9;border-color:#984509;color:#652e02}
 .batch #batch-results>li{padding-block:.6em;border-bottom:1px solid #c8d7d4}
 .batch-warnings{padding-inline-start:0;list-style:none}
 .batch-warnings li{padding-inline-start:0;margin-block:.25em}
-.warning-values{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin:.15em 0 .5em;font-size:.94em}
-.warning-values div{min-width:0}
+.warning-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:.15em 0 .5em;font-size:.94em}
+.warning-values div{min-width:0;padding:.4rem .65rem;border-radius:6px;background:#ffecd1;border-inline-start:4px solid #a54b0a;color:#592703}
+.warning-values div+div{background:#dceffd;border-color:#236693;color:#0e405f}
+.warning-values bdi{font-weight:700;font-variant-numeric:tabular-nums}
 .warning-values dt{font-weight:650}
 .warning-values dd{margin:0;overflow-wrap:anywhere}
 button:disabled{opacity:.55;cursor:default}
@@ -99,6 +101,8 @@ batchSource:['Source text missing.','متن مبدأ وارد نشده است.']
 offlineDownload:['Download offline reviewer','دریافت نسخهٔ آفلاین'],
 offlineHelp:['Save the HTML file while connected. Open it in your browser later to review text and CSV files without internet.','این فایل HTML را هنگام اتصال ذخیره کنید. بعداً آن را در مرورگر باز کنید تا بدون اینترنت متن و فایل CSV را بررسی کنید.'],
 batchCaution:['Review meaning, negation, and omissions manually, even when no rows are flagged.','معنا، منفی بودن جمله و موارد حذف‌شده را دستی بررسی کنید، حتی اگر هیچ ردیفی هشدار ندارد.'],
+order:['Same figures in a different order. Check which item each number belongs to.','ترتیب اعداد تغییر کرده است. بررسی کنید هر عدد به کدام مورد مربوط است.'],
+negation:['Possible change in negation. Read both sentences and confirm whether the meaning is reversed.','احتمال تغییر در منفی یا مثبت بودن جمله وجود دارد. معنای هر دو جمله را بررسی کنید.'],
 identifier:['Labelled references differ.','شماره‌های مرجع متفاوت‌اند.'],
 writtenMoney:['Check the written currency for the same amount.','نام ارز را برای مبلغ یکسان بررسی کنید.'],
 unit:['Check the unit for the same number.','واحد را برای عدد یکسان بررسی کنید.'],
@@ -111,9 +115,9 @@ money:['Currency symbols or associated amounts differ.','نماد ارز یا م
 ok:['No warnings from these checks. Please verify meaning, dates, units and who receives each payment.','این بررسی‌ها هشداری نشان ندادند. لطفاً معنا، تاریخ‌ها، واحدها و دریافت‌کنندهٔ هر پرداخت را بررسی کنید.']};
 let fa=0, reviewed=false;
 const txt=id=>copy[id][fa];
-function show(keys=[],details=[]){
+function show(keys=[]){
  el('out').className=keys.length?'warn':'';
- el('out').textContent=keys.length?[...keys.map(txt),...details].join('\n'):txt('wait');
+ el('out').textContent=keys.length?keys.map(txt).join('\n'):txt('wait');
 }
 function render(){
  document.documentElement.lang=fa?'fa':'en';
@@ -168,12 +172,6 @@ const hasDifference=diff=>diff.some(values=>values.length);
 function displayValues(values){
  const list=values.map(value=>value.startsWith('%')?value.slice(1)+'%':value).join(fa?'، ':', ');
  return fa?list.replaceAll('.','٫').replaceAll('%','٪').replace(/[0-9]/g,digit=>'۰۱۲۳۴۵۶۷۸۹'[Number(digit)]):list;
-}
-function amountDetails(change){
- if(!change)return [];
- return change.flatMap((values,index)=>values.length?[
-  txt(index===0?'sourceOnly':'translationOnly')+' · '+displayValues(values)
- ]:[]);
 }
 const symbols=s=>(s.match(/[£€$﷼]/g)||[]).sort().join('');
 function paired(s,percent){
@@ -233,11 +231,11 @@ function contextualAmounts(values,all,currency,percentage){
  const bindings=uniqueBindings([...(currency??[]),...(percentage??[])]);
  return values.map(value=>repeated.has(value)?value:bindings.get(value)??value);
 }
-const referenceContext=/\b(?:case|references?|docket|identifiers?|claim|file\s+no)\b|شماره|شناسه|پرونده|مرجع/iu;
+const referenceContext=/\b(?:case|invoice|references?|docket|identifiers?|claim|file\s+no)\b|شماره|شناسه|پرونده|مرجع|فاکتور/iu;
 const referenceId=/(?<![\p{L}\p{N}])[A-Za-z]{2,8}-[0-9]{2,10}(?![\p{L}\p{N}])/gu;
 const termAliases=new Map();
 const termGroups=[
- ['writtenMoney','GBP',['british pounds','pounds sterling','pounds','pound','پوند بریتانیا','پوند']],
+ ['writtenMoney','GBP',['british pounds','pounds sterling','pounds','pound','پوند بریتانیا','پوندی','پوند']],
  ['writtenMoney','EUR',['euros','euro','یورو']],
  ['writtenMoney','USD',['us dollars','us dollar','دلار آمریکا','دلار امریکا']],
  ['writtenMoney','IRR',['iranian rials','iranian rial','ریال ایران','ریال']],
@@ -283,6 +281,11 @@ function termChanges(before,after){
  return change;
 }
 const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
+// Cue presence is a review prompt, never a verdict about meaning or scope.
+function negativeCue(text){
+ const match=text.match(/\b(?:not|never|cannot|without|[a-z]+n['’]t|non[- ]?refundable)\b|(?<!\p{L})(?:نیست(?:م|ی|یم|ید|ند)?|نبود(?:م|ی|یم|ید|ند)?|ندارد|ندارند|نکنید|نکن|نشود|نشد|نخواهد|بازنگردانید|نمی[‌ ]?\p{L}+|بدون|غیر[‌ ]?قابل)(?!\p{L})/iu);
+ return match?[match[0]]:[];
+}
 function inspectPair(a,b){
  if(blank(a))return {flags:['empty'],changes:{}};
  if(blank(b))return {flags:['missing'],changes:{}};
@@ -290,8 +293,10 @@ function inspectPair(a,b){
  const sourceDates=yearFirstDates(a);
  const translationDates=yearFirstDates(b);
  const bothHaveDates=sourceDates.values.length>0&&translationDates.values.length>0;
- const sourceAmounts=amounts(bothHaveDates?sourceDates.remaining:a);
- const translationAmounts=amounts(bothHaveDates?translationDates.remaining:b);
+ const labelled=referenceContext.test(a)||referenceContext.test(b);
+ const quantities=text=>amounts(labelled?latin(text).replace(referenceId,' '):text);
+ const sourceAmounts=quantities(bothHaveDates?sourceDates.remaining:a);
+ const translationAmounts=quantities(bothHaveDates?translationDates.remaining:b);
  const numberDifference=differences(sourceAmounts,translationAmounts);
  const numbersChanged=hasDifference(numberDifference);
 
@@ -322,7 +327,7 @@ function inspectPair(a,b){
  if(sourceSigns.length!==translationSigns.length||(!numbersChanged&&rateDifference&&hasDifference(rateDifference))){
   changes.percent=rateDifference??differences(sourceSigns.map(()=>'%'),translationSigns.map(()=>'%'));
  }
- if(referenceContext.test(a)||referenceContext.test(b)){
+ if(labelled){
   const refs=differences(latin(a).match(referenceId)||[],latin(b).match(referenceId)||[]);
   if(hasDifference(refs))changes.identifier=refs;
  }
@@ -331,13 +336,48 @@ function inspectPair(a,b){
   const change=termChanges(sourceTerms[key],translationTerms[key]);
   if(hasDifference(change))changes[key]=change;
  }
+ // Accept one unambiguous currency symbol opposite one matching written amount.
+ if(changes.money && !numbersChanged && sourceAmounts.length===1 &&
+    sourceSymbols.length+translationSymbols.length===1){
+  const marker=sourceSymbols||translationSymbols;
+  const price=sourceSymbols?sourceMoney:translationMoney;
+  const term=(sourceSymbols?translationTerms:sourceTerms).writtenMoney.get(sourceAmounts[0]);
+  if(term && price?.[0]===marker+sourceAmounts[0] &&
+     ((marker==='£'&&term.code==='GBP')||(marker==='€'&&term.code==='EUR')))delete changes.money;
+ }
+ // Ignore the order of structured references and mixed-currency lists.
+ if(!numbersChanged && !changes.date && sourceAmounts.length>1 && !changes.money && !changes.percent &&
+    new Set(sourceSymbols+translationSymbols).size<=1 &&
+    !latin(a).match(referenceId) && !latin(b).match(referenceId) &&
+    sourceAmounts.some((v,i)=>v!==translationAmounts[i])){
+  changes.order=[sourceAmounts,translationAmounts];
+ }
+ const arabicLetter=/\p{Script=Arabic}/u;
+ if((/[A-Za-z]/.test(a)&&arabicLetter.test(b))||(/[A-Za-z]/.test(b)&&arabicLetter.test(a))){
+  const cues=[negativeCue(a),negativeCue(b)];
+  if(cues[0].length!==cues[1].length)changes.negation=cues;
+ }
  return {flags:Object.keys(changes),changes};
 }
 function check(){
  reviewed=true;
  const {flags,changes}=inspectPair(el('a').value,el('b').value);
- const details=['number','identifier','writtenMoney','unit'].flatMap(key=>amountDetails(changes[key]));
- show(flags,details);
+ el('out').className=flags.length?'warn':'';
+ el('out').replaceChildren();
+ const groups=new Map();
+ for(const flag of flags){
+  const key=JSON.stringify(changes[flag]);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(flag);
+ }
+ for(const labels of groups.values()){
+  el('out').append(labels.map(txt).join(' '));
+  const flag=labels[0];
+  const comparison=renderValues(changes[flag]);
+  comparison.dataset.warning=warningCodes[flag];
+  comparison.setAttribute('aria-label',labels.map(txt).join(' '));
+  el('out').append(comparison);
+ }
  if(!flags.length)el('out').textContent=txt('ok');
 }
 el('check').onclick=check;
@@ -352,7 +392,7 @@ const csvRowLimit=2000;
 const warningCodes={
  empty:'empty_source',missing:'empty_target',number:'number_mismatch',
  date:'date_mismatch',money:'currency_mismatch',percent:'percent_mismatch',
- identifier:'identifier_mismatch',writtenMoney:'written_currency_mismatch',unit:'unit_mismatch'
+ order:'number_order_review',negation:'negation_review',identifier:'identifier_mismatch',writtenMoney:'written_currency_mismatch',unit:'unit_mismatch'
 };
 const csvExample=[
  'source,target',
