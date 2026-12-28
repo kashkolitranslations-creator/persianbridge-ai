@@ -1,6 +1,7 @@
 # Change history
 
 ## Unreleased
+- Highlight source and translation values side by side, compare invoice IDs, and prompt for possible number-order and negation changes in browser text and CSV. See the six-row follow-up fixture and false-warning analysis.
 - Choose trusted DOCX and XLSX tables or plain XLIFF 1.2 and 2.0 files on desktop. Export numbered CSV warnings and try a three-row fictional pilot.
 - Download the standalone browser checker in one click and see a manual-meaning reminder with CSV results.
 - Reproduce the browser benchmark and review a tested Translate Toolkit export.

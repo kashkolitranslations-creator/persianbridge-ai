@@ -47,6 +47,27 @@ node browser_benchmark.cjs review.html examples/browser-terms-benchmark.csv
 
 The two remaining error rows involve dropped negation and amounts swapped between people. The false warning is an equivalent kilometre-to-metre conversion, which the browser leaves for manual judgment. In the original 28-row benchmark, the updated checker caught 12 of 14 seeded errors (previously 9) and flagged the same 2 of 14 valid rows. Both sets were designed by the maintainer side with fictional material. They demonstrate specific behavior and give no estimate of field accuracy.
 
+## Follow-up browser checks
+
+Use the [six fictional rows](../examples/follow-up.csv) in the browser CSV reviewer. Rows 1–3 are the prompted examples. Rows 4–6 are maintainer-created corrections. The earlier browser at commit `65d1d62` flagged the invoice digits, missed the reordered counts and warned about currency on both refund rows. The updated browser reports only the following rows.
+
+| Row | Code | What to review |
+| --- | --- | --- |
+| 1 | `identifier_mismatch` | Compare AB-204 with AB-240. The hyphen belongs to the ID. |
+| 2 | `number_order_review` | Compare 80, 15, 65 with 80, 65, 15 and verify which forms were returned. |
+| 3 | `negation_review` | Check whether the refund condition was reversed. |
+
+The browser compares the order of otherwise matching numbers, excluding labelled IDs and some structured or mixed-currency cases. It cannot determine who a value belongs to. It compares the presence of selected English and Persian negation cues, including “not” and “نیست”. Paraphrases, multiple negatives, scope and unrecognised forms can cause false warnings or misses. Single £ or € amounts can match selected written equivalents. These additions apply to browser text and CSV only.
+
+| Existing fictional set | Earlier errors flagged | Updated errors flagged | Earlier valid rows flagged | Updated valid rows flagged |
+| --- | ---: | ---: | ---: | ---: |
+| 28 rows | 12/14 | 14/14 | 2/14 | 3/14 |
+| 30 rows | 13/15 | 15/15 | 1/15 | 1/15 |
+
+The additional false warning is row 24 in the 28-row set. The people and their amounts were correctly reordered together. These are known development cases, not a measure of real-world accuracy. A warning on an erroneous row does not prove that every defect on it was identified.
+
+Run `node browser_benchmark.cjs` and `node browser_benchmark.cjs review.html examples/browser-terms-benchmark.csv`. With Playwright and Chromium installed, `python browser_checks.py` also verifies the six-row example, downloaded codes and bilingual display.
+
 ## Review a Translate Toolkit export
 
 Use [Translate Toolkit’s po2csv command](https://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/csv2po.html) to export a bilingual Gettext PO file. This workflow is tested with version 3.21.4.

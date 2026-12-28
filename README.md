@@ -28,6 +28,30 @@ Tom Mehri reported trying the translation reviewer and finding it straightforwar
 
 — Tom Mehri, Persian–English translator, 28 December 2026. Quoted with permission.
 
+### Follow-up tests and changes
+
+On 28 December 2026, the same three colleagues reported a second trial after receiving individual prompts that day. They reviewed fictional examples supplied by the maintainer. These are follow-up exercises. Routine use and independent retesting of the changes below remain unverified. Excerpts appear with permission.
+
+**Mehdi · Invoice reference AB-204 versus AB-240**
+
+> One improvement I would suggest is colour-coded, side-by-side highlighting of discrepancies to make reviewing longer documents even more efficient.
+
+The browser now highlights complete labelled invoice IDs in separate, colour-coded source and translation columns.
+
+**Adam · Returned and accepted form counts reversed**
+
+> One feature I would particularly welcome in future versions is a contextual warning when identical numerical values appear in a different sequence or are associated with different meanings. This would be especially useful when reviewing complex administrative, financial and legal documents.
+
+A new prompt shows the two number sequences. The reviewer must still match values to their roles. A valid change in word order can trigger the same prompt.
+
+**Tom · Missing negative in a £45 refund clause**
+
+> One improvement I would love to see is a dedicated warning for potentially missing negations, particularly in contractual, financial and legal texts.
+
+The browser now prompts for review when it detects a negative expression on only one side of a Persian–English pair. It also recognises £45 and ۴۵ پوندی as matching in this example.
+
+[Try the three examples and three corrections](examples/follow-up.csv) · [See results and false warnings](docs/VALIDATION.md#follow-up-browser-checks)
+
 ## Try it without installing Python
 
 Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.

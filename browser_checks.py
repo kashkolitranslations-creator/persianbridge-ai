@@ -82,9 +82,9 @@ def check_csv_review(page):
     assert records.first.locator("dd").all_text_contents() == ["£175.5", "£157.5"]
     load_csv(
         Path("examples/browser-terms-benchmark.csv").read_bytes(),
-        "14 of 30 rows flagged.",
+        "16 of 30 rows flagged.",
     )
-    assert records.count() == 14
+    assert records.count() == 16
     assert records.nth(0).get_attribute("value") == "1"
     assert records.nth(0).locator("dd").all_text_contents() == ["ZX-28", "ZY-28"]
     changed_currency = page.locator('[data-warning="written_currency_mismatch"]').first
@@ -97,6 +97,23 @@ def check_csv_review(page):
     assert "1,identifier_mismatch" in exported
     assert "5,written_currency_mismatch" in exported
     assert "9,unit_mismatch" in exported
+    assert "25,negation_review" in exported
+    assert "29,number_order_review" in exported
+    load_csv(Path("examples/follow-up.csv").read_bytes(), "3 of 6 rows flagged.")
+    assert [row.get_attribute("value") for row in records.all()] == ["1", "2", "3"]
+    assert records.first.locator("dd").all_text_contents() == ["AB-204", "AB-240"]
+    assert records.nth(1).locator("dd").all_text_contents() == [
+        "80, 15, 65",
+        "80, 65, 15",
+    ]
+    with page.expect_download() as download:
+        page.click("#batch-download")
+    assert Path(download.value.path()).read_text().splitlines() == [
+        "row,warnings",
+        "1,identifier_mismatch",
+        "2,number_order_review",
+        "3,negation_review",
+    ]
     load_csv(b"source,target,source\na,b,c", "unique column headers")
     load_csv(b"source,target\na,b\nmissing", "Row 2")
     load_csv(b'source,target\n"unclosed,b', "Check the CSV quotes")
@@ -142,6 +159,21 @@ def run():
         no_warnings = "No warnings from these checks."
         for a, b, expected in [
             ("£10 €20", "£20 €10", "Currency"),
+            (
+                "The £45 fee is not refundable.",
+                "هزینهٔ ۴۵ پوندی قابل استرداد است.",
+                "Possible change",
+            ),
+            ("قابل استرداد نیست", "Refundable", "Possible change"),
+            ("Not refundable", "قابل استرداد نیست", no_warnings),
+            (
+                "The £45 fee is refundable.",
+                "هزینهٔ ۴۵ یورویی قابل استرداد است.",
+                "Currency",
+            ),
+            ("12 returned, 21 accepted", "۲۱ برگشت، ۱۲ پذیرفته شد", "different order"),
+            ("Invoice AB-12, fee £39", "فاکتور AB-۲۱ مبلغ £۳۸", "Numbers differ"),
+            ("References AB-12, CD-34", "مراجع CD-۳۴ و AB-۱۲", no_warnings),
             ("£10 €20", "۲۰€ ۱۰£", no_warnings),
             ("½", "⅓", "Numbers"),
             ("−.5", "-۰٫۵", no_warnings),
@@ -168,6 +200,15 @@ def run():
             page.click("#check")
             assert expected in page.inner_text("#out"), (a, b)
             print("PASS", a, b, expected)
+        page.fill("#a", "Invoice AB-204")
+        page.fill("#b", "فاکتور AB-۲۴۰")
+        page.click("#check")
+        assert page.locator("#out dd").all_text_contents() == ["AB-204", "AB-240"]
+        page.click("#lang")
+        assert page.locator("#out dd").all_text_contents() == ["AB-۲۰۴", "AB-۲۴۰"]
+        page.fill("#b", "فاکتور AB-۲۰۴")
+        assert page.locator("#out dd").count() == 0
+        page.click("#lang")
         page.click("#demo")
         assert "Currency" in page.inner_text("#out")
         page.screenshot(path="docs/review.png", full_page=True)

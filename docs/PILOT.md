@@ -19,7 +19,7 @@ Save [pilot.csv](../examples/pilot.csv) using GitHub's **Download raw file** but
 | --- | --- |
 | 1 | The same £75 appears in two digit scripts. No warning is expected. |
 | 2 | 12 became 21. Look for a number warning. Change ۲۱ to ۱۲ and check again. |
-| 3 | The Persian text says the item is refundable. It should say قابل استرداد نیست. The checker can miss this reversal. |
+| 3 | The Persian text says the item is refundable. It should say قابل استرداد نیست. The browser now prompts for a negation check on this example. The desktop reader still misses it. Always review the meaning yourself. |
 
 </details>
 
