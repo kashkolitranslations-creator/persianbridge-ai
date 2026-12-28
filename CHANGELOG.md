@@ -1,6 +1,8 @@
 # Change history
 
 ## Unreleased
+- Check common placeholders in Python and the bilingual browser. Add a composite GitHub Action and pb-check for paired JSON, CSV and translated singular PO entries.
+- Add a 1,000-case regression matrix, a pinned six-project comparison and an offline accessibility check. Refine negation prompts and add a dedicated software example.
 - Highlight source and translation values side by side, compare invoice IDs, and prompt for possible number-order and negation changes in browser text and CSV. See the six-row follow-up fixture and false-warning analysis.
 - Choose trusted DOCX and XLSX tables or plain XLIFF 1.2 and 2.0 files on desktop. Export numbered CSV warnings and try a three-row fictional pilot.
 - Download the standalone browser checker in one click and see a manual-meaning reminder with CSV results.

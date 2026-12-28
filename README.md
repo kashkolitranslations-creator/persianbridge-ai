@@ -8,6 +8,20 @@ Review Persian–English translation pairs on your device. Start with a syntheti
 
 [Try a second fictional review or a two-session team pilot](docs/PILOT.md) · [Review a Word, Excel or plain XLIFF file on desktop](#optional-documents)
 
+## For software translators and maintainers
+
+A translated notification can look fluent while replacing `{user}` with `{name}`. Use **Placeholder example** in the [browser](https://kashkolitranslations-creator.github.io/persianbridge-ai/) to see the difference, or run the checker from an active virtual environment in this repository.
+
+```sh
+python -m pip install ".[po]"
+pb-check examples/fa.json --source examples/en.json
+pb-check examples/demo.po
+```
+
+[Use the GitHub Action or CLI](docs/CATALOG.md) · [Reproduce the six-project comparison](docs/CATALOG_RESULTS.md) · [See the changed JSON example](examples/fa-mismatch.json)
+
+The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn from six public Persian catalogues. These are controlled tests on public files. The projects have not been counted as users. The command-line check supports translated singular PO entries, paired JSON objects and bilingual CSV. The browser supports text and CSV.
+
 ## Translator pilot feedback
 
 Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He highlighted numerical discrepancies, dates and reference numbers as risks in translation review.
@@ -93,6 +107,7 @@ Use UTF-8 CSV with unique source,target columns. Quote commas and line breaks. K
 |---|---|
 | empty_source / empty_target | Missing content, including invisible formatting alone |
 | number_mismatch | Signs, decimals, leading zeros, grouping and repetition |
+| placeholder_mismatch | Changed field names, counts or unnumbered percent argument order |
 | date_mismatch | Three numeric components in order, separated by slash, dot or hyphen |
 | currency_mismatch / percent_mismatch | Currency or percentage marker added, changed or lost |
 | duplicate_target / inconsistent_target | Different sources share a target, or one source has different targets, compared with the first occurrence |

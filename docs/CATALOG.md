@@ -1,0 +1,67 @@
+# Check a translation catalogue
+
+PersianBridge checks whether a translated string still contains the placeholders that the program will fill. For example, replacing `{number}` with `{invoice_number}` changes the lookup name. Review that change before shipping.
+
+## Install
+
+Use Python 3.10 or newer in an active virtual environment. From a checkout, one command installs the CLI and its optional PO reader.
+
+```sh
+python -m pip install ".[po]"
+```
+
+To install directly from the tested code revision with Git available, use this instead.
+
+```sh
+python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@661fee3af0ad892d2c47bbf1fb092f34b0ba6cb8"
+```
+
+## Try a check
+
+Run from the project root. The first three should exit 0. The last should exit 1 with `row 1: placeholder_mismatch`.
+
+```sh
+pb-check examples/demo.po
+pb-check examples/fa.json --source examples/en.json
+pb-check examples/follow-up.csv
+pb-check examples/fa-mismatch.json --source examples/en.json
+```
+
+Exit 0 means no structural findings in supported entries. Exit 1 means review findings. Exit 2 means a missing dependency, an unreadable or unsupported file, or no eligible rows. Up to 100 numbered findings are shown, followed by totals. Files stay unchanged. The command prints no translation text or JSON keys. Use the browser for separate linguistic review. The CLI deliberately leaves language judgements out of automatic build failures.
+
+| Input | What counts as one row |
+| --- | --- |
+| PO | A translated, non-fuzzy, non-obsolete singular entry, in file order. Blank translations and plurals are skipped. This is not a completeness check. |
+| JSON | One path in the sorted union of both objects' leaf paths, compared by exact key. Missing and extra keys are flagged. Use nested objects with string leaves. Arrays, duplicate keys, empty objects and non-string leaves are rejected. |
+| CSV | A data row below unique headers including `source` and `target`. Quoted commas and multiline cells are supported. |
+
+Use trusted UTF-8 files up to 5 MB each, 50,000 rows, 20,000 characters per field and at most 32 nested JSON object levels. Avoid sensitive file names. The browser accepts text and CSV. Use the command line for PO and paired JSON.
+
+Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$d` and `%s`. Names are case-sensitive ASCII identifiers. Percent conversions cover s, d, i and f. Counts must match. Named and indexed fields can move, but unnumbered percent conversions must retain their sequence. Literal double percent is ignored. These checks cannot distinguish every template dialect or literal brace, evaluate ICU messages, validate plural rules, parse complex format specifications or detect swapped values with identical argument types.
+
+## GitHub Actions
+
+In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. Use the pinned revision and read-only permissions. This example uses a GitHub-hosted Linux runner with Python 3.12.
+
+```yaml
+name: Check translations
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  translations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: kashkolitranslations-creator/persianbridge-ai@661fee3af0ad892d2c47bbf1fb092f34b0ba6cb8
+        with:
+          source: examples/en.json
+          target: examples/fa.json
+```
+
+For a PO or CSV, omit the source input and set target to the file path. Each step checks one target. The Action runs Bash and Python on the runner. It fetches a hash-checked polib wheel for PO files only. The target must be inside the workspace. Do not use private client data in pull requests, logs or examples. See [the Action test run](https://github.com/kashkolitranslations-creator/persianbridge-ai/actions/runs/52324819863) and [measurements](CATALOG_RESULTS.md).
