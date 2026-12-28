@@ -8,7 +8,7 @@ Review Persian–English translation pairs on your device. Start with a syntheti
 
 ## Translator pilot feedback
 
-Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He compared how the tool presents source and translated values for numerical information, dates and references.
+Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He highlighted numerical discrepancies, dates and reference numbers as risks in translation review.
 
 > I believe it could become a valuable addition to a translator’s quality assurance workflow, improving efficiency without compromising the importance of human linguistic judgement.
 
