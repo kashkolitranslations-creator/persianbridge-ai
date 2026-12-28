@@ -6,11 +6,11 @@ jobs:
   core:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-15]
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
         python: ['3.10', '3.12']
         # Run both macOS interpreters sequentially on one runner.
         exclude:
-          - os: macos-15
+          - os: macos-15-intel
             python: '3.10'
     runs-on: ${{ matrix.os }}
     steps:
