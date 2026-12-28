@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PersianBridge fictional demonstration\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: examples/pilot:1
+msgid "Permit fee: £175.50."
+msgstr "هزینهٔ مجوز: £۱۵۷٫۵۰."
+
+#: examples/pilot:2
+msgid "Review date: 2027/11/09."
+msgstr "تاریخ بازبینی: ۲۰۲۷-۱۱-۹."
+
+#: examples/pilot:3
+msgid "Note, for reviewer: check the file."
+msgstr "یادداشت برای بازبین: پرونده را بررسی کنید."

@@ -11,6 +11,33 @@ Precision = TP / flagged. Recall = TP / 18 errors. False positive rate = FP / 16
 
 The new detections are swapped, misbound and percent. Both versions warn about spelling out two and rearranging date components for a different locale. Both miss a value assigned to the wrong person, lost negation, a changed unit and a changed letter identifier. This is a development set written alongside the fixes. It overrepresents known cases. Scores cannot be extrapolated to real documents or the browser. Independent blind tests with reviewed labels are still needed.
 
+## Browser benchmark
+
+Run the browser-specific benchmark from the repository root with Node.js.
+
+```sh
+node browser_benchmark.cjs
+```
+
+The runner calls the same CSV reader and reviewer as the standalone browser page. The [28 fictional cases](../examples/browser-benchmark.csv) were [committed with their labels before scoring](https://github.com/kashkolitranslations-creator/persianbridge-ai/commit/fa284312913cb6c9af83c706addfb278fda2ccaf). They contain 14 deliberate errors and 14 valid controls. Each row counts once. A flag on an error row counts as a detection and the individual categories can be inspected in the cases. This is a maintainer-designed set with no external reviewer or real client text.
+
+| Browser checker | Detected errors | Missed errors | False warnings | Correct rows clear |
+|---|---:|---:|---:|---:|
+| Prior build `0a62633` | 9 / 14 | 5 / 14 | 2 / 14 | 12 / 14 |
+| Offline download build | 9 / 14 | 5 / 14 | 2 / 14 | 12 / 14 |
+
+To repeat the baseline, run `git show 0a6263321847fbc1e12187062f22b06254859efe:review.html > baseline-review.html` and then `node browser_benchmark.cjs baseline-review.html`. The offline and reminder changes address access and usability. Both builds missed negation, changed units, swapped same-currency amounts between people, a written-currency substitution and a changed identifier. Both flagged a valid written-out number and a valid date written in day-first order. Review meaning and these formats manually.
+
+## Review a Translate Toolkit export
+
+Use [Translate Toolkit’s po2csv command](https://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/csv2po.html) to export a bilingual Gettext PO file. This workflow is tested with version 3.21.4.
+
+```sh
+po2csv examples/translate-toolkit-fa.po toolkit-review.csv
+```
+
+Open the output directly in the browser reviewer. The file's `location` column can remain in place. The checker uses `source` and `target`, and the report refers to the original CSV data rows. Reproduce with the [fictional PO](../examples/translate-toolkit-fa.po) and [generated CSV](../examples/translate-toolkit-fa.csv). The example flags row 1 for £175.50 versus £157.50 and leaves rows 2 and 3 clear. Use the original PO or your localization workflow for any edits.
+
 ## Three-minute demonstration
 
 1. Open review.html locally. Choose Try an example. The fee changed from £125.50 to €152.50. Switch to فارسی while the warning is visible. Choose the correction to restore the source value. This button only loads the fixed synthetic example.

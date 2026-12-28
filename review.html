@@ -9,6 +9,7 @@
 body{margin:0;background:#f3f6f5;color:#102e37;font:17px/1.6 system-ui,sans-serif}
 main{max-width:920px;margin:auto;padding:5vw 4vw}
 header,label,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.header-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header{border-bottom:2px solid #176659;padding-bottom:1em;color:#16564c;font-weight:bold}
 h1{font-size:clamp(24px,4vw,36px);margin:1em 0 .25em}
 p{margin:.4em 0 1.3em}
@@ -39,9 +40,15 @@ footer{margin-top:24px;font-size:15px}
 @media(max-width:650px){section{grid-template-columns:1fr}textarea{min-height:100px}}
 </style>
 <main>
-<header>PersianBridge AI <button id="lang" lang="fa">فارسی</button></header>
+<header>PersianBridge AI
+<div class="header-actions">
+<a id="offline-download" download="persianbridge-review.html" hidden></a>
+<button id="lang" lang="fa">فارسی</button>
+</div>
+</header>
 <h1 id="title"></h1><p id="intro"></p>
 <p id="scope"></p>
+<p id="offline-help" hidden></p>
 <section>
 <label><span id="src"></span><textarea dir="auto" id="a" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
 <label><span id="dst"></span><textarea dir="auto" id="b" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
@@ -59,6 +66,7 @@ footer{margin-top:24px;font-size:15px}
 <button id="batch-clear"></button>
 </nav>
 <p id="batch-status" role="status"></p>
+<p id="batch-caution" hidden></p>
 <ol id="batch-results" hidden></ol>
 </section>
 <footer>
@@ -88,6 +96,9 @@ batchHeaders:['Use unique column headers including source and target.','سرست
 batchEmpty:['Add at least one data row after the headers.','پس از سرستون‌ها دست‌کم یک ردیف داده وارد کنید.'],
 batchRead:['Could not read the file as UTF-8.','خواندن فایل با رمزگذاری UTF-8 ممکن نبود.'],
 batchSource:['Source text missing.','متن مبدأ وارد نشده است.'],
+offlineDownload:['Download offline reviewer','دریافت نسخهٔ آفلاین'],
+offlineHelp:['Save the HTML file while connected. Open it in your browser later to review text and CSV files without internet.','این فایل HTML را هنگام اتصال ذخیره کنید. بعداً آن را در مرورگر باز کنید تا بدون اینترنت متن و فایل CSV را بررسی کنید.'],
+batchCaution:['Review meaning, negation, and omissions manually, even when no rows are flagged.','معنا، منفی بودن جمله و موارد حذف‌شده را دستی بررسی کنید، حتی اگر هیچ ردیفی هشدار ندارد.'],
 batchRow:['Row','ردیف'],noValue:['No value found','مقداری پیدا نشد'],
 wait:['Ready for review','آماده بررسی'],empty:['Enter source text.','متن مبدأ را وارد کنید.'],
 missing:['Translation missing.','ترجمه وارد نشده است.'],number:['Numbers differ.','اعداد متفاوت‌اند.'],
@@ -108,6 +119,9 @@ function render(){
  el('lang').textContent=fa?'English':'فارسی';
  for(const id of ['title','intro','scope','src','dst','check','demo','fix','clear','foot'])el(id).textContent=txt(id);
  el('pilot-feedback').textContent=txt('pilotFeedback');
+ el('offline-download').textContent=txt('offlineDownload');
+ el('offline-help').textContent=txt('offlineHelp');
+ el('batch-caution').textContent=txt('batchCaution');
  const batchLabels={'batch-title':'batchTitle','batch-intro':'batchIntro','batch-file-label':'batchFile',
   'batch-demo':'batchDemo','batch-download':'batchDownload','batch-clear':'batchClear'};
  for(const [id,key] of Object.entries(batchLabels))el(id).textContent=txt(key);
@@ -346,6 +360,7 @@ function renderBatch(){
  const format=new Intl.NumberFormat(fa?'fa':'en',{useGrouping:false});
  const labelRow=row=>txt('batchRow')+' '+format.format(row);
  el('batch-download').disabled=!batchResult?.findings;
+ el('batch-caution').hidden=!batchResult?.findings;
  el('batch-status').textContent='';
  list.replaceChildren();
  list.hidden=!batchResult?.findings?.length;
@@ -439,5 +454,10 @@ el('batch-download').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
+if(document.location.protocol==='http:'||document.location.protocol==='https:'){
+ el('offline-download').href=document.location.pathname;
+ el('offline-download').hidden=false;
+ el('offline-help').hidden=false;
+}
 render();
 </script></html>

@@ -12,7 +12,7 @@ Open the demo linked above and choose **Try an example**. The source fee of £12
 
 For a second test, compare `Hearing: 2027/04/08.` with `تاریخ جلسه: ۲۰۲۷/۰۸/۰۴.`. The checker should flag the date. Change the translation date to `۲۰۲۷-۴-۸` and check again. Use the feedback link above to tell us what the demo caught or missed and whether it would fit your review process. Please use fictional text in the pilot and in public reports.
 
-For offline use, download the repository ZIP from GitHub’s Code menu, extract it, and open **review.html** in your browser.
+For offline use, choose **Download offline reviewer** in the live demo while connected. Open the saved HTML in your browser later. It can read local CSVs and export findings without a connection.
 
 ![Offline review showing the changed amount and currency](docs/review.png)
 
@@ -22,7 +22,7 @@ The browser checks for empty fields and differences in signed numbers, four curr
 
 Choose **Try a CSV example** to see switched fees and deadlines, a currency reassignment alongside an amount change, and a missing percent sign. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
 
-The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves flagged row numbers and warning codes. Text remains in the browser. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks.
+The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves flagged row numbers and warning codes. Text remains in the browser. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks. To review a Gettext translation exported by Translate Toolkit, open its `po2csv` output directly. [Reproduce the example and browser benchmark](docs/VALIDATION.md#browser-benchmark).
 
 ## Python quick start
 

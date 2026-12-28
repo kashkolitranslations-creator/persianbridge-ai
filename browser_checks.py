@@ -10,6 +10,7 @@ def check_csv_review(page):
     page.click("#lang")
     page.click("#batch-demo")
     assert page.inner_text("#batch-status") == "6 of 7 rows flagged."
+    assert "negation" in page.inner_text("#batch-caution")
     records = page.locator("#batch-results > li")
     assert records.count() == 6
     assert [records.nth(i).get_attribute("value") for i in range(6)] == [
@@ -43,6 +44,7 @@ def check_csv_review(page):
     )
     page.click("#lang")
     assert "ردیف" in page.inner_text("#batch-status")
+    assert "موارد حذف‌شده" in page.inner_text("#batch-caution")
     assert "تاریخ" in records.nth(2).inner_text()
     assert records.nth(0).locator("dd").all_text_contents() == ["£۳۰۰", "£۳۸۰"]
     assert page.evaluate("document.documentElement.scrollWidth<=360")
@@ -70,6 +72,14 @@ def check_csv_review(page):
     assert "Translation missing." in records.nth(1).inner_text()
     load_csv(b"source,target\nOK,OK", "0 of 1 rows flagged.")
     assert records.count() == 0
+    assert "negation" in page.inner_text("#batch-caution")
+    load_csv(
+        Path("examples/translate-toolkit-fa.csv").read_bytes(),
+        "1 of 3 rows flagged.",
+    )
+    assert records.count() == 1
+    assert records.first.get_attribute("value") == "1"
+    assert records.first.locator("dd").all_text_contents() == ["£175.5", "£157.5"]
     load_csv(b"source,target,source\na,b,c", "unique column headers")
     load_csv(b"source,target\na,b\nmissing", "Row 2")
     load_csv(b'source,target\n"unclosed,b', "Check the CSV quotes")
@@ -84,6 +94,7 @@ def check_csv_review(page):
     assert page.locator("#batch-file:focus").count()
     assert page.input_value("#batch-file") == ""
     assert page.inner_text("#batch-status") == ""
+    assert page.locator("#batch-caution").is_hidden()
     assert records.count() == 0 and page.locator("#batch-download").is_disabled()
     print(
         "PASS CSV sample, UTF-8, quoted records, validation, local report, Persian and reset"
@@ -93,7 +104,7 @@ def check_csv_review(page):
 def run():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
-        page = browser.new_page(viewport={"width": 980, "height": 740})
+        page = browser.new_page(viewport={"width": 980, "height": 740}, offline=True)
         external = []
         page.on(
             "request",
@@ -104,6 +115,7 @@ def run():
             ),
         )
         page.goto(Path("review.html").resolve().as_uri())
+        assert page.locator("#offline-download").is_hidden()
         feedback_url = (
             "https://github.com/kashkolitranslations-creator/persianbridge-ai"
             "/issues/new?template=pilot-feedback.md"
