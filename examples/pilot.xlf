@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="fictional.txt" source-language="en" target-language="fa" datatype="plaintext">
+    <body>
+      <trans-unit id="a"><source>Fee: £75</source><target>هزینه: £۷۵</target></trans-unit>
+      <trans-unit id="b"><source>12 items</source><target>۲۱ مورد</target></trans-unit>
+      <trans-unit id="c"><source>Not refundable</source><target>قابل استرداد</target></trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,9 +1,48 @@
 """Offline bilingual desktop interface. Requires Python with Tk support."""
 
 import tkinter as tk
-from tkinter import ttk
+from pathlib import Path
+from tkinter import filedialog, ttk
+from zipfile import BadZipFile
 
+from documents import process
 from persianbridge import check_translation, normalize
+
+
+def review_file(result):
+    path = filedialog.askopenfilename(
+        title="Trusted bilingual table or plain XLIFF | انتخاب فایل مطمئن",
+        filetypes=[("DOCX, XLSX, XLIFF", "*.docx *.xlsx *.xlf *.xliff")],
+    )
+    if not path:
+        return
+    if Path(path).suffix.lower() not in {".docx", ".xlsx", ".xlf", ".xliff"}:
+        result.set("Choose DOCX, XLSX, XLF or XLIFF.")
+        return
+    output = filedialog.asksaveasfilename(
+        title="New CSV report | گزارش جدید",
+        defaultextension=".csv",
+        filetypes=[("CSV", "*.csv")],
+        initialfile=Path(path).stem + "-review.csv",
+    )
+    if not output:
+        return
+    if Path(output).suffix.lower() != ".csv":
+        result.set("Use a new .csv filename.")
+        return
+    try:
+        summary = process(path, output)
+    except ImportError:
+        result.set("Install the optional packages in requirements-docs.txt.")
+    except FileExistsError:
+        result.set("Report already exists. Choose a new CSV filename.")
+    except (OSError, ValueError, KeyError, SyntaxError, RuntimeError, BadZipFile):
+        # Optional readers raise different exceptions. Keep document text private.
+        result.set(
+            "Cannot review this file. Check the format and output path. See README. | ساختار فایل و مسیر گزارش را بررسی کنید."
+        )
+    else:
+        result.set(summary + " · CSV saved | گزارش ذخیره شد · Check meaning manually.")
 
 
 def main():
@@ -49,6 +88,9 @@ def main():
     ttk.Button(controls, text="Normalize target | یکسان‌سازی", command=clean).pack(
         side="left"
     )
+    ttk.Button(
+        controls, text="Review file | بررسی فایل", command=lambda: review_file(result)
+    ).pack(side="left")
     ttk.Label(root, textvariable=result, wraplength=740).grid(
         row=5, column=0, sticky="w"
     )

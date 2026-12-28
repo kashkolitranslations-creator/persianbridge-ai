@@ -1,4 +1,4 @@
-"""Trusted local documents only. Audit one simple table or extract PDF text."""
+"""Trusted local documents only. Review Office tables or plain XLIFF, or extract PDF text."""
 
 import argparse
 from pathlib import Path
@@ -63,6 +63,65 @@ def table(path):
         raise ValueError("Expected DOCX or XLSX")
 
 
+def xliff_pairs(path):
+    """Read a narrow, plain-text XLIFF subset in document order."""
+    from defusedxml.ElementTree import ParseError, parse
+
+    try:
+        root = parse(path, forbid_dtd=True).getroot()
+    except (ParseError, LookupError) as exc:
+        raise ValueError("Invalid XLIFF XML") from exc
+    version = root.get("version")
+    if version not in ("1.2", "2.0"):
+        raise ValueError("Expected XLIFF 1.2 or 2.0")
+    ns = "{urn:oasis:names:tc:xliff:document:" + version + "}"
+    if root.tag != ns + "xliff":
+        raise ValueError("Unexpected XLIFF namespace")
+    legacy = version == "1.2"
+    pair = "trans-unit" if legacy else "segment"
+    container = "body" if legacy else "file"
+    structure = {
+        "xliff": {"file"},
+        container: {"group", "trans-unit" if legacy else "unit"},
+        pair: {"source", "target"},
+        "source": set(),
+        "target": set(),
+    }
+    structure["group"] = structure[container]
+    if legacy:
+        structure["file"] = {"body"}
+    else:
+        structure["unit"] = {"segment"}
+    count = 0
+    for node in root.iter():
+        name = node.tag.removeprefix(ns)
+        if node.get("translate", "yes") != "yes":
+            raise ValueError("Export translatable segments only")
+        if name not in ("source", "target") and (node.text or "").strip():
+            raise ValueError("Unexpected text outside XLIFF segments")
+        for child in node:
+            if (
+                not child.tag.startswith(ns)
+                or child.tag[len(ns) :] not in structure[name]
+                or (child.tail or "").strip()
+            ):
+                raise ValueError(
+                    "Use plain XLIFF without inline codes, notes or extensions"
+                )
+        if name == pair:
+            if [c.tag for c in node] not in (
+                [ns + "source"],
+                [ns + "source", ns + "target"],
+            ):
+                raise ValueError("Expected one source and at most one target")
+            count += 1
+            if count > 10000:
+                raise ValueError("Use at most 10,000 XLIFF segments")
+            yield node[0].text or "", (node[1].text or "") if len(node) == 2 else ""
+    if not count:
+        raise ValueError("No XLIFF segments found")
+
+
 def process(path, out):
     path = Path(path)
     if path.stat().st_size > 5_000_000:
@@ -79,6 +138,8 @@ def process(path, out):
         with open(out, "x", encoding="utf-8") as stream:
             stream.write("\n\f\n".join(pages))
         return f"Extracted {len(pages)} pages. Verify order and digits manually."
+    if path.suffix.lower() in (".xlf", ".xliff"):
+        return f"Flagged rows: {report(xliff_pairs(path), out)}"
     rows = iter(table(path))
     if next(rows, None) != ("source", "target"):
         raise ValueError("Expected source,target header")

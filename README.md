@@ -6,6 +6,8 @@
 
 Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
 
+[Try a second fictional review or a two-session team pilot](docs/PILOT.md) · [Review a Word, Excel or plain XLIFF file on desktop](#optional-documents)
+
 ## Translator pilot feedback
 
 Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He highlighted numerical discrepancies, dates and reference numbers as risks in translation review.
@@ -81,10 +83,15 @@ Numbers compare as unordered multisets. Swapping values between people can pass.
 In a Python 3.12 virtual environment run `python -m pip install -r requirements-docs.txt`. Use trusted small files only.
 
 ```sh
+python documents.py examples/pilot.xlf xliff-review.csv
 python documents.py pairs.xlsx excel-review.csv
 python documents.py pairs.docx word-review.csv
 python documents.py text.pdf extracted.txt
 ```
+
+For a file picker, run `python desktop_app.py` with Tk installed and choose **Review file**. Select a supported document and a new CSV filename. The report lists numbered rows and warning codes without the input text. Existing reports are never overwritten. The web demo still accepts text and CSV only.
+
+**XLIFF pilot.** Use a plain [1.2 example](examples/pilot.xlf) or a 2.0 file with the standard namespace and version. The reader accepts files and groups containing simple 1.2 trans-units in a body or 2.0 units with segments. Each pair needs a plain source and an optional plain target. A missing target gets a warning. Rows count pairs from 1 in file order across groups and files. No round-trip editing or schema validation. Inline markup, notes, headers, locked segments, extensions with extra elements and DTDs are outside this subset. Limit 10,000 pairs. Confirm the file's language direction yourself.
 
 Use exactly one worksheet with two plain text columns or one simple Word table headed source and target. No formulas, merged cells or tracked changes. Word text outside that table is ignored. PDF output includes the actual text. Only 1–50 unencrypted pages with extractable text are accepted. Verify reading order and characters manually. Scans, complex layouts and OCR are outside scope. Input cap 5 MB, Office declared expansion cap 25 MB. These limits do not make untrusted files safe.
 

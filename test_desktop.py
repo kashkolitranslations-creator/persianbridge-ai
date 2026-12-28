@@ -19,9 +19,12 @@ class DesktopCallbacks(unittest.TestCase):
         ):
             tk.Text.side_effect = [source, target]
             desktop_app.main()
-            check, clean = [
+            check, clean, review = [
                 call.kwargs["command"] for call in ttk.Button.call_args_list
             ]
+            with patch.object(desktop_app, "review_file") as file_review:
+                review()
+                file_review.assert_called_once_with(tk.StringVar.return_value)
             check()
             message = tk.StringVar.return_value.set.call_args.args[0]
             self.assertIn("اختلاف اعداد", message)
