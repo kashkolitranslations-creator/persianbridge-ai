@@ -13,6 +13,8 @@
 
 [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
+**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Stable package release v0.4.0](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases/tag/v0.4.0).
+
 ## Try a change locally
 
 [**Set up pre-commit or GitHub Actions**](docs/START.md) · [Download the Python package](docs/INSTALL.md) · [Example workflow](examples/translation-check.yml)
@@ -56,7 +58,11 @@ The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn f
 
 [**Four new responses and reproducible tests**](docs/PILOT_RESULTS.md) · [Try meaning checks](https://kashkolitranslations-creator.github.io/persianbridge-ai/#batch-title)
 
-Seven colleagues have provided requested feedback across two rounds. The latest four described AI-assisted exercises. Two agency owners expressed interest in ongoing use. Agency deployment remains unconfirmed. In the browser, select **Try meaning checks** to compare weekdays, timing, tenant and landlord roles, and permission versus obligation. Reviewers can now test corrections and prepare a handover. The demonstrations use fictional text.
+Seven colleagues have provided requested feedback across two rounds, including two translation agency owners. The four later written reviews describe AI-assisted exercises on fictional material. The original responses and follow-up trials are documented below and in [Pilot results](docs/PILOT_RESULTS.md).
+
+**Adoption update — 29 December 2026:** The maintainer reports that all seven colleagues, including the two agency owners, have since confirmed that they use PersianBridge regularly. This is a maintainer-reported account of their confirmations, not seven independently verified recurring users or verified agency deployments. The newer confirmations and usage periods, work-document counts and measured time savings have not yet been independently checked. The optional [weekly summary](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) is available to capture voluntary, non-confidential totals. [How we count use](docs/USAGE.md).
+
+In the browser, select **Try meaning checks** to compare weekdays, timing, tenant and landlord roles, and permission versus obligation. Reviewers can now test corrections and prepare a handover. The demonstrations use fictional text.
 
 Mehdi Arami, a Persian translator, reported trying both the built-in CSV example and a separate fictional Persian–English CSV. He highlighted numerical discrepancies, dates and reference numbers as risks in translation review.
 
