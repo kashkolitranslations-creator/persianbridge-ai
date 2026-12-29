@@ -116,11 +116,14 @@ footer{font-size:1rem}
 <footer>
 <span id="foot"></span><br>
 <a id="pilot-feedback" href="https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md" target="_blank" rel="noopener noreferrer"></a>
+<br><a id="week-link" target="_blank" rel="noopener noreferrer" href="https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html"></a> · <a id="impact-link" target="_blank" rel="noopener noreferrer" href="https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html"></a>
 </footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
 const copy={
+weekLink:['Private weekly summary','گزارش هفتگی خصوصی'],
+impactLink:['Catalogue audit','بررسی ترجمه‌های نرم‌افزاری'],
 contextDemo:['Try meaning checks','نمونهٔ بررسی معنا'],
 handover:['Reviewer handover','تحویل به بازبین'],
 handHelp:['Open a flagged row to test a correction or leave a note. Edits stay in this tab and do not change your CSV. Save your notes before clearing, reloading or changing files.','برای آزمودن اصلاح یا افزودن یادداشت، ردیف هشدار را باز کنید. تغییرات فقط در این زبانه‌اند و فایل CSV را تغییر نمی‌دهند. پیش از پاک کردن، بارگذاری مجدد یا تغییر فایل، یادداشت‌ها را ذخیره کنید.'],
@@ -189,6 +192,8 @@ function render(){
  el('lang').lang=fa?'en':'fa';
  el('lang').textContent=fa?'English':'فارسی';
  for(const id of ['title','intro','scope','src','dst','check','demo','slot-demo','dev','limits','fix','clear','foot'])el(id).textContent=txt(id);
+ el('week-link').textContent=txt('weekLink');
+ el('impact-link').textContent=txt('impactLink');
  el('pilot-feedback').textContent=txt('pilotFeedback');
  el('offline-download').textContent=txt('offlineDownload');
  el('offline-help').textContent=txt('offlineHelp');

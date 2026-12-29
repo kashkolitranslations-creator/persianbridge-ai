@@ -1,16 +1,34 @@
 # PersianBridge AI
 
-[**Try the demo**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [Share pilot feedback](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md)
+**Offline Persian–English translation checks for translators and software teams.** Compare amounts, dates and references in the browser, or catch renamed placeholders and missing JSON keys in a pull request. A human still needs to check the meaning.
 
-[فارسی](README.fa.md) · [Releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [Benchmark results](docs/VALIDATION.md#browser-reference-currency-and-unit-checks) · [Translate Toolkit workflow](docs/VALIDATION.md#review-a-translate-toolkit-export) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · MIT
+[**Open the reviewer**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [فارسی](README.fa.md) · [GitHub Action](https://github.com/kashkolitranslations-creator/persianbridge-check) · [Releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [Builds](https://github.com/kashkolitranslations-creator/persianbridge-ai/actions) · [MIT](LICENSE)
 
-Review Persian–English translation pairs on your device. Start with a synthetic example. These checks can miss errors and flag correct translations. A qualified person must review meaning, especially in legal and healthcare work.
+| Your task | Start here | What to expect |
+| --- | --- | --- |
+| Check a translation | [Try a fictional invoice](https://kashkolitranslations-creator.github.io/persianbridge-ai/#batch-title) | Compare £300 with £380. Correct the amount and recheck. Human review stays separate. |
+| Protect a software release | [Compare a change with its base](docs/CATALOG.md#compare-with-a-previous-version) | Allow an existing warning and catch a different one even when the count stays the same. |
+| Review team use | [Private weekly summary](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) | Enter totals voluntarily in English or Persian. No document upload or automatic submission. |
+| Inspect the evidence | [Explore 27 catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) | Inspect pinned revisions and three local reproductions. |
 
-[Try a second fictional review or a two-session team pilot](docs/PILOT.md) · [Review a Word, Excel or plain XLIFF file on desktop](#optional-documents)
+[One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
-**Start with a real example** · [Reproduce a Persian validation message defect](docs/CASE.md) · [Results dashboard](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4)
+## Try a change locally
 
-The CLI now checks translated plural forms and counts skipped PO entries. Run `node tools/check_interface.cjs` to check the browser’s own English and Persian labels. See the [maintenance record](docs/MAINTAINER.md).
+From a current source checkout with Python 3.10 or newer, run these two checks. CSV requires no extra packages. The first command exits 0 with an inherited warning. The second exits 1 because a different field broke. The released 0.3.0 package supports full checks only.
+
+```sh
+python catalog.py examples/review-current.csv --baseline examples/review-base.csv
+python catalog.py examples/review-regression.csv --baseline examples/review-base.csv
+```
+
+[Share a fictional test](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md) · [Report a public integration](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=integration.md) · [How we count use](docs/USAGE.md) · [Maintenance record](docs/MAINTAINER.md)
+
+## What the checker found
+
+[Explore 27 Persian catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) · [Reproduce the three findings](docs/AUDIT.md) · [Compare a change with its base revision](docs/CATALOG.md#compare-with-a-previous-version)
+
+We checked 12,161 translation pairs. Most of the 185 warnings involved local number formatting. We reproduced three issues in isolation, including a shipping label that returned one space and a date that lost its day and year. This is a maintainer audit of public files. The projects are not counted as users. [Compare the same files with GNU digit handling](docs/AUDIT.md#what-changed-when-we-allowed-gnu-integer-flags).
 
 ## A translation bug you can reproduce
 

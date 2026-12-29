@@ -1,0 +1,191 @@
+[
+  {
+    "name": "django",
+    "repo": "django/django",
+    "path": "django/conf/locale/fa/LC_MESSAGES/django.po",
+    "ref": "eff69951d072f181067d6feac0fa88adb7e9d0da",
+    "sha256": "b2ff44fac76e87038f9c6036ba4c691d4122a3c589cfefeb14f65dccef756e2f"
+  },
+  {
+    "name": "django-allauth",
+    "repo": "pennersr/django-allauth",
+    "path": "allauth/locale/fa/LC_MESSAGES/django.po",
+    "ref": "0bd3884053b543a0b1c100f2c278a378a708506f",
+    "sha256": "e0f20419fcec0f2658fda5016ea59ce34f30cb8742d6b762c6e2f94965fae068"
+  },
+  {
+    "name": "django-cms",
+    "repo": "django-cms/django-cms",
+    "path": "cms/locale/fa/LC_MESSAGES/django.po",
+    "ref": "d57927c07ad8f9510f062cb07bb62049fc23b23a",
+    "sha256": "f0f2ae92b87822f9963a579eace198442ce4db84d7bd403ca23b012f42f86be5"
+  },
+  {
+    "name": "django-debug-toolbar",
+    "repo": "django-commons/django-debug-toolbar",
+    "path": "debug_toolbar/locale/fa/LC_MESSAGES/django.po",
+    "ref": "c576e4b378edce00c76efd43cef5d1a53e3eb073",
+    "sha256": "c107e801ba8c1031cb96a67fa463940bd3f7e074c30d1d0a6d30f6155d8f2fc4"
+  },
+  {
+    "name": "django-import-export",
+    "repo": "django-import-export/django-import-export",
+    "path": "import_export/locale/fa/LC_MESSAGES/django.po",
+    "ref": "1643ef019cefa36f6c6b7616d6072c7e91ac36f0",
+    "sha256": "fff9d05b675eb4b888d62e807aae2108f0f458a0c5a0cda179be01d8b8033868"
+  },
+  {
+    "name": "django-oscar",
+    "repo": "django-oscar/django-oscar",
+    "path": "src/oscar/locale/fa/LC_MESSAGES/django.po",
+    "ref": "b2231ba8e6a8c3161515ccf4ec9e59ffc0439da5",
+    "sha256": "ec7f60ec70bf898c54b9a6b53a9fe449df7c35f0ef6ffd09f15f27691adfaf03"
+  },
+  {
+    "name": "django-rest-framework",
+    "repo": "encode/django-rest-framework",
+    "path": "rest_framework/locale/fa/LC_MESSAGES/django.po",
+    "ref": "e95187f0ba209dc9fdd279276797a07be5c8ade2",
+    "sha256": "65f3a92f8ee9bfa176cde860c34ef50e0becab850e24e29556f7b587c379b810"
+  },
+  {
+    "name": "eog",
+    "repo": "GNOME/eog",
+    "path": "po/fa.po",
+    "ref": "aa1370073ef99b3c3fc0e7532980878bd3f3141e",
+    "sha256": "4c7a877d57921817d6dd5207f74c8fb4d1d171528e5a375f2fe4495717ed27a5"
+  },
+  {
+    "name": "evince",
+    "repo": "GNOME/evince",
+    "path": "po/fa.po",
+    "ref": "3bc372570bb2a82c0d5f01ad06de2892fc6a40e9",
+    "sha256": "250c116adacdba2a6ab7946c5796b92d75c6e0814b4d0ba4ef7f36dc2725634d"
+  },
+  {
+    "name": "gnome-calculator",
+    "repo": "GNOME/gnome-calculator",
+    "path": "po/fa.po",
+    "ref": "54387fd4a4dcdb354b4a798543eadea7b68b4233",
+    "sha256": "9f25d1591adb78403e0ddde2134e9c11b3880967684aedfccd9325c587d29b99"
+  },
+  {
+    "name": "gnome-calendar",
+    "repo": "GNOME/gnome-calendar",
+    "path": "po/fa.po",
+    "ref": "bb8fde46c4689a01567b46e4c8ed61236875cbcf",
+    "sha256": "e7cd200137e687f6d7007f6c57136d0fdb8c757147713c7504e06f4f894f727d"
+  },
+  {
+    "name": "gnome-characters",
+    "repo": "GNOME/gnome-characters",
+    "path": "po/fa.po",
+    "ref": "050f432e9df0fe0726978e122937ded81f01dec4",
+    "sha256": "c0110daa6e6a33c081693fb4125547c6843a904c77a6a62be44cd23e9d244fb3"
+  },
+  {
+    "name": "gnome-clocks",
+    "repo": "GNOME/gnome-clocks",
+    "path": "po/fa.po",
+    "ref": "25732ce1a3f2bbbd37d92c32f0a87a9400848142",
+    "sha256": "54de2b130814ee06bdbee6858b02616182abc4f1a185374896ced916bb69461e"
+  },
+  {
+    "name": "gnome-contacts",
+    "repo": "GNOME/gnome-contacts",
+    "path": "po/fa.po",
+    "ref": "ee3213b6584618c5a2e1e5210cefc9321b4155f5",
+    "sha256": "bcc2bbf853d5484b9375c4eb1b20475c5ecd0e76abf98465a5d6276138d304bb"
+  },
+  {
+    "name": "gnome-disk-utility",
+    "repo": "GNOME/gnome-disk-utility",
+    "path": "po/fa.po",
+    "ref": "f04f96220567d7bc1e661fb12c8e88b93b1ef451",
+    "sha256": "970035b340f967b487bd3a406aeb15d4085c30e3ce960ea4d52f3cffbb15f0d8"
+  },
+  {
+    "name": "gnome-font-viewer",
+    "repo": "GNOME/gnome-font-viewer",
+    "path": "po/fa.po",
+    "ref": "0c9c566d4458caf798a4fdf0cb9628afeae4b93f",
+    "sha256": "374a64016844f2d489e22c82d5614789d4a28e55ab6774bcdc920f0817efc64b"
+  },
+  {
+    "name": "gnome-logs",
+    "repo": "GNOME/gnome-logs",
+    "path": "po/fa.po",
+    "ref": "896dad5cd57d54ab838d535ba3b78782f09ec07d",
+    "sha256": "c509f093a3ed02bd8a38a72b51376eeddfd332a9655366167e1917b2e757aebb"
+  },
+  {
+    "name": "gnome-maps",
+    "repo": "GNOME/gnome-maps",
+    "path": "po/fa.po",
+    "ref": "4954160b34b24f0e51127024c88cdf68cf664f8f",
+    "sha256": "09f4e89f70b871185300333801b9fb897e09decf218e2b2f4526849a42ff915f"
+  },
+  {
+    "name": "gnome-music",
+    "repo": "GNOME/gnome-music",
+    "path": "po/fa.po",
+    "ref": "31e05436b41eb162cb3cdbf771de5e7bda7cbb8b",
+    "sha256": "54a288c825d0bc48d97271fbe6a00dc68f435d44b42f970f2e0e8ec8fa0aa3be"
+  },
+  {
+    "name": "gnome-system-monitor",
+    "repo": "GNOME/gnome-system-monitor",
+    "path": "po/fa.po",
+    "ref": "b843bd9a5460abeb5c8e230b257cd93bc1a2ea8c",
+    "sha256": "b030e5740bda05d52d9e49662581a5019815857bfb63403f2d96b4a7c989de96"
+  },
+  {
+    "name": "gnome-terminal",
+    "repo": "GNOME/gnome-terminal",
+    "path": "po/fa.po",
+    "ref": "18605d5d69940fc6bf46e563bf193efadd4f7f41",
+    "sha256": "8fc36e3d83a69984c01a6fea8654f2fce29866eeed0839d5fa233e05e974f728"
+  },
+  {
+    "name": "gnome-text-editor",
+    "repo": "GNOME/gnome-text-editor",
+    "path": "po/fa.po",
+    "ref": "b4bd47954c4cfc95ecdebbb1bbdb2cb956ce7dff",
+    "sha256": "c1a65afc4a352cbc3acff6c7005eaff843ab1f77a51f010553c91d1430778f78"
+  },
+  {
+    "name": "gnome-weather",
+    "repo": "GNOME/gnome-weather",
+    "path": "po/fa.po",
+    "ref": "237ecdae8eb3840ecc0d98e0053b3a143d1b3cb7",
+    "sha256": "db84a96b827a98e37e476dd58fa92bfbf8f3461fdcc350856816f67b385c6a12"
+  },
+  {
+    "name": "nautilus",
+    "repo": "GNOME/nautilus",
+    "path": "po/fa.po",
+    "ref": "891b5b3d0b2c483605f88c103618c0c3add21d97",
+    "sha256": "942bbd04d7abf33178c840d0692ccef9cc14ad0c504bf259b32c01d2dc77e33b"
+  },
+  {
+    "name": "wagtail",
+    "repo": "wagtail/wagtail",
+    "path": "wagtail/admin/locale/fa/LC_MESSAGES/django.po",
+    "ref": "3578701d17427a0b19f4c676fe7019162434cf52",
+    "sha256": "a0a645dbcea0aaab568f81c3240b3b6c5ca49363b2cdb630f082d25264e87e9a"
+  },
+  {
+    "name": "weblate",
+    "repo": "WeblateOrg/weblate",
+    "path": "weblate/locale/fa/LC_MESSAGES/django.po",
+    "ref": "e61cf592ac0313c40f3cc7e2096061af6bbc732d",
+    "sha256": "67b67ab71d684a272b33603273f64f32ad634e8ceb07beaaafd6521fb0ed1bf9"
+  },
+  {
+    "name": "zulip",
+    "repo": "zulip/zulip",
+    "path": "locale/fa/LC_MESSAGES/django.po",
+    "ref": "b7268b43eea62a148a9adfaeec3a4268a53f8c3c",
+    "sha256": "2356278e1a43e2a9a4f45e2e06b58650660093bb3353f6bdaeb75e8bc43dc2b1"
+  }
+]

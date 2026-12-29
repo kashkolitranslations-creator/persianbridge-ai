@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from audit_csv import pairs
-from persianbridge import blank, placeholders_match
+from persianbridge import blank, placeholder_signature, placeholders_match
 
 
 def _text(path):
@@ -34,7 +34,18 @@ def _leaves(node, keys=()):
         raise ValueError("Expected non-empty JSON objects with string leaves")
 
 
-def _po(text, counts, singular_only):
+# Recognise only the integer forms exercised with the fa_IR locale.
+# Consume %% as a unit so a literal %%Id cannot turn into an argument.
+_GNU_INTEGER = re.compile(
+    r"%%|(%(?:[1-9][0-9]*\$)?)(?:'I?|I'?)([0-9]*(?:\.[0-9]+)?[di])"
+)
+
+
+def _gnu_integer_fields(value):
+    return _GNU_INTEGER.sub(lambda m: m[1] + m[2] if m[1] else m[0], value)
+
+
+def _po(text, counts, singular_only, gnu_digits):
     import polib
 
     if "msgid " not in text or "\n" not in text or "\x00" in text:
@@ -60,9 +71,24 @@ def _po(text, counts, singular_only):
         if "fuzzy" in entry.flags:
             counts["fuzzy"] += 1
             continue
+
+        def fields(key, left, right, flags=entry.flags):
+            if gnu_digits and [f for f in flags if f.endswith("-format")] == [
+                "c-format"
+            ]:
+                pair = _gnu_integer_fields(left), _gnu_integer_fields(right)
+                if pair != (left, right):
+                    counts["gnu_digit_pairs"] += 1
+                return key, *pair
+            return key, left, right
+
         if not entry.msgid_plural:
             if entry.translated():
-                yield entry.msgid, entry.msgstr
+                yield fields(
+                    (entry.msgctxt, entry.msgid, None, None),
+                    entry.msgid,
+                    entry.msgstr,
+                )
             else:
                 counts["untranslated"] += 1
             continue
@@ -80,13 +106,21 @@ def _po(text, counts, singular_only):
         counts["plural_entries"] += 1
         for i in indices:
             # Compare common English source conventions without executing PO formulas.
-            yield entry.msgid if i == 0 else entry.msgid_plural, forms.get(i, "")
+            yield fields(
+                (entry.msgctxt, entry.msgid, entry.msgid_plural, i),
+                entry.msgid if i == 0 else entry.msgid_plural,
+                forms.get(i, ""),
+            )
 
 
-def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
+def _records(
+    target, source=None, *, singular_only=False, counts=None, gnu_digits=False
+):
     import io
 
     ext = target.suffix.lower()
+    if gnu_digits and ext != ".po":
+        raise ValueError("GNU digit mode requires PO")
     content = _text(target)
     if ext == ".json" and source is not None and source.suffix.lower() == ".json":
         left, right = [
@@ -94,29 +128,39 @@ def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
             for t in (_text(source), content)
         ]
         records = (
-            (left.get(k), right.get(k)) for k in sorted(left.keys() | right.keys())
+            (k, left.get(k), right.get(k)) for k in sorted(left.keys() | right.keys())
         )
     elif ext == ".csv" and source is None:
-        records = pairs(io.StringIO(content, newline=""))
+        records = ((a, a, b) for a, b in pairs(io.StringIO(content, newline="")))
     elif ext == ".po" and source is None:
         records = _po(
-            content, counts if counts is not None else Counter(), singular_only
+            content,
+            counts if counts is not None else Counter(),
+            singular_only,
+            gnu_digits,
         )
     else:
         raise ValueError("Use one PO or CSV, or two JSON files")
     count = 0
-    for count, (a, b) in enumerate(records, 1):
+    for count, (key, a, b) in enumerate(records, 1):
         if count > 50000 or max(len(a or ""), len(b or "")) > 20000:
             raise ValueError("Catalogue limits exceeded")
-        yield a, b
+        yield key, a, b
     if not count:
         raise ValueError("No supported rows")
 
 
-def run(target, source=None):
+def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
+    for _, a, b in _records(target, source, singular_only=singular_only, counts=counts):
+        yield a, b
+
+
+def _scan(target, source, *, gnu_digits=False):
     counts = Counter()
     findings = []
-    for index, (a, b) in enumerate(catalog_pairs(target, source, counts=counts), 1):
+    for index, (key, a, b) in enumerate(
+        _records(target, source, counts=counts, gnu_digits=gnu_digits), 1
+    ):
         if a is None:
             code = "extra_key"
         elif b is None:
@@ -129,16 +173,60 @@ def run(target, source=None):
             code = "placeholder_mismatch"
         else:
             continue
-        findings.append((index, code))
-    for row, code in findings[:100]:
-        print(f"row {row}: {code}")
+        # Compare stable identities, never line numbers. An altered mismatch at
+        # the same key must be visible even if the total count stays constant.
+        issue = (
+            key,
+            code,
+            placeholder_signature(a or ""),
+            placeholder_signature(b or ""),
+        )
+        findings.append((index, issue))
+    return findings, counts, index
+
+
+def run(target, source=None, *, baseline=None, baseline_source=None, gnu_digits=False):
+    if baseline is None and baseline_source is not None:
+        raise ValueError("Missing baseline")
+    if baseline is not None:
+        if target.suffix.lower() != baseline.suffix.lower() or (source is None) != (
+            baseline_source is None
+        ):
+            raise ValueError("Incompatible snapshots")
+        prior, _, _ = _scan(baseline, baseline_source, gnu_digits=gnu_digits)
+        remaining = Counter(issue for _, issue in prior)
+    findings, counts, index = _scan(target, source, gnu_digits=gnu_digits)
+    if baseline is None:
+        for row, issue in findings[:100]:
+            print(f"row {row}: {issue[1]}")
+        status = bool(findings)
+    else:
+        new, existing = [], []
+        for row, issue in findings:
+            if remaining[issue]:
+                remaining[issue] -= 1
+                existing.append((row, issue[1]))
+            else:
+                new.append((row, issue[1]))
+        for row, code in new[:100]:
+            print(f"new row {row}: {code}")
+        for row, code in existing[: max(0, 100 - len(new))]:
+            print(f"existing row {row}: {code}")
+        print(
+            f"New: {len(new)}. Existing: {len(existing)}. No longer flagged: {sum(remaining.values())}."
+        )
+        status = bool(new)
     print(f"Checked {index} pairs. Flagged {len(findings)}. Showing up to 100.")
     if target.suffix.lower() == ".po":
         print(
             f"Plural entries checked: {counts['plural_entries']}. "
             f"Skipped entries: {counts['fuzzy']} fuzzy, {counts['untranslated']} untranslated, {counts['obsolete']} obsolete."
         )
-    return int(bool(findings))
+    if gnu_digits:
+        print(
+            f"GNU digit formatting compared in {counts['gnu_digit_pairs']} current pairs."
+        )
+    return int(status)
 
 
 def main():
@@ -147,17 +235,36 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
     parser.add_argument("--source", type=Path, help="Reference JSON file")
+    parser.add_argument(
+        "--baseline", type=Path, help="Previous target. Fail only for new findings."
+    )
+    parser.add_argument(
+        "--baseline-source",
+        type=Path,
+        help="Previous reference JSON. Required with JSON baseline.",
+    )
+    parser.add_argument(
+        "--gnu-digits",
+        action="store_true",
+        help="Allow supported local integer digit flags in c-format PO messages",
+    )
     parser.add_argument("--workspace", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
     try:
         if args.workspace:
             root = args.workspace.resolve(strict=True)
-            for file in (args.source, args.target):
+            for file in (args.source, args.target, args.baseline, args.baseline_source):
                 if file is not None and not file.resolve(strict=True).is_relative_to(
                     root
                 ):
                     raise ValueError("Outside workspace")
-        return run(args.target, args.source)
+        return run(
+            args.target,
+            args.source,
+            gnu_digits=args.gnu_digits,
+            baseline=args.baseline,
+            baseline_source=args.baseline_source,
+        )
     except ImportError:
         print("Install the po extra to check PO files.", file=sys.stderr)
     except (ValueError, OSError, RuntimeError, csv.Error):

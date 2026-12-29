@@ -1,0 +1,303 @@
+[
+  {
+    "name": "django",
+    "checked": 348,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "plural_entries": 13,
+      "untranslated": 13
+    }
+  },
+  {
+    "name": "django-allauth",
+    "checked": 387,
+    "warnings": 1,
+    "categories": {
+      "other_field": 1
+    },
+    "po_counts": {
+      "obsolete": 16,
+      "plural_entries": 2
+    }
+  },
+  {
+    "name": "django-cms",
+    "checked": 483,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "plural_entries": 1,
+      "untranslated": 4
+    }
+  },
+  {
+    "name": "django-debug-toolbar",
+    "checked": 136,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "plural_entries": 8,
+      "untranslated": 17
+    }
+  },
+  {
+    "name": "django-import-export",
+    "checked": 31,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "fuzzy": 2,
+      "obsolete": 4,
+      "plural_entries": 1,
+      "untranslated": 6
+    }
+  },
+  {
+    "name": "django-oscar",
+    "checked": 1687,
+    "warnings": 1,
+    "categories": {
+      "empty_target": 1
+    },
+    "po_counts": {
+      "plural_entries": 16,
+      "untranslated": 149
+    }
+  },
+  {
+    "name": "django-rest-framework",
+    "checked": 124,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "fuzzy": 1,
+      "untranslated": 3
+    }
+  },
+  {
+    "name": "eog",
+    "checked": 322,
+    "warnings": 13,
+    "categories": {
+      "date_format": 2,
+      "numeric_format": 11
+    },
+    "po_counts": {
+      "obsolete": 230,
+      "plural_entries": 6
+    }
+  },
+  {
+    "name": "evince",
+    "checked": 452,
+    "warnings": 17,
+    "categories": {
+      "numeric_format": 17
+    },
+    "po_counts": {
+      "obsolete": 142,
+      "plural_entries": 2
+    }
+  },
+  {
+    "name": "gnome-calculator",
+    "checked": 793,
+    "warnings": 5,
+    "categories": {
+      "numeric_format": 5
+    },
+    "po_counts": {
+      "obsolete": 462,
+      "plural_entries": 2
+    }
+  },
+  {
+    "name": "gnome-calendar",
+    "checked": 378,
+    "warnings": 24,
+    "categories": {
+      "date_format": 2,
+      "numeric_format": 22
+    },
+    "po_counts": {
+      "obsolete": 102,
+      "plural_entries": 22
+    }
+  },
+  {
+    "name": "gnome-characters",
+    "checked": 56,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "obsolete": 25
+    }
+  },
+  {
+    "name": "gnome-clocks",
+    "checked": 189,
+    "warnings": 1,
+    "categories": {
+      "numeric_format": 1
+    },
+    "po_counts": {
+      "obsolete": 51,
+      "plural_entries": 2
+    }
+  },
+  {
+    "name": "gnome-contacts",
+    "checked": 221,
+    "warnings": 6,
+    "categories": {
+      "numeric_format": 6
+    },
+    "po_counts": {
+      "obsolete": 7,
+      "plural_entries": 6
+    }
+  },
+  {
+    "name": "gnome-disk-utility",
+    "checked": 672,
+    "warnings": 16,
+    "categories": {
+      "numeric_format": 16
+    },
+    "po_counts": {
+      "obsolete": 875,
+      "plural_entries": 12
+    }
+  },
+  {
+    "name": "gnome-font-viewer",
+    "checked": 209,
+    "warnings": 1,
+    "categories": {
+      "numeric_format": 1
+    },
+    "po_counts": {
+      "obsolete": 14
+    }
+  },
+  {
+    "name": "gnome-logs",
+    "checked": 128,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "obsolete": 9
+    }
+  },
+  {
+    "name": "gnome-maps",
+    "checked": 535,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "obsolete": 142,
+      "plural_entries": 8
+    }
+  },
+  {
+    "name": "gnome-music",
+    "checked": 128,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "obsolete": 82,
+      "plural_entries": 3
+    }
+  },
+  {
+    "name": "gnome-system-monitor",
+    "checked": 390,
+    "warnings": 13,
+    "categories": {
+      "numeric_format": 13
+    },
+    "po_counts": {
+      "obsolete": 151,
+      "plural_entries": 10
+    }
+  },
+  {
+    "name": "gnome-terminal",
+    "checked": 521,
+    "warnings": 4,
+    "categories": {
+      "numeric_format": 4
+    },
+    "po_counts": {
+      "obsolete": 142
+    }
+  },
+  {
+    "name": "gnome-text-editor",
+    "checked": 289,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "obsolete": 52,
+      "plural_entries": 1
+    }
+  },
+  {
+    "name": "gnome-weather",
+    "checked": 50,
+    "warnings": 5,
+    "categories": {
+      "numeric_format": 5
+    },
+    "po_counts": {
+      "obsolete": 64,
+      "plural_entries": 5
+    }
+  },
+  {
+    "name": "nautilus",
+    "checked": 1272,
+    "warnings": 78,
+    "categories": {
+      "numeric_format": 78
+    },
+    "po_counts": {
+      "obsolete": 1704,
+      "plural_entries": 92
+    }
+  },
+  {
+    "name": "wagtail",
+    "checked": 492,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "plural_entries": 13
+    }
+  },
+  {
+    "name": "weblate",
+    "checked": 377,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "fuzzy": 2569,
+      "obsolete": 400,
+      "plural_entries": 2,
+      "untranslated": 3401
+    }
+  },
+  {
+    "name": "zulip",
+    "checked": 1491,
+    "warnings": 0,
+    "categories": {},
+    "po_counts": {
+      "fuzzy": 3,
+      "obsolete": 76,
+      "plural_entries": 2,
+      "untranslated": 5
+    }
+  }
+]

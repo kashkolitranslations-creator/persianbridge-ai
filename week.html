@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Seven-day review · PersianBridge</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:20px;background:#f5f6f0;color:#133639;font:16px/1.55 system-ui,sans-serif}
+header,.bar,.dates{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:24px}header strong{font-size:21px;letter-spacing:-.5px}strong span{color:#006b5d}
+section,.box{border:1px solid #cbd8d0;background:#fff;border-radius:18px;margin-block:16px;padding:24px}
+.box{color:white;background:#113f41;border:0}.box p{color:#e4f5ee;max-width:65ch}.box small{color:#b3f6d5;font-weight:bold}
+h1,h2,p{margin:0}h1{line-height:1.18;font-size:clamp(1.85rem,5vw,2.65rem);margin-block:12px}h2{font-size:1.24rem;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-block:20px}
+label{display:flex;flex-direction:column;justify-content:space-between;gap:5px;font-weight:600;min-width:0}
+input,select,button,textarea{font:inherit;color:inherit;border-radius:9px;border:1px solid #789491;padding:10px;background:white;min-width:0;width:100%}
+input,select{min-height:48px}button{cursor:pointer;width:auto;color:#005449;font-weight:650}button.main{background:#006353;color:white;border-color:#006353}
+button:hover{box-shadow:0 0 0 2px #66958c} :focus-visible{outline:3px solid #a74613;outline-offset:3px}
+.bar{justify-content:start;margin-block:12px}textarea{resize:vertical}#error{color:#922916;font-weight:700}#period{font-weight:bold;color:#00584b}
+.note{background:#fff1d8;color:#543914;padding:13px;border-inline-start:4px solid #b86607;margin-top:18px}p+label{margin-top:15px}
+[dir=rtl] body{line-height:1.85}[hidden]{display:none!important}footer{font-size:.93rem}
+@media(max-width:600px){body{padding:12px}.grid{grid-template-columns:1fr}section,.box{padding:17px}.dates label{width:100%}}
+@media print{body{padding:0;background:white;color:black}.box{background:white;color:black;padding:0}.box p,.box small{color:black}button,footer,.bar{display:none}section{break-inside:avoid;padding:12px}.grid{gap:7px;margin-block:5px}textarea{height:23em}}
+</style>
+</head>
+<body>
+<header><strong dir="ltr">Persian<span>Bridge</span></strong><button id="lang" type="button" lang="fa">فارسی</button></header>
+<main>
+<div class="box"><small data-t="private"></small><h1 data-t="title"></h1><p data-t="intro"></p></div>
+<noscript>Enable JavaScript to use this offline form. برای استفاده از این فرم آفلاین جاوااسکریپت را فعال کنید.</noscript>
+<form autocomplete="off" id="log" novalidate>
+<section><h2 data-t="dates"></h2><p data-t="clock"></p>
+<div class="dates" style="margin-block:12px"><label><span data-t="first"></span><input required id="start" type="date" dir="ltr"></label><output id="period" dir="ltr" for="start"></output></div>
+<p data-t="skip"></p><div class="grid" id="metrics"></div>
+<label><span data-t="minutes"></span><input dir="ltr" type="text" maxlength="10" id="time"></label></section>
+<section><h2 data-t="decision"></h2>
+<div class="grid"><label><span data-t="keep"></span><select id="again"></select></label><label><span data-t="handover"></span><select id="handover"></select></label></div>
+<label><span data-t="why"></span><select id="reason"></select></label>
+<p class="note" data-t="consent"></p>
+<label><span data-t="allow"></span><select id="grant"></select></label></section>
+<div class="bar"><button class="main" type="submit" data-t="make"></button><button type="reset" data-t="clear"></button></div>
+<p role="alert" id="error"></p>
+</form>
+<section id="summary" hidden><h2 id="outTitle" data-t="summary"></h2><textarea rows="15" readonly id="report" aria-labelledby="outTitle"></textarea>
+<div class="bar"><button id="select" data-t="select"></button><button id="save" data-t="download"></button></div><p data-t="send"></p></section>
+</main>
+<footer data-t="footer"></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels={
+private:['OFFLINE  /  TEAM REVIEW','آفلاین  /  بازبینی گروهی'],
+title:['Seven days of real use','هفت روز استفادهٔ واقعی'],
+intro:['Use one form per team. Include normal work only. Exclude demos, test files and repeat checks. Zero use and extra work are valid results.','برای هر گروه یک فرم پر کنید. فقط کار واقعی را بشمارید. نمونه‌ها، فایل‌های آزمایشی و بررسی‌های تکراری را کنار بگذارید. استفادهٔ صفر و افزایش زمان کار نیز نتیجهٔ معتبر است.'],
+dates:['1. Record the totals','۱. جمع کل را ثبت کنید'],
+clock:['Choose the first of seven consecutive calendar days that have finished. Use Gregorian dates.','نخستین روز از هفت روز پیاپی را که به پایان رسیده‌اند انتخاب کنید. تاریخ را به میلادی وارد کنید.'],
+first:['First day','روز آغاز'],
+skip:['Leave untracked counts blank. Enter 0 only for a known zero. Count each person and document once across the week. Count a warning only after a person has checked it.','اگر آماری ندارید، کادر را خالی بگذارید. فقط برای صفر قطعی عدد ۰ را بنویسید. هر نفر و هر سند را در کل هفته یک‌بار بشمارید. هشدار را فقط پس از بررسی انسانی بشمارید.'],
+days:['Days used out of 7','روزهای استفاده از ۷ روز'],people:['Different people','تعداد افراد متمایز'],docs:['Distinct work documents','تعداد اسناد کاری متمایز'],confirmed:['Confirmed discrepancies','مغایرت‌های تأییدشده'],falsePos:['False alarms','هشدارهای اشتباه'],uncertain:['Warnings still awaiting review','هشدارهای در انتظار بررسی'],
+minutes:['Estimated net minutes saved (+) or added (−). Blank if unknown.','برآورد خالص زمان به دقیقه، صرفه‌جویی (+) یا زمان اضافه (−). اگر نامشخص است خالی بگذارید.'],
+decision:['2. Give your assessment','۲. نظر خود را ثبت کنید'],keep:['Would you continue?','آیا به استفاده ادامه می‌دهید؟'],handover:['Could a second reviewer act without clarification?','آیا بازبین دوم بدون توضیح بیشتر توانست اقدام کند؟'],
+why:['Main reason, if applicable','دلیل اصلی، در صورت تمایل'],unknown:['Unknown','نامشخص'],yes:['Yes','بله'],no:['No','خیر'],maybe:['Undecided','هنوز تصمیم نگرفته‌ایم'],unused:['Not tried','امتحان نشد'],catch:['Caught an issue','کشف خطا'],ease:['Clearer handover','تحویل روشن‌تر به بازبین'],speed:['Saved time','صرفه‌جویی در زمان'],slow:['Added work','کار اضافه'],noise:['Too many false alarms','هشدارهای اشتباه زیاد'],miss:['Missed an issue','تشخیص ندادن خطا'],need:['No suitable work','نبود کار مناسب'],other:['Other or prefer not to say','دلیل دیگر یا ترجیح می‌دهم نگویم'],
+consent:['Nothing is sent or saved automatically. The maintainer needs separate permission for any public use. Only share totals you are authorised to disclose.','هیچ داده‌ای به‌طور خودکار ارسال یا ذخیره نمی‌شود. انتشار عمومی به اجازهٔ جداگانه نیاز دارد. فقط آماری را به اشتراک بگذارید که مجاز به افشای آن هستید.'],
+allow:['May the maintainer use anonymous totals privately in an open-source grant application?','آیا مسئول پروژه اجازه دارد از آمار بی‌نام در درخواست خصوصی حمایت از پروژهٔ متن‌باز استفاده کند؟'],
+make:['Preview my reply','پیش‌نمایش پاسخ'],clear:['Clear form','پاک کردن فرم'],summary:['Your private summary','خلاصهٔ خصوصی شما'],select:['Select text to copy','انتخاب متن برای کپی'],download:['Save text file','ذخیرهٔ فایل متنی'],
+send:['Check the figures. If you wish, paste the summary in a private reply to the person who invited you. Do not post it as a GitHub issue.','ارقام را بررسی کنید. در صورت تمایل خلاصه را در پاسخ خصوصی به دعوت‌کننده قرار دهید. آن را در گیت‌هاب منتشر نکنید.'],
+footer:['No client data, names or attachments. Closing or reloading clears this page.','بدون دادهٔ مشتری، نام یا پیوست. با بستن یا بارگذاری دوباره، اطلاعات صفحه پاک می‌شود.'],
+range:['Select a completed week. The last day must be before today.','یک هفتهٔ کامل را انتخاب کنید. روز پایانی باید پیش از امروز باشد.'],bad:['Use whole numbers only. Counts must be between 0 and 999999. Days cannot exceed seven.','فقط عدد صحیح وارد کنید. تعداد باید از ۰ تا ۹۹۹۹۹۹ و روزهای استفاده حداکثر ۷ باشد.'],
+conflict:['Check the counts. Zero use, people or documents conflicts with reported activity.','تعدادها را بررسی کنید. استفاده، افراد یا اسناد صفر با فعالیت گزارش‌شده سازگار نیست.'],empty:['Enter at least one work count, including zero if appropriate.','حداقل یک آمار کاری وارد کنید. در صورت لزوم صفر بنویسید.'],
+saved:['minutes saved','دقیقه صرفه‌جویی'],added:['extra minutes','دقیقه زمان اضافه'],unchanged:['No change','بدون تغییر'],time:['Estimated net time','برآورد خالص زمان'],period:['Dates covered','بازهٔ زمانی'],self:['Self-reported team totals · Private','گزارش خوداظهاری گروه · خصوصی'],public:['Public use not authorised','انتشار عمومی مجاز نیست']
+};
+let fa=false;
+const tr=k=>labels[k][+fa];
+const counts=['days','people','docs','confirmed','falsePos','uncertain'];
+for(const k of counts){
+ const label=document.createElement('label'),s=document.createElement('span'),i=document.createElement('input');
+ s.dataset.t=k;i.id=k;i.type='text';i.inputMode='numeric';i.maxLength=9;i.dir='ltr';label.append(s,i);$('metrics').append(label);
+}
+const menus={again:['unknown','yes','no','maybe'],handover:['unused','yes','no','unknown'],reason:['other','catch','ease','speed','slow','noise','miss','need'],grant:['no','yes']};
+for(const [id,keys] of Object.entries(menus))for(const k of keys)$(id).add(new Option(k,k));
+function resetPreview(){$('summary').hidden=true;$('report').value='';$('error').textContent=''}
+function language(){
+ document.documentElement.lang=fa?'fa':'en';document.documentElement.dir=fa?'rtl':'ltr';document.title=tr('title')+' · PersianBridge';
+ $('lang').lang=fa?'en':'fa';$('lang').textContent=fa?'English':'فارسی';
+ for(const item of document.querySelectorAll('[data-t]'))item.textContent=tr(item.dataset.t);
+ for(const name of Object.keys(menus))for(const o of $(name).options)o.textContent=tr(o.value);
+ resetPreview()
+}
+function calendar(){
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),day=86400000;
+ const iso=t=>new Date(t).toISOString().slice(0,10);
+ $('start').max=iso(today-7*day);
+ const d=$('start').valueAsNumber;
+ const value=Number.isFinite(d)&&d<=today-7*day?iso(d)+' — '+iso(d+6*day):'';
+ $('period').textContent=value;return value
+}
+const normal=s=>s.trim().replace(/[۰-۹٠-٩]/g,x=>String(x.charCodeAt(0)&15)).replace('−','-');
+function preview(e){
+ e.preventDefault();resetPreview();
+ const stop=(msg,k)=>{$('error').textContent=tr(msg);$(k).focus()};
+ const dates=calendar();if(!dates)return stop('range','start');
+ const n={};for(const k of [...counts,'time']){
+   const v=normal($(k).value);n[k]=v===''?null:Number(v);
+   if(v!==''&&(!(k==='time'?/^[+-]?[0-9]{1,6}$/:/^[0-9]{1,6}$/).test(v)||(k==='days'&&n[k]>7)))return stop('bad',k)
+ }
+ if(counts.every(k=>n[k]===null))return stop('empty','days');
+ if([n.days,n.people,n.docs].includes(0)&&(counts.some(k=>n[k]>0)||n.time))return stop('conflict','days');
+ const duration=n.time===null?tr('unknown'):n.time===0?tr('unchanged'):Math.abs(n.time)+' '+tr(n.time>0?'saved':'added');
+ const pair=(k,v)=>tr(k)+' — '+v;
+ $('report').value=['PersianBridge · '+tr('self'),pair('period',dates),...counts.map(k=>pair(k,n[k]??tr('unknown'))),pair('time',duration),...Object.keys(menus).map(k=>pair(k==='again'?'keep':k==='grant'?'allow':k==='reason'?'why':k,tr($(k).value))),tr('public')].join('\n');
+ $('summary').hidden=false;$('report').focus()
+}
+$('lang').onclick=()=>{fa=!fa;language()};
+$('log').onsubmit=preview;
+$('log').oninput=$('log').onchange=()=>{resetPreview();calendar()};
+$('log').onreset=()=>{resetPreview();$('period').textContent=''};
+$('select').onclick=()=>$('report').select();
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([$('report').value+'\n'],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.download='PersianBridge-week.txt';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+$('log').reset();language();calendar();
+</script>
+</body></html>

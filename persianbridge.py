@@ -153,14 +153,16 @@ _FIELD = re.compile(
 )
 
 
-def placeholders_match(a, b):
-    def signature(text):
-        tokens = [x for x in _FIELD.findall(text) if x != "%%"]
-        return Counter(tokens), [
-            x for x in tokens if x.startswith("%") and "(" not in x and "$" not in x
-        ]
+def placeholder_signature(text):
+    """Hashable token counts plus ordered, anonymous percent arguments."""
+    tokens = [x for x in _FIELD.findall(text) if x != "%%"]
+    return frozenset(Counter(tokens).items()), tuple(
+        x for x in tokens if x.startswith("%") and "(" not in x and "$" not in x
+    )
 
-    return signature(a) == signature(b)
+
+def placeholders_match(a, b):
+    return placeholder_signature(a) == placeholder_signature(b)
 
 
 def check_translation(source, target, *, terms=()):

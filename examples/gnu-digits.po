@@ -1,0 +1,12 @@
+msgid ""
+msgstr ""
+"Language: fa\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, c-format
+msgid "%d items"
+msgstr "%Id مورد"
+
+#, c-format
+msgid "%1$d pages in %2$d files"
+msgstr "در %2$Id پرونده، %1$Id صفحه"

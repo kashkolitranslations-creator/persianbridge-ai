@@ -67,3 +67,71 @@ jobs:
 ```
 
 For a PO or CSV, omit the source input and set target to the file path. Each step checks one target. The Action runs Bash and Python on the runner. It fetches a hash-checked polib wheel for PO files only. The target must be inside the workspace. Do not use private client data in pull requests, logs or examples. Pin the Action to a reviewed full commit SHA in production. See [the latest test runs](https://github.com/kashkolitranslations-creator/persianbridge-ai/actions) and [measurements](CATALOG_RESULTS.md).
+
+## Compare with a previous version
+
+Available from the updated source checkout. The 0.3.0 package and the separate Action's v1.0.0 tag predate these inputs. Use Python 3.10+ and install the PO dependency for gettext files. Try these commands at the project root.
+
+```sh
+python catalog.py examples/review-current.csv --baseline examples/review-base.csv
+python catalog.py examples/review-regression.csv --baseline examples/review-base.csv
+python catalog.py examples/review-current.csv
+```
+
+The first command reports one existing issue and exits 0. The second fixes that issue but changes a different field. It reports one new issue and exits 1. The third performs a full scan, reports the outstanding mismatch and exits 1. Invalid or unsupported files still exit 2.
+
+For PO or CSV supply one previous target of the same format. For JSON keep both the old and new language pairs, even when the reference did not change.
+
+```sh
+python catalog.py new/fa.json --source new/en.json --baseline old/fa.json --baseline-source old/en.json
+```
+
+**Matching rules.** A finding matches once per occurrence, using its code and both placeholder signatures. JSON uses the exact nested key path. PO uses context, message ID, plural ID and form index. CSV uses the exact source cell, so duplicate sources with identical defects are interchangeable. Reordering rows or editing surrounding target prose without changing a broken field does not create a new warning. A renamed argument can be new even if the total warning count stays constant. The output lists up to 100 findings, new first. No translations, keys or file names are printed.
+
+“No longer flagged” includes deleted and skipped entries, changed identities and corrected translations. It does not establish that an issue was fixed. Check coverage and skipped counts separately. A fully empty or unsupported input fails, including an empty baseline. Keep full checks before a release.
+
+### Using a trusted baseline in a pull request
+
+Use a base revision provided by the pull request event. Avoid baselines supplied by the proposed change itself. The example below assumes the target exists in both revisions. For a new file, run a full check. Choose a reviewed revision containing the new inputs. Keep the checkout read-only with no persisted credentials.
+
+```yaml
+name: Translation changes
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract an earlier copy inside the workspace
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Use a fresh directory inside the checkout for the comparison.
+          old=$(mktemp -d ./pb-base-XXXXXXXX)
+          git show "$BASE_SHA:locale/fa.po" > "$old/fa.po"
+          echo "PREVIOUS_PO=$old/fa.po" >> "$GITHUB_ENV"
+      - uses: kashkolitranslations-creator/persianbridge-ai@main
+        with:
+          target: locale/fa.po
+          baseline: ${{ env.PREVIOUS_PO }}
+```
+
+Replace `@main` with a full reviewed commit SHA for production. For paired JSON provide `source`, `target`, `baseline-source` and `baseline`. For a bilingual CSV provide `target` and `baseline`.
+
+## Localised integer digits in GNU gettext
+
+Use this option only when your software uses GNU-compatible printf and allows local integer formatting. In a translated PO message marked solely with the `c-format` format flag, the checker compares integer arguments after removing the digit flag `I` and grouping flag `'` from supported decimal d and i conversions. For example, a Persian translation can render the same integer with Persian digits. Argument index, order for unnumbered conversions, width and precision still matter. An escaped double percent stays literal. Other message types keep their usual checks. The default remains strict.
+
+```sh
+python catalog.py examples/gnu-digits.po --gnu-digits
+```
+
+Omit the option for two deliberate warnings. Use `gnu-digits: 'true'` with the updated Action and a PO target to apply it to both revisions. The option rejects CSV and JSON. The checker does not run format strings. A successful check cannot guarantee the runtime supports a flag or that a plural message receives an argument. See [printf flags](https://man7.org/linux/man-pages/man3/printf.3.html) and [the same 27 files checked both ways](AUDIT.md#what-changed-when-we-allowed-gnu-integer-flags).

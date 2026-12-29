@@ -1,5 +1,11 @@
 # پل فارسی
 
+بررسی آفلاین ترجمهٔ فارسی و انگلیسی برای مترجمان و تیم‌های نرم‌افزاری. مبلغ، تاریخ و شناسه‌ها را در مرورگر مقایسه کنید. در پروژه‌های نرم‌افزاری تغییر متغیر و حذف کلیدهای JSON را پیش از انتشار بررسی کنید. مسئولیت بازبینی معنا با انسان است.
+
+[گزارش هفتگی خصوصی](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) · [نتایج بررسی ۲۷ پروژه](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) · [گزارش استفاده در پروژهٔ عمومی](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=integration.md)
+
+برای گزارش هفتگی، زبان فارسی را انتخاب کنید و فقط آمار کار واقعی را بنویسید. داده‌ها خودکار ارسال نمی‌شوند. گزارش خصوصی را در گیت‌هاب منتشر نکنید.
+
 [**نسخهٔ آنلاین را امتحان کنید**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [بازخورد بدهید](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md)
 
 [English](README.md) · [نتایج آزمون](docs/VALIDATION.md#browser-reference-currency-and-unit-checks) · [نسخه‌های آزمایشی](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [امنیت](SECURITY.md) · مجوز MIT
@@ -7,6 +13,15 @@
 [نصب نسخهٔ پایتون](docs/INSTALL.md) · [مقایسه با بابل](docs/COMPARISON.md) · [مجموعهٔ آزمایشی هزارردیفی](data/README.md)
 
 این مجموعه از نمونه‌های ساختگی تشکیل شده است. در آزمون مرورگر، هیچ‌یک از ۵۰ تغییر نام مقصد شناسایی نشد. بازبینی انسانی ضروری است.
+
+## مقایسه با نسخهٔ قبلی
+
+در نسخهٔ جدید کد منبع، فرمان اول با وجود هشدار قدیمی موفق می‌شود. فرمان دوم خطای تازه‌ای را تشخیص می‌دهد، حتی اگر تعداد هشدارها تغییر نکند. این قابلیت در بستهٔ ۰٫۳٫۰ وجود ندارد.
+
+```sh
+python catalog.py examples/review-current.csv --baseline examples/review-base.csv
+python catalog.py examples/review-regression.csv --baseline examples/review-base.csv
+```
 
 ## بررسی ترجمهٔ نرم‌افزار
 

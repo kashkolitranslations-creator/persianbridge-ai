@@ -62,6 +62,30 @@ jobs:
           python catalog.py examples/precision-mismatch.csv > "$RUNNER_TEMP/precision.log" || status=$?
           test "$status" = 1
           grep -qx 'row 1: placeholder_mismatch' "$RUNNER_TEMP/precision.log"
+      - name: Accept local integer digits only when opted in
+        uses: ./
+        with:
+          target: examples/gnu-digits.po
+          gnu-digits: 'true'
+      - name: Allow a pre-existing warning after reordering
+        uses: ./
+        with:
+          target: examples/review-current.csv
+          baseline: examples/review-base.csv
+      - name: Reject a replacement warning at the same total
+        uses: ./
+        id: replacement
+        continue-on-error: true
+        with:
+          target: examples/review-regression.csv
+          baseline: examples/review-base.csv
+      - name: Verify the replacement failed
+        if: steps.replacement.outcome != 'failure'
+        run: exit 1
+      - name: Check audit dashboard against the recorded counts
+        run: |
+          python tools/build_impact.py
+          git diff --exit-code -- impact.html
       - name: Review a bilingual plural entry
         uses: ./
         with:

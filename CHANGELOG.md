@@ -1,5 +1,13 @@
 # Change history
 
+## Unreleased
+
+- Add an opt-in comparison for local integer digits in GNU gettext c-format messages.
+- Provide a bilingual offline seven-day summary for voluntary team reviews. Nothing is submitted automatically.
+
+- Compare current and earlier PO, bilingual CSV or paired JSON snapshots. Keep reporting inherited warnings while failing on new findings.
+- Add a reproducible audit of 27 Persian catalogues with three message-level reproductions and an offline dashboard.
+
 ## 0.3.0
 
 - Detect changes to supported percent placeholders with decimal precision and fixed widths, including renamed fields and reordered unnumbered arguments.

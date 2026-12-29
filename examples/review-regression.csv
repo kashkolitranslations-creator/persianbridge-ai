@@ -1,0 +1,3 @@
+source,target
+Pay %(amount).2f,مبلغ پرداختی %(fee).2f
+Invoice {number},صورتحساب {number}
