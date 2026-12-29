@@ -15,6 +15,14 @@
 
 **Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Stable package release v0.4.0](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases/tag/v0.4.0).
 
+## Maintainer statement
+
+As an independent maintainer with limited development resources, I applied to the OpenAI Codex for Open Source programme to accelerate PersianBridge AI’s development.
+
+Receiving six months of ChatGPT Pro would help me improve software reliability, address community-reported issues, expand multilingual accessibility and develop free, practical translation quality-assurance tools for professionals and the wider open-source community.
+
+My long-term commitment is to keep PersianBridge freely accessible and develop it into a dependable resource that benefits translators, translation agencies and software developers worldwide.
+
 ## Try a change locally
 
 [**Set up pre-commit or GitHub Actions**](docs/START.md) · [Download the Python package](docs/INSTALL.md) · [Example workflow](examples/translation-check.yml)
