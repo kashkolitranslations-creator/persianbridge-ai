@@ -13,7 +13,7 @@
 
 [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
-**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Stable package release v0.4.0](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases/tag/v0.4.0).
+**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Two agency owners’ written statements of intended adoption](#agency-owner-statements-of-support-and-intended-adoption) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Stable package release v0.4.0](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases/tag/v0.4.0).
 
 ## Maintainer statement
 
@@ -69,6 +69,48 @@ The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn f
 Seven colleagues have provided requested feedback across two rounds, including two translation agency owners. The four later written reviews describe AI-assisted exercises on fictional material. The original responses and follow-up trials are documented below and in [Pilot results](docs/PILOT_RESULTS.md).
 
 **Adoption update — 29 December 2026:** The maintainer reports that all seven colleagues, including the two agency owners, have since confirmed that they use PersianBridge regularly. This is a maintainer-reported account of their confirmations, not seven independently verified recurring users or verified agency deployments. The newer confirmations and usage periods, work-document counts and measured time savings have not yet been independently checked. The optional [weekly summary](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) is available to capture voluntary, non-confidential totals. [How we count use](docs/USAGE.md).
+
+
+### Agency owner statements of support and intended adoption
+
+**29 December 2026:** Following a request for written confirmation, the maintainer received the following two statements by text message, as reported by the maintainer. They are reproduced as supplied, with the signatories' names omitted in accordance with their authorisation for anonymous publication. Both signatories are among the seven existing pilot respondents. These statements evidence reported professional support and an intention to evaluate and adopt PersianBridge within two agencies; they are not evidence that either agency has completed deployment. The messages, identities, actual start dates, active team-member counts, frequency of use and measured outcomes have not been independently verified.
+
+#### Statement 1 — Translation agency owner
+
+> **Professional Statement of Support and Intended Adoption – PersianBridge**
+>
+> As the owner of a professional translation agency, I am pleased to confirm that I have personally used PersianBridge AI, developed by Ali Kashkoli, and intend to introduce it into our agency’s translation quality-assurance workflow.
+>
+> Having explored its capabilities, I recognise its potential to support professional translators and proofreaders in identifying inconsistencies, detecting translation errors and strengthening quality-control procedures.
+>
+> I intend to evaluate its practical effectiveness within our agency’s professional workflow, with particular attention to accuracy, consistency, efficiency and its contribution to the human review process.
+>
+> I believe PersianBridge AI represents a valuable initiative for the Persian–English translation community, and I fully support its continued development as an accessible, open-source linguistic quality-assurance tool.
+>
+> I hereby authorise Ali Kashkoli to publish this statement anonymously on the official PersianBridge AI GitHub repository as an expression of my professional support and intended adoption.
+
+— Translation agency owner (name withheld), 29 December 2026.
+
+#### Statement 2 — Translation agency owner and director
+
+> **Professional Statement of Support and Intended Adoption – PersianBridge AI**
+>
+> As the owner of a professional translation agency, I am pleased to confirm my intention to adopt PersianBridge AI within our agency and introduce it to relevant members of our translation and proofreading team.
+>
+> I believe that making specialised linguistic quality-assurance technology freely accessible has considerable potential to benefit independent translators, proofreaders and translation agencies, particularly those working with Persian–English language pairs.
+>
+> I intend to evaluate PersianBridge AI through practical use within our professional workflow, with particular attention to its ability to identify discrepancies, improve consistency and support the accuracy and efficiency of translation reviews.
+>
+> I am also committed to providing constructive feedback based on our practical experience to help inform future improvements and support the continued development of the project.
+>
+> I recognise the value of Ali Kashkoli’s contribution to the professional translation community and fully support his efforts to develop an accessible, reliable and practical open-source quality-assurance solution.
+>
+> I hereby authorise Ali Kashkoli to publish this statement anonymously on the official PersianBridge AI GitHub repository as confirmation of my professional support and intention to adopt the software within our agency.
+
+— Owner and director, translation agency (name withheld), 29 December 2026.
+
+We will distinguish intended adoption from actual use in any future reporting. Voluntary, anonymised [weekly pilot summaries](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) may help document practical use once it begins. No client data or identifying information is required.
+
 
 In the browser, select **Try meaning checks** to compare weekdays, timing, tenant and landlord roles, and permission versus obligation. Reviewers can now test corrections and prepare a handover. The demonstrations use fictional text.
 
