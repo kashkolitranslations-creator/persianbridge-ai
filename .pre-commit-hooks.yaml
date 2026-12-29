@@ -1,0 +1,22 @@
+- id: persianbridge-po
+  name: Check translated gettext entries
+  entry: pb-check-files
+  language: python
+  additional_dependencies: [polib==1.2.0]
+  files: '(?i)\.po$'
+  types: [file]
+  require_serial: true
+- id: persianbridge-csv
+  name: Check bilingual source and target columns
+  entry: pb-check-files
+  language: python
+  files: '(?i)\.csv$'
+  types: [file]
+  require_serial: true
+- id: persianbridge-json
+  name: Check a fixed pair of JSON catalogues
+  entry: pb-check --workspace=.
+  language: python
+  files: '(?i)\.json$'
+  types: [file]
+  pass_filenames: false

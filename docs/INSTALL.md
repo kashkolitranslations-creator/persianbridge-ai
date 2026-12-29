@@ -1,13 +1,13 @@
-# Install PersianBridge 0.3.0
+# Install PersianBridge 0.4.0
 
-Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.3.0). These files are distributed through GitHub. No package index account or API key is required.
+Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.4.0). These files are distributed through GitHub. No package index account or API key is required.
 
 ~~~sh
 python -m venv .venv
 # Linux or macOS
 . .venv/bin/activate
 # Windows PowerShell users can activate with .\.venv\Scripts\Activate.ps1 instead.
-python -m pip install ./persianbridge_ai-0.3.0-py3-none-any.whl
+python -m pip install ./persianbridge_ai-0.4.0-py3-none-any.whl
 pb-check --help
 ~~~
 
@@ -23,6 +23,10 @@ pb-check examples/precision-mismatch.csv
 ~~~
 
 The first two examples should pass. The last one should return exit code 1 with a placeholder warning. A malformed or missing file exits 2. The files are included in the source distribution and repository. The browser version can be used without Python.
+
+## Local checks before a commit
+
+[Configure the hooks](START.md) for your own repository. After installing the wheel, you can also run `pb-check-files examples/precision.csv examples/review-current.csv` from a source checkout. The second file contains a deliberate mismatch, so the batch should exit 1. Supply only files in your working directory or its subdirectories.
 
 ## Rebuild
 

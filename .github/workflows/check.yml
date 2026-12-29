@@ -133,6 +133,12 @@ jobs:
           python -m venv "$RUNNER_TEMP/pb-clean"
           "$RUNNER_TEMP/pb-clean/bin/python" -m pip install --no-deps dist/*.whl
           cd "$RUNNER_TEMP"
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/pb-clean/bin/pb-check-files" examples/precision.csv examples/follow-up.csv
+          batch_code=0
+          "$RUNNER_TEMP/pb-clean/bin/pb-check-files" examples/precision.csv examples/precision-mismatch.csv || batch_code=$?
+          test "$batch_code" = 1
+          cd "$RUNNER_TEMP"
           pb-clean/bin/pb-check "$GITHUB_WORKSPACE/examples/precision.csv"
           code=0
           pb-clean/bin/pb-check "$GITHUB_WORKSPACE/examples/precision-mismatch.csv" || code=$?

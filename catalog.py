@@ -229,7 +229,7 @@ def run(target, source=None, *, baseline=None, baseline_source=None, gnu_digits=
     return int(status)
 
 
-def main():
+def main(argv=None):
     import csv
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -249,7 +249,7 @@ def main():
         help="Allow supported local integer digit flags in c-format PO messages",
     )
     parser.add_argument("--workspace", type=Path, help=argparse.SUPPRESS)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         if args.workspace:
             root = args.workspace.resolve(strict=True)
@@ -273,6 +273,19 @@ def main():
             file=sys.stderr,
         )
     return 2
+
+
+def hook(argv=None):
+    """Check all paths in a pre-commit batch without printing filenames."""
+    files = sys.argv[1:] if argv is None else argv
+    if not files:
+        print("Expected at least one translation file.", file=sys.stderr)
+        return 2
+    status = 0
+    for number, path in enumerate(files, 1):
+        print(f"File {number} of {len(files)}")
+        status = max(status, main(["--workspace=.", "--", path]))
+    return status
 
 
 if __name__ == "__main__":

@@ -1,6 +1,9 @@
 # Change history
 
-## Unreleased
+## 0.4.0
+
+- Add local pre-commit hooks for gettext, bilingual CSV and paired JSON. Include a ready-to-copy pull request workflow and installation guide.
+- Check batches of files with pb-check-files. The command continues after an invalid file and returns the highest exit code.
 
 - Add an opt-in comparison for local integer digits in GNU gettext c-format messages.
 - Provide a bilingual offline seven-day summary for voluntary team reviews. Nothing is submitted automatically.

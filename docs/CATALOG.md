@@ -10,10 +10,10 @@ Use Python 3.10 or newer in an active virtual environment. From a checkout, one 
 python -m pip install ".[po]"
 ```
 
-For the packaged release, see [installation and verification](INSTALL.md). For a checkout of the release with Git available, use this command after the release tag is published.
+For the packaged release, see [installation and verification](INSTALL.md). For a checkout of the release with Git available, use this command for v0.4.0.
 
 ```sh
-python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@v0.3.0"
+python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@v0.4.0"
 ```
 
 ## Try a check
@@ -43,7 +43,7 @@ Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$
 
 ## GitHub Actions
 
-In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example uses the 0.3.0 release with singular and plural PO support, read-only permissions and a GitHub-hosted Linux runner with Python 3.12. A [dedicated Action](https://github.com/kashkolitranslations-creator/persianbridge-check) provides the same inputs and pins the underlying checker to a specific commit.
+In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example uses the 0.4.0 release with singular and plural PO support, read-only permissions and a GitHub-hosted Linux runner with Python 3.12. A [dedicated Action](https://github.com/kashkolitranslations-creator/persianbridge-check) provides the same inputs and pins the underlying checker to a specific commit.
 
 ```yaml
 name: Check translations
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: kashkolitranslations-creator/persianbridge-ai@v0.3.0
+      - uses: kashkolitranslations-creator/persianbridge-ai@v0.4.0
         with:
           source: examples/en.json
           target: examples/fa.json
@@ -70,7 +70,7 @@ For a PO or CSV, omit the source input and set target to the file path. Each ste
 
 ## Compare with a previous version
 
-Available from the updated source checkout. The 0.3.0 package and the separate Action's v1.0.0 tag predate these inputs. Use Python 3.10+ and install the PO dependency for gettext files. Try these commands at the project root.
+Available from version 0.4.0 or Action v1.1.0. The 0.3.0 package and the separate Action's v1.0.0 tag predate these inputs. Use Python 3.10+ and install the PO dependency for gettext files. Try these commands at the project root.
 
 ```sh
 python catalog.py examples/review-current.csv --baseline examples/review-base.csv
@@ -118,13 +118,13 @@ jobs:
           old=$(mktemp -d ./pb-base-XXXXXXXX)
           git show "$BASE_SHA:locale/fa.po" > "$old/fa.po"
           echo "PREVIOUS_PO=$old/fa.po" >> "$GITHUB_ENV"
-      - uses: kashkolitranslations-creator/persianbridge-ai@main
+      - uses: kashkolitranslations-creator/persianbridge-ai@v0.4.0
         with:
           target: locale/fa.po
           baseline: ${{ env.PREVIOUS_PO }}
 ```
 
-Replace `@main` with a full reviewed commit SHA for production. For paired JSON provide `source`, `target`, `baseline-source` and `baseline`. For a bilingual CSV provide `target` and `baseline`.
+Replace `@v0.4.0` with a full reviewed commit SHA for production. For paired JSON provide `source`, `target`, `baseline-source` and `baseline`. For a bilingual CSV provide `target` and `baseline`.
 
 ## Localised integer digits in GNU gettext
 

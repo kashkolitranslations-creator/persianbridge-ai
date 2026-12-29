@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "persianbridge-ai"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.10"
 license = "MIT"
 description = "Offline Persian–English translation review tools"
@@ -22,6 +22,7 @@ Changelog = "https://github.com/kashkolitranslations-creator/persianbridge-ai/bl
 po = ["polib==1.2.0"]
 
 [project.scripts]
+pb-check-files = "catalog:hook"
 pb-check = "catalog:main"
 pb-normalize = "persianbridge:main"
 pb-audit = "audit_csv:main"

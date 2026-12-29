@@ -15,7 +15,9 @@
 
 ## Try a change locally
 
-From a current source checkout with Python 3.10 or newer, run these two checks. CSV requires no extra packages. The first command exits 0 with an inherited warning. The second exits 1 because a different field broke. The released 0.3.0 package supports full checks only.
+[**Set up pre-commit or GitHub Actions**](docs/START.md) · [Download the Python package](docs/INSTALL.md) · [Example workflow](examples/translation-check.yml)
+
+From a current source checkout with Python 3.10 or newer, run these two checks. CSV requires no extra packages. The first command exits 0 with an inherited warning. The second exits 1 because a different field broke. Comparison mode requires 0.4.0 or newer.
 
 ```sh
 python catalog.py examples/review-current.csv --baseline examples/review-base.csv
@@ -129,7 +131,7 @@ python desktop_app.py
 
 Expect یک کتاب, an unreviewed invoice entry and two flagged rows. Open the new report next to the original. Row 1 means the first record after the header. Reports contain row numbers and warning codes only. Choose a fresh output filename each time. Desktop requires Tk and a graphical session. If shaping or direction looks wrong in Tk, use the browser.
 
-For installation, create and activate a virtual environment and run `python -m pip install .`. Commands are pb-normalize, pb-search, pb-audit, pb-desktop and pb-doc. Installation may need internet. Processing is offline. The HTML page stays in the source download.
+For installation, create and activate a virtual environment and run `python -m pip install .`. Commands are pb-check, pb-check-files, pb-normalize, pb-search, pb-audit, pb-desktop and pb-doc. Installation may need internet. Processing is offline. The HTML page stays in the source download.
 
 ## Read the flags
 

@@ -1,0 +1,11 @@
+repos:
+  - repo: https://github.com/kashkolitranslations-creator/persianbridge-ai
+    rev: v0.4.0
+    hooks:
+      - id: persianbridge-po
+        files: '^locale/.*\.po$'
+      - id: persianbridge-csv
+        files: '^translations/.*\.csv$'
+      - id: persianbridge-json
+        files: '^locale/(en|fa)\.json$'
+        args: ['--source=locale/en.json', '--', 'locale/fa.json']

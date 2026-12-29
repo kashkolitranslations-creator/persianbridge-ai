@@ -1,3 +1,5 @@
+include .pre-commit-hooks.yaml
+recursive-include examples *.yaml *.yml
 include README.fa.md CHANGELOG.md SECURITY.md CONTRIBUTING.md requirements-*.txt action.yml review.html glossary.csv .coveragerc
 include week.html impact.html tools/impact.template.html
 include browser_benchmark.cjs browser_checks.py test_*.py
