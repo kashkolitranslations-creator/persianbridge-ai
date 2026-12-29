@@ -33,3 +33,21 @@ class Precision(unittest.TestCase):
         ]:
             with self.subTest(a=a, b=b):
                 self.assertTrue(placeholders_match(a, b))
+
+    def test_anonymous_brace_count(self):
+        for a, b in [
+            ("Files {}", "فایل‌ها"),
+            ("{} / {}", "{}"),
+            ("{name} {}", "{name}"),
+            ("{} {}", "{}{}{}"),
+            ("{}", "{{}}"),
+            ("{}", "{user}"),
+        ]:
+            self.assertFalse(placeholders_match(a, b))
+        for a, b in [
+            ("{{}}", ""),
+            ("{} {}", "{}{}"),
+            ("{name} {}", "{} {name}"),
+            ("{}%s", "{}%s"),
+        ]:
+            self.assertTrue(placeholders_match(a, b))

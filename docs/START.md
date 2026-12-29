@@ -7,7 +7,7 @@
 Use a disposable checkout with Python 3.10 or newer. From its root, run the following commands. Git downloads the project once. The CSV check uses only Python.
 
 ```sh
-git clone --branch v0.4.0 --depth 1 https://github.com/kashkolitranslations-creator/persianbridge-ai.git
+git clone --branch v0.4.1 --depth 1 https://github.com/kashkolitranslations-creator/persianbridge-ai.git
 cd persianbridge-ai
 python catalog.py examples/review-current.csv --baseline examples/review-base.csv
 python catalog.py examples/review-regression.csv --baseline examples/review-base.csv

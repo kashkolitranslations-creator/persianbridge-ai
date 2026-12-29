@@ -147,7 +147,7 @@ def _has(text, term):
 
 # Named / indexed fields may move. Unnumbered percent arguments may not.
 _FIELD = re.compile(
-    r"\$\{[A-Za-z_]\w*\}|\{\{[A-Za-z_]\w*\}\}|(?<!\{)\{(?:[A-Za-z_]\w*|[0-9]+)\}(?!\})"
+    r"\$\{[A-Za-z_]\w*\}|\{\{[A-Za-z_]\w*\}\}|(?<!\{)\{(?:[A-Za-z_]\w*|[0-9]+)?\}(?!\})"
     r"|%%|%(?:\([A-Za-z_]\w*\)|[1-9][0-9]*\$)?[-+#]*[0-9]*(?:\.[0-9]+)?[sdif]",
     re.ASCII,
 )

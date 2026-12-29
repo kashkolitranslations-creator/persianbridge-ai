@@ -1,13 +1,13 @@
-# Install PersianBridge 0.4.0
+# Install PersianBridge 0.4.1
 
-Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.4.0). These files are distributed through GitHub. No package index account or API key is required.
+Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.4.1). These files are distributed through GitHub. No package index account or API key is required.
 
 ~~~sh
 python -m venv .venv
 # Linux or macOS
 . .venv/bin/activate
 # Windows PowerShell users can activate with .\.venv\Scripts\Activate.ps1 instead.
-python -m pip install ./persianbridge_ai-0.4.0-py3-none-any.whl
+python -m pip install ./persianbridge_ai-0.4.1-py3-none-any.whl
 pb-check --help
 ~~~
 
@@ -23,6 +23,17 @@ pb-check examples/precision-mismatch.csv
 ~~~
 
 The first two examples should pass. The last one should return exit code 1 with a placeholder warning. A malformed or missing file exits 2. The files are included in the source distribution and repository. The browser version can be used without Python.
+
+## Test anonymous brace placeholders
+
+The 0.4.1 patch detects missing anonymous format fields in supported catalogues. Run the matching and deliberately broken examples from a source checkout:
+
+```sh
+pb-check examples/anonymous.csv
+pb-check examples/anonymous-mismatch.csv
+```
+
+The first exits 0; the second exits 1 with a placeholder warning. Review literal empty objects, complex format dialects and semantic order manually.
 
 ## Local checks before a commit
 

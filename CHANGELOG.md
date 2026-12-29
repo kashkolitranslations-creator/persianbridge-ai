@@ -1,5 +1,10 @@
 # Change history
 
+## 0.4.1
+
+- Detect missing, extra, and replaced anonymous brace placeholders (`{}`) in Python catalogue and browser review checks; literal doubled braces remain outside this check.
+- Add regression controls for CSV, JSON, PO, browser review and the Action. The checker cannot distinguish every literal empty object from a format field, or verify the semantic order of anonymous values.
+
 ## 0.4.0
 
 - Add local pre-commit hooks for gettext, bilingual CSV and paired JSON. Include a ready-to-copy pull request workflow and installation guide.

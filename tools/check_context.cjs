@@ -42,4 +42,13 @@ for(const [a,b] of [
  ['Friday','جمعه‌ها'],
  ['The tenant may not leave','مستأجر نباید برود']
 ])test(a,b,null);
+
+// Empty positional fields are counted, escaped double braces are literal.
+test('Files {}','فایل‌ها','placeholder');
+test('{} / {}','{}','placeholder');
+test('{name} {}','{name}','placeholder');
+test('{}','{{}}','placeholder');
+test('{{}}','متن',null);
+test('{} {}','{}{}',null);
+test('{name} {}','{} {name}',null);
 console.log({detected,clear});

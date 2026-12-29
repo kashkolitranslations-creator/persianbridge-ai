@@ -13,7 +13,7 @@
 
 [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
-**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Two agency owners’ written statements of intended adoption](#agency-owner-statements-of-support-and-intended-adoption) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Stable package release v0.4.0](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases/tag/v0.4.0).
+**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Two agency owners’ written statements of intended adoption](#agency-owner-statements-of-support-and-intended-adoption) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Package releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases).
 
 ## Maintainer statement
 

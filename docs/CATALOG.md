@@ -10,10 +10,10 @@ Use Python 3.10 or newer in an active virtual environment. From a checkout, one 
 python -m pip install ".[po]"
 ```
 
-For the packaged release, see [installation and verification](INSTALL.md). For a checkout of the release with Git available, use this command for v0.4.0.
+For the packaged release, see [installation and verification](INSTALL.md). For a checkout of the release with Git available, use this command for v0.4.1.
 
 ```sh
-python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@v0.4.0"
+python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@v0.4.1"
 ```
 
 ## Try a check
@@ -39,11 +39,11 @@ Exit 0 means no structural findings in supported entries. Exit 1 means review fi
 
 Use trusted UTF-8 files up to 5 MB each, 50,000 rows, 20,000 characters per field and at most 32 nested JSON object levels. Avoid sensitive file names. The browser accepts text and CSV. Use the command line for PO and paired JSON.
 
-Supported forms include `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$d` and `%s`. Names are case-sensitive ASCII identifiers. Percent conversions cover s, d, i and f with optional fixed widths and decimal precision, such as %(price)08.2f. The complete token must match. Dynamic widths, space flags and other percent dialects are outside the supported subset. Counts must match. Named and indexed fields can move, but unnumbered percent conversions must retain their sequence. Literal double percent is ignored. These checks cannot distinguish every template dialect or literal brace, evaluate ICU messages, validate plural rules, parse complex format specifications or detect swapped values with identical argument types.
+Supported forms include `{}`, `{user}`, `{0}`, `{{user}}`, `${user}`, `%(user)s`, `%2$d` and `%s`. Names are case-sensitive ASCII identifiers. Percent conversions cover s, d, i and f with optional fixed widths and decimal precision, such as %(price)08.2f. The complete token must match. Dynamic widths, space flags and other percent dialects are outside the supported subset. Counts must match. Named and indexed fields can move, but unnumbered percent conversions must retain their sequence. Literal double percent is ignored. Since 0.4.1, empty braces are counted individually outside doubled braces. A real empty object in a message may also be flagged. The checker cannot tell whether two anonymous values appear in the right semantic order. These checks cannot distinguish every template dialect or literal brace, evaluate ICU messages, validate plural rules, parse complex format specifications or detect swapped values with identical argument types.
 
 ## GitHub Actions
 
-In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example uses the 0.4.0 release with singular and plural PO support, read-only permissions and a GitHub-hosted Linux runner with Python 3.12. A [dedicated Action](https://github.com/kashkolitranslations-creator/persianbridge-check) provides the same inputs and pins the underlying checker to a specific commit.
+In a consuming repository, save the following in `.github/workflows/translation.yml`. Replace the paths with your own. This example uses the 0.4.1 release with singular and plural PO support, read-only permissions and a GitHub-hosted Linux runner with Python 3.12. A [dedicated Action](https://github.com/kashkolitranslations-creator/persianbridge-check) provides the same inputs and pins the underlying checker to a specific commit.
 
 ```yaml
 name: Check translations
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: kashkolitranslations-creator/persianbridge-ai@v0.4.0
+      - uses: kashkolitranslations-creator/persianbridge-ai@v0.4.1
         with:
           source: examples/en.json
           target: examples/fa.json
@@ -118,13 +118,13 @@ jobs:
           old=$(mktemp -d ./pb-base-XXXXXXXX)
           git show "$BASE_SHA:locale/fa.po" > "$old/fa.po"
           echo "PREVIOUS_PO=$old/fa.po" >> "$GITHUB_ENV"
-      - uses: kashkolitranslations-creator/persianbridge-ai@v0.4.0
+      - uses: kashkolitranslations-creator/persianbridge-ai@v0.4.1
         with:
           target: locale/fa.po
           baseline: ${{ env.PREVIOUS_PO }}
 ```
 
-Replace `@v0.4.0` with a full reviewed commit SHA for production. For paired JSON provide `source`, `target`, `baseline-source` and `baseline`. For a bilingual CSV provide `target` and `baseline`.
+Replace `@v0.4.1` with a full reviewed commit SHA for production. For paired JSON provide `source`, `target`, `baseline-source` and `baseline`. For a bilingual CSV provide `target` and `baseline`.
 
 ## Localised integer digits in GNU gettext
 

@@ -85,6 +85,26 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(run(folder / "fa-mismatch.json", folder / "en.json"), 1)
         self.assertIn("placeholder_mismatch", output.getvalue())
 
+    def test_anonymous_fields_in_catalogues(self):
+        folder = Path(__file__).parent / "examples"
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(run(folder / "anonymous.csv"), 0)
+            self.assertEqual(run(folder / "anonymous-mismatch.csv"), 1)
+        self.assertIn("placeholder_mismatch", output.getvalue())
+
+        source = self.write("en.json", '{"files":"Found {} / {}"}')
+        target = self.write("fa.json", '{"files":"یافت شد {}"}')
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(run(target, source), 1)
+        self.assertIn("placeholder_mismatch", output.getvalue())
+
+    @unittest.skipUnless(find_spec("polib"), "optional PO reader")
+    def test_anonymous_fields_in_po(self):
+        path = self.write("anonymous.po", 'msgid "Files {}"\nmsgstr "فایل‌ها"\n')
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(run(path), 1)
+        self.assertIn("placeholder_mismatch", output.getvalue())
+
     def test_size_limit(self):
         with self.assertRaises(ValueError):
             list(catalog_pairs(self.write("big.csv", "a" * 5000001)))
