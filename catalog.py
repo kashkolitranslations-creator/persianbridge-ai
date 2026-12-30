@@ -192,6 +192,14 @@ def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
             and integer_signature(a) != integer_signature(b)
         ):
             code = "integer_field_review"
+            if (
+                integer_signature(a) == ("%d", "%d")
+                and integer_signature(b) == ("%d",)
+                and "%d%%" in a
+                and "%d%%" in b
+                and a.find("%d") < a.find("%d%%")
+            ):
+                code = "percentage_argument_review"
         elif rtl and rtl_issues(b):
             code = rtl_issues(b)[0]
         elif not placeholders_match(a, b):

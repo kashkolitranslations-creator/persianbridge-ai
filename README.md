@@ -9,19 +9,18 @@
 | Check a translation | [Try a fictional invoice](https://kashkolitranslations-creator.github.io/persianbridge-ai/#batch-title) | Compare £300 with £380. Correct the amount and recheck. Human review stays separate. |
 | Protect a software release | [Compare a change with its base](docs/CATALOG.md#compare-with-a-previous-version) | Allow an existing warning and catch a different one even when the count stays the same. |
 | Review team use | [Private weekly summary](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) | Enter totals voluntarily in English or Persian. No document upload or automatic submission. |
-| Inspect the evidence | [Explore 27 catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) | Inspect pinned revisions and three local reproductions. |
+| Explore the RTL Observatory | [Filter 825 warnings](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) | Inspect record IDs, download a filtered CSV and read the [source review](docs/observatory.md). |
+| Inspect the earlier study | [Explore 27 catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) | Inspect pinned revisions and three local reproductions. |
 
 [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
-**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Two agency owners’ written statements of intended adoption](#agency-owner-statements-of-support-and-intended-adoption) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Package releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases).
+## When a minute becomes a percentage
 
-## Maintainer statement
+In one Arabic battery translation, the application supplies two numbers, time and charge. A single remaining field displays the first number as the charge. With one minute left at 81% the local formatting test displayed 1%. We tested candidate corrections for 15 related variants. These are local proposals awaiting language and application review.
 
-As an independent maintainer with limited development resources, I applied to the OpenAI Codex for Open Source programme to accelerate PersianBridge AI’s development.
+[**RTL Observatory**](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [Reproduction and limits](docs/observatory.md) · [Record-level CSV](docs/rtl-review.csv) · [Technical preview](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/preview/offline-review-0.5.0a1)
 
-Receiving six months of ChatGPT Pro would help me improve software reliability, address community-reported issues, expand multilingual accessibility and develop free, practical translation quality-assurance tools for professionals and the wider open-source community.
-
-My long-term commitment is to keep PersianBridge freely accessible and develop it into a dependable resource that benefits translators, translation agencies and software developers worldwide.
+The snapshot covers 103,833 eligible pairs from 280 catalogues across 157 repositories. The 825 warnings include plural and notation differences. These counts describe study coverage. They do not measure adoption or confirmed defects.
 
 ## Try a change locally
 
@@ -61,6 +60,98 @@ pb-check examples/demo.po
 [Use the GitHub Action or CLI](docs/CATALOG.md) · [Reproduce the six-project comparison](docs/CATALOG_RESULTS.md) · [See the changed JSON example](examples/fa-mismatch.json)
 
 The browser caught 249 deliberately renamed fields in 249 eligible pairs drawn from six public Persian catalogues. These are controlled tests on public files. The projects have not been counted as users. The command-line check supports translated singular and plural PO entries, paired JSON objects and bilingual CSV. The browser supports text and CSV.
+
+## Try it without installing Python
+
+Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
+
+For a second test, compare `Hearing: 2027/04/08.` with `تاریخ جلسه: ۲۰۲۷/۰۸/۰۴.`. The checker should flag the date. Change the translation date to `۲۰۲۷-۴-۸` and check again. Use the feedback link above to tell us what the demo caught or missed and whether it would fit your review process. Please use fictional text in the pilot and in public reports.
+
+For offline use, choose **Download offline reviewer** in the live demo while connected. Open the saved HTML in your browser later. It can read local CSVs and export findings without a connection.
+
+![Offline review showing the changed amount and currency](docs/review.png)
+
+The browser checks for empty fields and differences in signed numbers, four currency symbols, percentages and year-first dates such as `2027/04/08` or `2027-4-8`. It accepts English, Persian and Arabic-Indic digits. The browser also checks selected written currency names, explicit units and labelled references. The date check compares values and counts. Review date order, ambiguous formats and calendar conversions manually. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
+
+### Review a CSV in the browser
+
+Choose **Try a CSV example** to see switched fees and deadlines, a currency reassignment alongside an amount change, and a missing percent sign. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
+
+The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves original flagged row numbers and warning codes only. Open any flagged row to try a correction and add a note. The optional **Download handover (.txt)** export includes differing values and notes, which may be sensitive. Edits stay in the tab and do not update the input CSV. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks. To review a Gettext translation exported by Translate Toolkit, open its `po2csv` output directly. [Reproduce the example and browser benchmark](docs/VALIDATION.md#browser-benchmark).
+
+## Python quick start
+
+Use Python 3.10+ in the extracted folder. The core scripts need only the standard library. On Windows try py instead of python.
+
+```sh
+python persianbridge.py "يك  كتاب"
+python search_glossary.py invoice
+python audit_csv.py examples/sample.csv report.csv
+python desktop_app.py
+```
+
+Expect یک کتاب, an unreviewed invoice entry and two flagged rows. Open the new report next to the original. Row 1 means the first record after the header. Reports contain row numbers and warning codes only. Choose a fresh output filename each time. Desktop requires Tk and a graphical session. If shaping or direction looks wrong in Tk, use the browser.
+
+For installation, create and activate a virtual environment and run `python -m pip install .`. Commands are pb-check, pb-check-files, pb-normalize, pb-search, pb-audit, pb-desktop and pb-doc. Installation may need internet. Processing is offline. The HTML page stays in the source download.
+
+## Read the flags
+
+Use UTF-8 CSV with unique source,target columns. Quote commas and line breaks. Keep row widths consistent.
+
+| Warning | What to inspect |
+|---|---|
+| empty_source / empty_target | Missing content, including invisible formatting alone |
+| number_mismatch | Signs, decimals, leading zeros, grouping and repetition |
+| placeholder_mismatch | Changed field names, counts or unnumbered percent argument order |
+| date_mismatch | Three numeric components in order, separated by slash, dot or hyphen |
+| currency_mismatch / percent_mismatch | Currency or percentage marker added, changed or lost |
+| duplicate_target / inconsistent_target | Different sources share a target, or one source has different targets, compared with the first occurrence |
+| term_review | A selected source term occurs without its preferred equivalent |
+
+Numbers compare as unordered multisets. Swapping values between people can pass. Decimal commas, fractions, written numbers, ranges, identifiers, abbreviated dates and alternate calendars need manual review. For explicit date validation see the API below. No calendar conversion. Dollar signs are ambiguous and treated separately from USD. Both checkers compare nearby amounts for supported currencies and trailing percentages, preferring direct attachment over whitespace. Ambiguous associations may be missed. Unicode vulgar fractions are compared literally. No exchange rate conversion. Empty checks do not detect omitted clauses. Repeated translations and inflections may be legitimate.
+
+**Terminology.** Use `python search_glossary.py referral --domain healthcare` or supply --path with a custom english,persian,domain CSV. The starter list contains five inherited examples and 120 AI-generated entries. None has professional sign-off. For explicit preferences, make a separate source,target CSV such as `fee,هزینه` under the header and run `python audit_csv.py input.csv new.csv --terms preferred.csv`. Phrase matching is literal after normalization and case folding. No automatic enforcement of unreviewed vocabulary.
+
+## Optional documents
+
+In a Python 3.12 virtual environment run `python -m pip install -r requirements-docs.txt`. Use trusted small files only.
+
+```sh
+python documents.py examples/pilot.xlf xliff-review.csv
+python documents.py pairs.xlsx excel-review.csv
+python documents.py pairs.docx word-review.csv
+python documents.py text.pdf extracted.txt
+```
+
+For a file picker, run `python desktop_app.py` with Tk installed and choose **Review file**. Select a supported document and a new CSV filename. The report lists numbered rows and warning codes without the input text. Existing reports are never overwritten. The web demo still accepts text and CSV only.
+
+**XLIFF pilot.** Use a plain [1.2 example](examples/pilot.xlf) or a 2.0 file with the standard namespace and version. The reader accepts files and groups containing simple 1.2 trans-units in a body or 2.0 units with segments. Each pair needs a plain source and an optional plain target. A missing target gets a warning. Rows count pairs from 1 in file order across groups and files. No round-trip editing or schema validation. Inline markup, notes, headers, locked segments, extensions with extra elements and DTDs are outside this subset. Limit 10,000 pairs. Confirm the file's language direction yourself.
+
+Use exactly one worksheet with two plain text columns or one simple Word table headed source and target. No formulas, merged cells or tracked changes. Word text outside that table is ignored. PDF output includes the actual text. Only 1–50 unencrypted pages with extractable text are accepted. Verify reading order and characters manually. Scans, complex layouts and OCR are outside scope. Input cap 5 MB, Office declared expansion cap 25 MB. These limits do not make untrusted files safe.
+
+## Development, FAQ and history
+
+- Can this certify a translation? No. Can it translate automatically? No.
+- A file already exists? Select another output path. Missing module? Check the interpreter and optional requirements. Unexpected CSV error? Export as UTF-8 comma-delimited text.
+- persianbridge.py provides normalization and pair checks. audit_csv.py tracks repeated records and writes reports. documents.py adapts file formats. desktop_app.py uses the Python core. review.html is standalone.
+- Run `python -m unittest discover -v`. Document tests skip without optional dependencies. See [developer notes](CONTRIBUTING.md).
+- Initial development introduced normalization, CSV review, lookup and Tk. **0.2.0** adds the browser, stronger numerical checks, document adapters, packaging and structured terms. Use the Releases page to confirm published versions.
+
+## Persian–English translation QA resources
+
+[Three-minute demo, date validation API, printable checklist and measured limitations](docs/VALIDATION.md) · [Report a synthetic example](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new/choose) · [Maintenance](ROADMAP.md)
+
+Review unsupported currency names and codes, unit conversions, and ambiguous amounts manually. Prefer explicit spacing around dates and unrelated numbers.
+
+**Project evidence:** [Professional pilot feedback and adoption update](#translator-pilot-feedback) · [Two agency owners’ written statements of intended adoption](#agency-owner-statements-of-support-and-intended-adoption) · [Public catalogue audit: 12,161 translation pairs in 27 catalogues](docs/AUDIT.md) · [Feedback-driven maintenance](docs/MAINTAINER.md) · [Package releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases).
+
+## Maintainer statement
+
+As an independent maintainer with limited development resources, I applied to the OpenAI Codex for Open Source programme to accelerate PersianBridge AI’s development.
+
+Receiving six months of ChatGPT Pro would help me improve software reliability, address community-reported issues, expand multilingual accessibility and develop free, practical translation quality-assurance tools for professionals and the wider open-source community.
+
+My long-term commitment is to keep PersianBridge freely accessible and develop it into a dependable resource that benefits translators, translation agencies and software developers worldwide.
 
 ## Translator pilot feedback
 
@@ -157,85 +248,3 @@ A new prompt shows the two number sequences. The reviewer must still match value
 The browser now prompts for review when it detects a negative expression on only one side of a Persian–English pair. It also recognises £45 and ۴۵ پوندی as matching in this example.
 
 [Try the three examples and three corrections](examples/follow-up.csv) · [See results and false warnings](docs/VALIDATION.md#follow-up-browser-checks)
-
-## Try it without installing Python
-
-Open the demo linked above and choose **Try an example**. The source fee of £125.50 has become €152.50. Choose **Show corrected example** or correct both errors manually and check again. Use **فارسی** for the right-to-left interface. Keyboard users can Tab between controls. Clear erases both fields and returns focus to the source.
-
-For a second test, compare `Hearing: 2027/04/08.` with `تاریخ جلسه: ۲۰۲۷/۰۸/۰۴.`. The checker should flag the date. Change the translation date to `۲۰۲۷-۴-۸` and check again. Use the feedback link above to tell us what the demo caught or missed and whether it would fit your review process. Please use fictional text in the pilot and in public reports.
-
-For offline use, choose **Download offline reviewer** in the live demo while connected. Open the saved HTML in your browser later. It can read local CSVs and export findings without a connection.
-
-![Offline review showing the changed amount and currency](docs/review.png)
-
-The browser checks for empty fields and differences in signed numbers, four currency symbols, percentages and year-first dates such as `2027/04/08` or `2027-4-8`. It accepts English, Persian and Arabic-Indic digits. The browser also checks selected written currency names, explicit units and labelled references. The date check compares values and counts. Review date order, ambiguous formats and calendar conversions manually. The checker processes translation text on your device in the browser. It has a separate JavaScript implementation and a 20,000-character limit per field. Use Python for batch and terminology work.
-
-### Review a CSV in the browser
-
-Choose **Try a CSV example** to see switched fees and deadlines, a currency reassignment alongside an amount change, and a missing percent sign. For your own review, choose a UTF-8 CSV with unique headers including `source` and `target`. Put each segment and its translation on the same row. Quoted fields can contain commas and line breaks. The browser accepts up to 2 MiB and 2,000 data rows.
-
-The browser applies the same checks to each pair and shows flagged rows with mismatched source and translation values side by side. Row 1 is the first data record after the headers. **Download CSV report** saves original flagged row numbers and warning codes only. Open any flagged row to try a correction and add a note. The optional **Download handover (.txt)** export includes differing values and notes, which may be sensitive. Edits stay in the tab and do not update the input CSV. Review meaning and any values swapped within a single row manually. The Python workflow also supports preferred terms and repeated-translation checks. To review a Gettext translation exported by Translate Toolkit, open its `po2csv` output directly. [Reproduce the example and browser benchmark](docs/VALIDATION.md#browser-benchmark).
-
-## Python quick start
-
-Use Python 3.10+ in the extracted folder. The core scripts need only the standard library. On Windows try py instead of python.
-
-```sh
-python persianbridge.py "يك  كتاب"
-python search_glossary.py invoice
-python audit_csv.py examples/sample.csv report.csv
-python desktop_app.py
-```
-
-Expect یک کتاب, an unreviewed invoice entry and two flagged rows. Open the new report next to the original. Row 1 means the first record after the header. Reports contain row numbers and warning codes only. Choose a fresh output filename each time. Desktop requires Tk and a graphical session. If shaping or direction looks wrong in Tk, use the browser.
-
-For installation, create and activate a virtual environment and run `python -m pip install .`. Commands are pb-check, pb-check-files, pb-normalize, pb-search, pb-audit, pb-desktop and pb-doc. Installation may need internet. Processing is offline. The HTML page stays in the source download.
-
-## Read the flags
-
-Use UTF-8 CSV with unique source,target columns. Quote commas and line breaks. Keep row widths consistent.
-
-| Warning | What to inspect |
-|---|---|
-| empty_source / empty_target | Missing content, including invisible formatting alone |
-| number_mismatch | Signs, decimals, leading zeros, grouping and repetition |
-| placeholder_mismatch | Changed field names, counts or unnumbered percent argument order |
-| date_mismatch | Three numeric components in order, separated by slash, dot or hyphen |
-| currency_mismatch / percent_mismatch | Currency or percentage marker added, changed or lost |
-| duplicate_target / inconsistent_target | Different sources share a target, or one source has different targets, compared with the first occurrence |
-| term_review | A selected source term occurs without its preferred equivalent |
-
-Numbers compare as unordered multisets. Swapping values between people can pass. Decimal commas, fractions, written numbers, ranges, identifiers, abbreviated dates and alternate calendars need manual review. For explicit date validation see the API below. No calendar conversion. Dollar signs are ambiguous and treated separately from USD. Both checkers compare nearby amounts for supported currencies and trailing percentages, preferring direct attachment over whitespace. Ambiguous associations may be missed. Unicode vulgar fractions are compared literally. No exchange rate conversion. Empty checks do not detect omitted clauses. Repeated translations and inflections may be legitimate.
-
-**Terminology.** Use `python search_glossary.py referral --domain healthcare` or supply --path with a custom english,persian,domain CSV. The starter list contains five inherited examples and 120 AI-generated entries. None has professional sign-off. For explicit preferences, make a separate source,target CSV such as `fee,هزینه` under the header and run `python audit_csv.py input.csv new.csv --terms preferred.csv`. Phrase matching is literal after normalization and case folding. No automatic enforcement of unreviewed vocabulary.
-
-## Optional documents
-
-In a Python 3.12 virtual environment run `python -m pip install -r requirements-docs.txt`. Use trusted small files only.
-
-```sh
-python documents.py examples/pilot.xlf xliff-review.csv
-python documents.py pairs.xlsx excel-review.csv
-python documents.py pairs.docx word-review.csv
-python documents.py text.pdf extracted.txt
-```
-
-For a file picker, run `python desktop_app.py` with Tk installed and choose **Review file**. Select a supported document and a new CSV filename. The report lists numbered rows and warning codes without the input text. Existing reports are never overwritten. The web demo still accepts text and CSV only.
-
-**XLIFF pilot.** Use a plain [1.2 example](examples/pilot.xlf) or a 2.0 file with the standard namespace and version. The reader accepts files and groups containing simple 1.2 trans-units in a body or 2.0 units with segments. Each pair needs a plain source and an optional plain target. A missing target gets a warning. Rows count pairs from 1 in file order across groups and files. No round-trip editing or schema validation. Inline markup, notes, headers, locked segments, extensions with extra elements and DTDs are outside this subset. Limit 10,000 pairs. Confirm the file's language direction yourself.
-
-Use exactly one worksheet with two plain text columns or one simple Word table headed source and target. No formulas, merged cells or tracked changes. Word text outside that table is ignored. PDF output includes the actual text. Only 1–50 unencrypted pages with extractable text are accepted. Verify reading order and characters manually. Scans, complex layouts and OCR are outside scope. Input cap 5 MB, Office declared expansion cap 25 MB. These limits do not make untrusted files safe.
-
-## Development, FAQ and history
-
-- Can this certify a translation? No. Can it translate automatically? No.
-- A file already exists? Select another output path. Missing module? Check the interpreter and optional requirements. Unexpected CSV error? Export as UTF-8 comma-delimited text.
-- persianbridge.py provides normalization and pair checks. audit_csv.py tracks repeated records and writes reports. documents.py adapts file formats. desktop_app.py uses the Python core. review.html is standalone.
-- Run `python -m unittest discover -v`. Document tests skip without optional dependencies. See [developer notes](CONTRIBUTING.md).
-- Initial development introduced normalization, CSV review, lookup and Tk. **0.2.0** adds the browser, stronger numerical checks, document adapters, packaging and structured terms. Use the Releases page to confirm published versions.
-
-## Persian–English translation QA resources
-
-[Three-minute demo, date validation API, printable checklist and measured limitations](docs/VALIDATION.md) · [Report a synthetic example](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new/choose) · [Maintenance](ROADMAP.md)
-
-Review unsupported currency names and codes, unit conversions, and ambiguous amounts manually. Prefer explicit spacing around dates and unrelated numbers.

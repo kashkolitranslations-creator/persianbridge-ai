@@ -1,5 +1,11 @@
 # Change history
 
+## 0.5.0rc1 (candidate)
+
+- Add offline document review, explicit Python brace checks, RTL review and GNU integer hints.
+- Publish a filterable 825-record study with hash-checked candidate generation for two Arabic snapshots.
+- The browser checker and Python tools have different coverage. No automatic document changes.
+
 ## 0.4.1
 
 - Detect missing, extra, and replaced anonymous brace placeholders (`{}`) in Python catalogue and browser review checks; literal doubled braces remain outside this check.

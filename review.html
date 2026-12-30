@@ -72,6 +72,17 @@ footer{font-size:1rem}
 .row-review summary{padding:.25em;overflow-wrap:anywhere}
 #batch-results{padding-inline-start:1.9em}
 @media(max-width:520px){.warning-values{grid-template-columns:1fr}.batch button{max-width:100%;overflow-wrap:anywhere}}
+
+main{max-width:1080px;padding:28px 5vw}
+header{border-color:#b0cfc6}
+#title{letter-spacing:-.035em;margin-top:.7em}html[lang=fa] #title{letter-spacing:normal}
+body{background:#f7f8f3}
+#intro{max-width:760px;color:#395762}
+textarea{border:1px solid #7b9a94;border-radius:14px;padding:16px}
+#check{background:#0c4343}
+.evidence{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:16px 20px;background:#0c4343;color:#fff;border-radius:13px;margin:22px 0}
+.evidence a{color:#fff;font-weight:700;text-underline-offset:4px}
+.evidence span{color:#cdf0e3;font-size:.9em}
 </style>
 <main>
 <header><span class="brand" dir="ltr"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#105e53"/><path d="M7 27V14m26 13V14M7 25Q20 5 33 25M7 28h26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="11" r="3" fill="#ffc66b"/></svg>PersianBridge AI</span>
@@ -82,6 +93,7 @@ footer{font-size:1rem}
 </header>
 <h1 id="title"></h1><p id="intro"></p>
 
+<aside class="evidence"><a href="https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html" id="obsLink">RTL Observatory ↗</a><span id="obsScope"></span></aside>
 <p id="offline-help" hidden></p>
 <section aria-labelledby="title">
 <label><span id="src"></span><textarea dir="auto" id="a" spellcheck="false" autocomplete="off" maxlength="20000"></textarea></label>
@@ -122,6 +134,8 @@ footer{font-size:1rem}
 <script>
 const el=id=>document.getElementById(id);
 const copy={
+obsLink:['RTL Observatory ↗','رصدخانهٔ ترجمه‌های راست‌به‌چپ ↗'],
+obsScope:['157 repositories studied · 103,833 pairs · 825 warnings reviewed','۱۵۷ مخزن بررسی‌شده · ۱۰۳٬۸۳۳ جفت ترجمه · ۸۲۵ هشدار بررسی‌شده'],
 weekLink:['Private weekly summary','گزارش هفتگی خصوصی'],
 impactLink:['Catalogue audit','بررسی ترجمه‌های نرم‌افزاری'],
 contextDemo:['Try meaning checks','نمونهٔ بررسی معنا'],
@@ -193,6 +207,7 @@ function render(){
  el('lang').textContent=fa?'English':'فارسی';
  for(const id of ['title','intro','scope','src','dst','check','demo','slot-demo','dev','limits','fix','clear','foot'])el(id).textContent=txt(id);
  el('week-link').textContent=txt('weekLink');
+ el('obsLink').textContent=txt('obsLink');el('obsScope').textContent=txt('obsScope');
  el('impact-link').textContent=txt('impactLink');
  el('pilot-feedback').textContent=txt('pilotFeedback');
  el('offline-download').textContent=txt('offlineDownload');
