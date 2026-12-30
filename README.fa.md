@@ -1,5 +1,9 @@
 # پل فارسی
 
+[رصدخانهٔ ترجمه‌های راست‌به‌چپ](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [گزارش فنی](https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/905cfba74ce7852d1702f78fb0eaa4e099681ea7/docs/observatory.md)
+
+در ۱۵۷ مخزن، ۱۰۳٬۸۳۳ جفت ترجمه بررسی شد. می‌توانید ۸۲۵ هشدار را بر اساس زبان، مخزن و نتیجهٔ بررسی فیلتر کنید. این اعداد میزان استفاده از ابزار یا تعداد خطاهای قطعی را نشان نمی‌دهند.
+
 بررسی آفلاین ترجمهٔ فارسی و انگلیسی برای مترجمان و تیم‌های نرم‌افزاری. مبلغ، تاریخ و شناسه‌ها را در مرورگر مقایسه کنید. در پروژه‌های نرم‌افزاری تغییر متغیر و حذف کلیدهای JSON را پیش از انتشار بررسی کنید. مسئولیت بازبینی معنا با انسان است.
 
 [گزارش هفتگی خصوصی](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) · [نتایج بررسی ۲۷ پروژه](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) · [گزارش استفاده در پروژهٔ عمومی](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=integration.md)
