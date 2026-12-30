@@ -1,6 +1,8 @@
 # پل فارسی
 
-[رصدخانهٔ ترجمه‌های راست‌به‌چپ](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [گزارش فنی](https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/905cfba74ce7852d1702f78fb0eaa4e099681ea7/docs/observatory.md)
+نسخهٔ ۰٫۵٫۰ · [راهنمای نصب](docs/INSTALL.md) · [مقایسه با پنج ابزار](docs/five.md)
+
+[رصدخانهٔ ترجمه‌های راست‌به‌چپ](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [گزارش فنی](docs/observatory.md)
 
 در ۱۵۷ مخزن، ۱۰۳٬۸۳۳ جفت ترجمه بررسی شد. می‌توانید ۸۲۵ هشدار را بر اساس زبان، مخزن و نتیجهٔ بررسی فیلتر کنید. این اعداد میزان استفاده از ابزار یا تعداد خطاهای قطعی را نشان نمی‌دهند.
 

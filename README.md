@@ -1,5 +1,7 @@
 # PersianBridge AI
 
+**0.5.0** · [Installation](docs/INSTALL.md) · [Changes](CHANGELOG.md)
+
 **Offline Persian–English translation checks for translators and software teams.** Compare amounts, dates and references in the browser, or catch renamed placeholders and missing JSON keys in a pull request. A human still needs to check the meaning.
 
 [**Open the reviewer**](https://kashkolitranslations-creator.github.io/persianbridge-ai/) · [فارسی](README.fa.md) · [GitHub Action](https://github.com/kashkolitranslations-creator/persianbridge-check) · [Releases](https://github.com/kashkolitranslations-creator/persianbridge-ai/releases) · [Builds](https://github.com/kashkolitranslations-creator/persianbridge-ai/actions) · [MIT](LICENSE)
@@ -9,7 +11,7 @@
 | Check a translation | [Try a fictional invoice](https://kashkolitranslations-creator.github.io/persianbridge-ai/#batch-title) | Compare £300 with £380. Correct the amount and recheck. Human review stays separate. |
 | Protect a software release | [Compare a change with its base](docs/CATALOG.md#compare-with-a-previous-version) | Allow an existing warning and catch a different one even when the count stays the same. |
 | Review team use | [Private weekly summary](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) | Enter totals voluntarily in English or Persian. No document upload or automatic submission. |
-| Explore the RTL Observatory | [Filter 825 warnings](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) | Inspect record IDs, download a filtered CSV and read the [source review](https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/905cfba74ce7852d1702f78fb0eaa4e099681ea7/docs/observatory.md). |
+| Explore the RTL Observatory | [Filter 825 warnings](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) | Inspect record IDs, download a filtered CSV and read the [source review](docs/observatory.md). |
 | Inspect the earlier study | [Explore 27 catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) | Inspect pinned revisions and three local reproductions. |
 
 [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
@@ -18,7 +20,7 @@
 
 In one Arabic battery translation, the application supplies two numbers, time and charge. A single remaining field displays the first number as the charge. With one minute left at 81% the local formatting test displayed 1%. We tested candidate corrections for 15 related variants. These are local proposals awaiting language and application review.
 
-[**RTL Observatory**](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [Reproduction and limits](https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/905cfba74ce7852d1702f78fb0eaa4e099681ea7/docs/observatory.md) · [Record-level CSV](https://github.com/kashkolitranslations-creator/persianbridge-ai/blob/905cfba74ce7852d1702f78fb0eaa4e099681ea7/docs/rtl-review.csv) · [Technical preview](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/preview/offline-review-0.5.0a1)
+[**RTL Observatory**](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [Reproduction and limits](docs/observatory.md) · [Record-level CSV](docs/rtl-review.csv) · [Review guide](REVIEW.md) · [Five-tool comparison](docs/five.md)
 
 The snapshot covers 103,833 eligible pairs from 280 catalogues across 157 repositories. The 825 warnings include plural and notation differences. These counts describe study coverage. They do not measure adoption or confirmed defects.
 

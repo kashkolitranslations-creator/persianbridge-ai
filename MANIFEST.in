@@ -8,3 +8,5 @@ recursive-include examples *.csv *.json *.po *.xlf *.md
 recursive-include docs *.md *.png
 recursive-include data *.md *.csv *.json
 global-exclude *.py[cod]
+include observatory.html docs/rtl-results.csv docs/rtl-review.csv study_rtl.py rtl_candidates.py rtl_review.py review_cases.py
+include docs/five.csv REVIEW.md

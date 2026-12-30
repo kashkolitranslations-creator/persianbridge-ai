@@ -1,13 +1,13 @@
-# Install PersianBridge 0.4.1
+# Install PersianBridge 0.5.0
 
-Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.4.1). These files are distributed through GitHub. No package index account or API key is required.
+Use a clean virtual environment with Python 3.10 or newer. Get the wheel, source archive and SHA256SUMS from the [project download directory](https://github.com/kashkolitranslations-creator/persianbridge-ai/tree/gh-pages/downloads/0.5.0). These files are distributed through GitHub. No package index account or API key is required.
 
 ~~~sh
 python -m venv .venv
 # Linux or macOS
 . .venv/bin/activate
 # Windows PowerShell users can activate with .\.venv\Scripts\Activate.ps1 instead.
-python -m pip install ./persianbridge_ai-0.4.1-py3-none-any.whl
+python -m pip install ./persianbridge_ai-0.5.0-py3-none-any.whl
 pb-check --help
 ~~~
 
@@ -26,7 +26,7 @@ The first two examples should pass. The last one should return exit code 1 with 
 
 ## Test anonymous brace placeholders
 
-The 0.4.1 patch detects missing anonymous format fields in supported catalogues. Run the matching and deliberately broken examples from a source checkout:
+Version 0.4.1 introduced detection of missing anonymous format fields in supported catalogues. Run the matching and deliberately broken examples from a source checkout:
 
 ```sh
 pb-check examples/anonymous.csv
