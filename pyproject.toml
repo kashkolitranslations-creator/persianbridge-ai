@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "persianbridge-ai"
-version = "0.5.0a1"
+version = "0.5.0a2"
 requires-python = ">=3.10"
 license = "MIT"
 description = "Offline Persian–English translation review tools"
@@ -33,7 +33,7 @@ pb-doc = "documents:main"
 pb-desktop = "desktop_app:main"
 
 [tool.setuptools]
-py-modules = ["catalog","persianbridge","audit_csv","search_glossary","desktop_app","documents","pb_review"]
+py-modules = ["catalog","persianbridge","audit_csv","search_glossary","desktop_app","documents","pb_review","pb_integrity"]
 packages = ["bridge_data"]
 
 [tool.setuptools.package-data]

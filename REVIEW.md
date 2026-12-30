@@ -1,4 +1,6 @@
-# PersianBridge 0.5.0a1 | Local preview
+# PersianBridge 0.5.0a2 | Local preview
+[Read the 157-repository study and preview command guide](docs/rtl-study.md)
+
 English source only. Use trusted synthetic files. This is a rules-based second check. Human reviewers decide meaning, name variants, clinical terminology and legal usage.
 
 ## Install

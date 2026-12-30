@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from audit_csv import pairs
+from pb_integrity import brace_issue, integer_signature, rtl_issues
 from persianbridge import blank, placeholder_signature, placeholders_match
 
 
@@ -45,7 +46,7 @@ def _gnu_integer_fields(value):
     return _GNU_INTEGER.sub(lambda m: m[1] + m[2] if m[1] else m[0], value)
 
 
-def _po(text, counts, singular_only, gnu_digits):
+def _po(text, counts, singular_only, gnu_digits, modes=None):
     import polib
 
     if "msgid " not in text or "\n" not in text or "\x00" in text:
@@ -73,6 +74,8 @@ def _po(text, counts, singular_only, gnu_digits):
             continue
 
         def fields(key, left, right, flags=entry.flags):
+            if modes is not None:
+                modes[:] = flags
             if gnu_digits and [f for f in flags if f.endswith("-format")] == [
                 "c-format"
             ]:
@@ -114,7 +117,13 @@ def _po(text, counts, singular_only, gnu_digits):
 
 
 def _records(
-    target, source=None, *, singular_only=False, counts=None, gnu_digits=False
+    target,
+    source=None,
+    *,
+    singular_only=False,
+    counts=None,
+    gnu_digits=False,
+    modes=None,
 ):
     import io
 
@@ -138,6 +147,7 @@ def _records(
             counts if counts is not None else Counter(),
             singular_only,
             gnu_digits,
+            modes,
         )
     else:
         raise ValueError("Use one PO or CSV, or two JSON files")
@@ -155,11 +165,12 @@ def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
         yield a, b
 
 
-def _scan(target, source, *, gnu_digits=False):
+def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
     counts = Counter()
+    modes = []
     findings = []
     for index, (key, a, b) in enumerate(
-        _records(target, source, counts=counts, gnu_digits=gnu_digits), 1
+        _records(target, source, counts=counts, gnu_digits=gnu_digits, modes=modes), 1
     ):
         if a is None:
             code = "extra_key"
@@ -169,10 +180,30 @@ def _scan(target, source, *, gnu_digits=False):
             code = "empty_target"
         elif blank(a) and not blank(b):
             code = "empty_source"
+        elif python_brace or "python-brace-format" in modes:
+            code = brace_issue(a, b)
+            if not code and rtl:
+                code = next(iter(rtl_issues(b)), None)
+            if not code:
+                continue
+        elif (
+            gnu_digits
+            and [f for f in modes if f.endswith("-format")] == ["c-format"]
+            and integer_signature(a) != integer_signature(b)
+        ):
+            code = "integer_field_review"
+        elif rtl and rtl_issues(b):
+            code = rtl_issues(b)[0]
         elif not placeholders_match(a, b):
             code = "placeholder_mismatch"
         else:
             continue
+        if (
+            target.suffix.lower() == ".po"
+            and key[-1] is not None
+            and code in ("integer_field_review", "python_field_mismatch")
+        ):
+            code = "plural_field_review"
         # Compare stable identities, never line numbers. An altered mismatch at
         # the same key must be visible even if the total count stays constant.
         issue = (
@@ -180,12 +211,31 @@ def _scan(target, source, *, gnu_digits=False):
             code,
             placeholder_signature(a or ""),
             placeholder_signature(b or ""),
+            (a, b)
+            if code
+            not in (
+                "placeholder_mismatch",
+                "empty_target",
+                "empty_source",
+                "missing_key",
+                "extra_key",
+            )
+            else None,
         )
         findings.append((index, issue))
     return findings, counts, index
 
 
-def run(target, source=None, *, baseline=None, baseline_source=None, gnu_digits=False):
+def run(
+    target,
+    source=None,
+    *,
+    baseline=None,
+    baseline_source=None,
+    gnu_digits=False,
+    python_brace=False,
+    rtl=False,
+):
     if baseline is None and baseline_source is not None:
         raise ValueError("Missing baseline")
     if baseline is not None:
@@ -193,9 +243,17 @@ def run(target, source=None, *, baseline=None, baseline_source=None, gnu_digits=
             baseline_source is None
         ):
             raise ValueError("Incompatible snapshots")
-        prior, _, _ = _scan(baseline, baseline_source, gnu_digits=gnu_digits)
+        prior, _, _ = _scan(
+            baseline,
+            baseline_source,
+            gnu_digits=gnu_digits,
+            python_brace=python_brace,
+            rtl=rtl,
+        )
         remaining = Counter(issue for _, issue in prior)
-    findings, counts, index = _scan(target, source, gnu_digits=gnu_digits)
+    findings, counts, index = _scan(
+        target, source, gnu_digits=gnu_digits, python_brace=python_brace, rtl=rtl
+    )
     if baseline is None:
         for row, issue in findings[:100]:
             print(f"row {row}: {issue[1]}")
@@ -249,6 +307,8 @@ def main(argv=None):
         help="Allow supported local integer digit flags in c-format PO messages",
     )
     parser.add_argument("--workspace", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--python-brace", action="store_true")
+    parser.add_argument("--rtl", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.workspace:
@@ -262,6 +322,8 @@ def main(argv=None):
             args.target,
             args.source,
             gnu_digits=args.gnu_digits,
+            python_brace=args.python_brace,
+            rtl=args.rtl,
             baseline=args.baseline,
             baseline_source=args.baseline_source,
         )

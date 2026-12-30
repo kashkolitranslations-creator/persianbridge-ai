@@ -11,6 +11,7 @@ from zipfile import BadZipFile
 
 from audit_csv import findings, pairs
 from documents import table, xliff_pairs
+from pb_integrity import brace_issue, persian_hints, rtl_issues
 from persianbridge import _has, blank, key, placeholders_match
 
 LANGS = ("fa", "ar", "ur", "prs", "ps", "ckb")
@@ -95,7 +96,7 @@ def extra(a, b, names):
         yield "name_review"
 
 
-def review(rows, terms=(), names=()):
+def review(rows, terms=(), names=(), *, lang="fa", python_brace=False):
     def checked():
         for i, (a, b) in enumerate(rows, 1):
             if i > 50000 or max(len(a), len(b)) > 20000:
@@ -108,6 +109,19 @@ def review(rows, terms=(), names=()):
     alerts = []
     for i, codes in findings(data, terms):
         flags = list(filter(None, codes.split(";"))) + list(extra(*data[i - 1], names))
+        a, b = data[i - 1]
+        flags.extend(rtl_issues(b))
+        if lang == "fa":
+            flags.extend(persian_hints(a, b))
+        if python_brace:
+            flags = [
+                f
+                for f in flags
+                if f not in ("placeholder_review", "placeholder_mismatch")
+            ]
+            issue = brace_issue(a, b)
+            if issue:
+                flags.append(issue)
         if flags:
             alerts.append({"row": i, "warnings": flags})
     return {"rows": len(data), "flagged": len(alerts), "alerts": alerts}
@@ -131,6 +145,7 @@ def main():
     p.add_argument("--terms", type=Path)
     p.add_argument("--names", type=Path)
     p.add_argument("--domain", choices=["healthcare", "legal"], action="append")
+    p.add_argument("--python-brace", action="store_true")
     args = p.parse_args()
     try:
         terms = mapping(args.terms)
@@ -145,7 +160,13 @@ def main():
                     for r in csv.DictReader(f)
                     if r["domain"] in args.domain
                 )
-        result = review(read(args.file, args.lang), terms, mapping(args.names))
+        result = review(
+            read(args.file, args.lang),
+            terms,
+            mapping(args.names),
+            lang=args.lang,
+            python_brace=args.python_brace,
+        )
     except (
         BadZipFile,
         OSError,

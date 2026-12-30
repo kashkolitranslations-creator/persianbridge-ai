@@ -10,7 +10,7 @@ digits = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 
 def cases():
     for i in range(1000, 11000):
-        j = i % 6
+        j = (i // 10) % 6
         w = ["مبلغ", "مبلغ", "رقم", "مبلغ", "اندازه", "بڕ"][j]
         n = str(i).translate(digits)
         a = f"Amount {i}"
@@ -39,7 +39,7 @@ if __name__ == "__main__":
             writer.writerows(rows)
     errors = 0
     for lang, a, b, c in rows:
-        flags = review([(a, b)])["alerts"]
+        flags = review([(a, b)], lang=lang)["alerts"]
         if (not c and flags) or (c and (not flags or c not in flags[0]["warnings"])):
             errors += 1
             if errors < 4:
