@@ -63,7 +63,14 @@ _PY_PERCENT = re.compile(
 def _percent_signature(text, pattern, gnu_digits):
     fields = [token for token in pattern.findall(text) if token != "%%"]
     if gnu_digits and pattern is _C_PERCENT:
-        fields = [re.sub("['I]", "", f) if f[-1] in "diu" else f for f in fields]
+        fields = [
+            re.sub("['I]", "", f)
+            if f[-1] in "diu"
+            else f.replace("I", "")
+            if f[-1] in "ogf"
+            else f
+            for f in fields
+        ]
     if all(re.match(r"%(?:[1-9][0-9]*\$|\()", token) for token in fields):
         fields.sort()
     return fields
@@ -236,12 +243,12 @@ def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
                 and a.find("%d") < a.find("%d%%")
             ):
                 code = "percentage_argument_review"
-        elif _percent_changed(a, b, modes, gnu_digits):
-            code = "percent_field_review"
         elif rtl and rtl_issues(b):
             code = rtl_issues(b)[0]
         elif not placeholders_match(a, b):
             code = "placeholder_mismatch"
+        elif _percent_changed(a, b, modes, gnu_digits):
+            code = "percent_field_review"
         else:
             continue
         if (

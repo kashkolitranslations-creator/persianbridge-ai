@@ -58,3 +58,11 @@ class PercentPoTests(unittest.TestCase):
             with self.subTest(case=name):
                 self.assertFalse(self.scan(source, control, family + "-format"))
                 self.assertTrue(self.scan(source, mutation, family + "-format"))
+
+    def test_local_display_flags(self):
+        for a, b in [("%o", "%Io"), ("%.f%%", "%I.f٪"), ("%g", "%Ig")]:
+            self.assertFalse(self.scan(a, b, "c-format"))
+            self.assertTrue(catalog._percent_changed(a, b, ["c-format"], False))
+            self.assertTrue(self.scan("Value " + a, "مقدار", "c-format"))
+        self.assertTrue(self.scan("%g", "%If", "c-format"))
+        self.assertTrue(self.scan("%g %g", "%Ig", "c-format"))
