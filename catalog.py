@@ -46,6 +46,42 @@ def _gnu_integer_fields(value):
     return _GNU_INTEGER.sub(lambda m: m[1] + m[2] if m[1] else m[0], value)
 
 
+# Only apply these grammars to explicitly flagged PO entries. Keep literal
+# percent pairs together and preserve anonymous argument order.
+_C_PERCENT = re.compile(
+    r"%%|%(?:[1-9][0-9]*\$)?[-+ #0'I]*"
+    r"(?:[1-9][0-9]*|\*(?:[1-9][0-9]*\$)?)?"
+    r"(?:\.(?:[0-9]*|\*(?:[1-9][0-9]*\$)?))?"
+    r"(?:hh|ll|[hljztL])?[diouxXfFeEgGaAcspn]"
+)
+_PY_PERCENT = re.compile(
+    r"%%|%(?:\([^()]+\))?[-+ #0]*(?:[1-9][0-9]*|\*)?"
+    r"(?:\.(?:[0-9]*|\*))?[hlL]?[diouxXeEfFgGcrsa]"
+)
+
+
+def _percent_signature(text, pattern, gnu_digits):
+    fields = [token for token in pattern.findall(text) if token != "%%"]
+    if gnu_digits and pattern is _C_PERCENT:
+        fields = [re.sub("['I]", "", f) if f[-1] in "diu" else f for f in fields]
+    if all(re.match(r"%(?:[1-9][0-9]*\$|\()", token) for token in fields):
+        fields.sort()
+    return fields
+
+
+def _percent_changed(a, b, modes, gnu_digits):
+    formats = [m for m in modes if m.endswith("-format")]
+    if formats == ["c-format"]:
+        pattern = _C_PERCENT
+    elif formats == ["python-format"]:
+        pattern = _PY_PERCENT
+    else:
+        return False
+    return _percent_signature(a, pattern, gnu_digits) != _percent_signature(
+        b, pattern, gnu_digits
+    )
+
+
 def _po(text, counts, singular_only, gnu_digits, modes=None):
     import polib
 
@@ -200,6 +236,8 @@ def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
                 and a.find("%d") < a.find("%d%%")
             ):
                 code = "percentage_argument_review"
+        elif _percent_changed(a, b, modes, gnu_digits):
+            code = "percent_field_review"
         elif rtl and rtl_issues(b):
             code = rtl_issues(b)[0]
         elif not placeholders_match(a, b):

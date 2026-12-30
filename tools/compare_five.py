@@ -8,7 +8,6 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import polib
-from babel.messages.pofile import read_po
 
 import catalog
 
@@ -55,6 +54,8 @@ def cli(*args):
 
 
 def check(folder, kind, a, b):
+    from babel.messages.pofile import read_po
+
     p = folder / "fa.po"
     po = polib.POFile()
     po.metadata = {
