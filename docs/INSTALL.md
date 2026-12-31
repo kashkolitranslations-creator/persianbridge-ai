@@ -50,3 +50,21 @@ python -m twine check --strict dist/*
 ~~~
 
 Document readers require requirements-docs.txt. The desktop interface also requires Tk. Use trusted inputs and keep real translations out of CI and public issues.
+
+## Troubleshooting / رفع اشکال
+
+If a command is not found after installation, activate the same virtual environment used to install the wheel. Run `python -m pip show persianbridge-ai` to check the installed version and location. If the version differs from the documentation, use the instructions for that release.
+
+- Exit 0: no new warnings under the selected checks; not proof of translation accuracy.
+- Exit 1: review the reported warnings before accepting the translation.
+- Exit 2: check the input path, format and command options; do not treat this as a clean review.
+
+اگر فرمان پس از نصب پیدا نمی‌شود، همان محیط مجازی نصب را فعال کنید. با دستور `python -m pip show persianbridge-ai` نسخه و محل نصب را بررسی کنید. اگر نسخه متفاوت است، راهنمای همان نسخه را بخوانید.
+
+- کد خروج ۰: در بررسی انتخاب‌شده هشدار تازه‌ای یافت نشد؛ به معنی صحت ترجمه نیست.
+- کد خروج ۱: هشدارها را پیش از تأیید ترجمه بررسی کنید.
+- کد خروج ۲: مسیر، قالب فایل و گزینه‌های فرمان را بررسی کنید؛ این نتیجه به معنی نبود خطا نیست.
+
+These exit codes apply to `pb-check`. For a public bug report, reproduce the problem with fictional text and include the installed version, Python version and command, removing private paths and client information.
+
+این کدها مربوط به فرمان `pb-check` هستند. برای گزارش عمومی خطا، از متن ساختگی استفاده کنید و نسخهٔ برنامه، نسخهٔ پایتون و فرمان را بدون مسیرهای خصوصی و اطلاعات مشتری بنویسید.
