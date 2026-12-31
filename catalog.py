@@ -166,7 +166,13 @@ def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
 
 
 def _scan(
-    target, source, *, gnu_digits=False, python_brace=False, rtl=False, check_numbers=False
+    target,
+    source,
+    *,
+    gnu_digits=False,
+    python_brace=False,
+    rtl=False,
+    check_numbers=False,
 ):
     counts = Counter()
     modes = []
