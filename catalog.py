@@ -9,7 +9,7 @@ from pathlib import Path
 
 from audit_csv import pairs
 from pb_integrity import brace_issue, integer_signature, rtl_issues
-from persianbridge import blank, placeholder_signature, placeholders_match
+from persianbridge import blank, numbers, placeholder_signature, placeholders_match
 
 
 def _text(path):
@@ -165,7 +165,9 @@ def catalog_pairs(target, source=None, *, singular_only=False, counts=None):
         yield a, b
 
 
-def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
+def _scan(
+    target, source, *, gnu_digits=False, python_brace=False, rtl=False, check_numbers=False
+):
     counts = Counter()
     modes = []
     findings = []
@@ -184,8 +186,6 @@ def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
             code = brace_issue(a, b)
             if not code and rtl:
                 code = next(iter(rtl_issues(b)), None)
-            if not code:
-                continue
         elif (
             gnu_digits
             and [f for f in modes if f.endswith("-format")] == ["c-format"]
@@ -205,6 +205,10 @@ def _scan(target, source, *, gnu_digits=False, python_brace=False, rtl=False):
         elif not placeholders_match(a, b):
             code = "placeholder_mismatch"
         else:
+            code = None
+        if not code and check_numbers and numbers(a) != numbers(b):
+            code = "number_mismatch"
+        if not code:
             continue
         if (
             target.suffix.lower() == ".po"
@@ -243,6 +247,7 @@ def run(
     gnu_digits=False,
     python_brace=False,
     rtl=False,
+    check_numbers=False,
 ):
     if baseline is None and baseline_source is not None:
         raise ValueError("Missing baseline")
@@ -257,10 +262,16 @@ def run(
             gnu_digits=gnu_digits,
             python_brace=python_brace,
             rtl=rtl,
+            check_numbers=check_numbers,
         )
         remaining = Counter(issue for _, issue in prior)
     findings, counts, index = _scan(
-        target, source, gnu_digits=gnu_digits, python_brace=python_brace, rtl=rtl
+        target,
+        source,
+        gnu_digits=gnu_digits,
+        python_brace=python_brace,
+        rtl=rtl,
+        check_numbers=check_numbers,
     )
     if baseline is None:
         for row, issue in findings[:100]:
@@ -317,6 +328,12 @@ def main(argv=None):
     parser.add_argument("--workspace", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--python-brace", action="store_true")
     parser.add_argument("--rtl", action="store_true")
+    parser.add_argument(
+        "--check-numbers",
+        action="store_true",
+        help="Review changed digits in translated labels. Spelled-out numbers "
+        "and local formatting can trigger warnings.",
+    )
     args = parser.parse_args(argv)
     try:
         if args.workspace:
@@ -332,6 +349,7 @@ def main(argv=None):
             gnu_digits=args.gnu_digits,
             python_brace=args.python_brace,
             rtl=args.rtl,
+            check_numbers=args.check_numbers,
             baseline=args.baseline,
             baseline_source=args.baseline_source,
         )
