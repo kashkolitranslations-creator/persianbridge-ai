@@ -24,6 +24,28 @@ pb-check examples/precision-mismatch.csv
 
 The first two examples should pass. The last one should return exit code 1 with a placeholder warning. A malformed or missing file exits 2. The files are included in the source distribution and repository. The browser version can be used without Python.
 
+## Trace a Persian CSV warning to the source
+
+The 0.5.0 wheel includes `pb-audit`. From the unpacked source archive or checkout, use the fictional bilingual CSV below. Choose a new output name for each run.
+
+~~~sh
+pb-audit examples/translate-toolkit-fa.csv review-rows.csv
+~~~
+
+Expect `Flagged rows: 2` and exit 0 for a completed audit. Open the UTF-8 report beside the input. Each report row counts one CSV record after the header, including records without warnings. A quoted line break stays inside one record.
+
+| Record | What to review |
+| --- | --- |
+| 1 | Follow `number_mismatch` to the input location `examples/pilot:1`. The PO entry says £175.50 in English and £۱۵۷٫۵۰ in Persian. Check the source and correct the translation in your editor. |
+| 2 | The CLI flags both number and date differences. Compare 2027/11/09 with ۲۰۲۷-۱۱-۹. They represent the same date here. The [browser example](VALIDATION.md#review-a-translate-toolkit-export) accepts this formatting. |
+| 3 | No warning. |
+
+شمارهٔ ردیف از اولین رکورد پس از عنوان ستون‌ها شروع می‌شود. برای بررسی مبلغ، ردیف ۱ را در فایل ورودی پیدا کنید و ستون location را با مرجع متن اصلی در پروندهٔ PO تطبیق دهید. در ردیف ۲ فقط شکل نوشتن تاریخ متفاوت است.
+
+### Check installed capabilities
+
+Both the release and later source builds may identify as 0.5.0. Run `pb-check --help` to confirm which options are installed. The released wheel predates `--check-numbers` and `pb-fluent`. For those features install the [current checkout in a separate environment](TARAHI_FLUENT_PILOT.md#run-from-a-checkout-containing-this-feature). Use `python -m pip install .` for CSV alone. The exit codes in Troubleshooting apply to `pb-check`.
+
 ## Test anonymous brace placeholders
 
 Version 0.4.1 introduced detection of missing anonymous format fields in supported catalogues. Run the matching and deliberately broken examples from a source checkout:
