@@ -1,9 +1,12 @@
 # Change history
 
-## 0.6.0.dev0 · Unreleased
+## 0.6.0rc1 · Unreleased
 
 - Add the optional `fluent` extra and `pb-fluent` for advisory review of English and Persian Fluent files.
-- Include the post-0.5.0 `pb-check --check-numbers` option in development builds.
+- Include the post-0.5.0 `pb-check --check-numbers` option in the release candidate.
+- [Install and migrate from 0.5.0](docs/INSTALL.md#060rc1). Fluent review is advisory and skips complex patterns for number and direction checks.
+
+نسخهٔ آزمایشی ۰٫۶٫۰ برای بازبینی آفلاین پرونده‌های Fluent فرمان اختیاری `pb-fluent` را اضافه می‌کند. با گزینهٔ `--check-numbers` می‌توانید اعداد را نیز در `pb-check` بررسی کنید. در پیام‌های پیچیدهٔ Fluent بررسی عدد و جهت متن انجام نمی‌شود. [نصب و مهاجرت](docs/INSTALL.md#060rc1)
 
 ## 0.5.0 · 30 December 2026
 

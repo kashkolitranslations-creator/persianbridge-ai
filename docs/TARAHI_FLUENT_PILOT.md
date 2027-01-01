@@ -10,7 +10,7 @@ Use Python 3.10+ in a fresh virtual environment. The released 0.5.0 wheel predat
 python -m venv .venv
 . .venv/bin/activate  # PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install '.[fluent]'
-python -m pip show persianbridge-ai  # Expect 0.6.0.dev0 for this checkout
+python -m pip show persianbridge-ai  # Expect 0.6.0rc1 for this checkout
 pb-fluent ../Tarahi/locales/en/app.ftl ../Tarahi/locales/fa/app.ftl
 ~~~
 
