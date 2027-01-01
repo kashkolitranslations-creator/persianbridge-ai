@@ -18,6 +18,8 @@
 
 **[Free bilingual translation quality guide: 10 tested examples](https://kashkolitranslations-creator.github.io/persianbridge-ai/translation-quality-guide.html)** — practical examples for professional translators and localisation teams, including two errors the browser checker missed. No registration required.
 
+**[Join the January 2027 community testing initiative](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/7)** — try the ten fictional examples, report useful flags or missed errors voluntarily, and help improve Persian–English translation QA. Campaign reach and adoption are not yet measured.
+
 ## External Open Source Contributions
 
 - **Translate Toolkit — merged 31 December 2026.** PersianBridge AI's maintainer contributed an AI-assisted documentation example showing how to identify a transposed amount in a Persian translation using a bilingual `po2csv` export and locate the original PO entry. The change followed upstream maintainer feedback in [issue #6884](https://github.com/translate/translate/issues/6884) and was merged into Translate Toolkit's `master` branch by upstream maintainer `nijel`.
