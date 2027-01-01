@@ -22,6 +22,8 @@
 
 **[راهنمای رایگان کنترل کیفیت ترجمه: ۱۰ نمونه آزموده‌شده](https://kashkolitranslations-creator.github.io/persianbridge-ai/translation-quality-guide.html)** — همراه با دو خطایی که ابزار مرورگر تشخیص نداد. بدون ثبت‌نام.
 
+**[چالش داوطلبانه هفت‌روزهٔ کنترل کیفیت ترجمه](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/7)** — ۱ تا ۷ ژانویهٔ ۲۰۲۷؛ ۱۰ نمونهٔ ساختگی را امتحان کنید و خطاهای تشخیص‌داده‌شده، هشدارهای اشتباه یا خطاهای از قلم افتاده را در صورت تمایل گزارش دهید. نتایج مشارکت هنوز اندازه‌گیری نشده است.
+
 ## بررسی پیش از ثبت تغییرات در گیت
 
 [راهنمای نصب و آزمون](docs/START.md) · [تنظیمات نمونهٔ pre-commit](examples/pre-commit.yaml) · [فایل آمادهٔ GitHub Actions](examples/translation-check.yml)
