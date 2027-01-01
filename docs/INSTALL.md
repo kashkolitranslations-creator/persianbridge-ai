@@ -44,7 +44,7 @@ Expect `Flagged rows: 2` and exit 0 for a completed audit. Open the UTF-8 report
 
 ### Check installed capabilities
 
-Both the release and later source builds may identify as 0.5.0. Run `pb-check --help` to confirm which options are installed. The released wheel predates `--check-numbers` and `pb-fluent`. For those features install the [current checkout in a separate environment](TARAHI_FLUENT_PILOT.md#run-from-a-checkout-containing-this-feature). Use `python -m pip install .` for CSV alone. The exit codes in Troubleshooting apply to `pb-check`.
+This checkout builds as 0.6.0.dev0. Earlier snapshots after the 0.5.0 release still identified as 0.5.0. Run `pb-check --help` to confirm which options are installed. The released wheel predates `--check-numbers` and `pb-fluent`. For those features install the [current checkout in a separate environment](TARAHI_FLUENT_PILOT.md#run-from-a-checkout-containing-this-feature). Use `python -m pip install .` for CSV alone. The exit codes in Troubleshooting apply to `pb-check`.
 
 ## Test anonymous brace placeholders
 

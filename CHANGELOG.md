@@ -1,5 +1,10 @@
 # Change history
 
+## 0.6.0.dev0 · Unreleased
+
+- Add the optional `fluent` extra and `pb-fluent` for advisory review of English and Persian Fluent files.
+- Include the post-0.5.0 `pb-check --check-numbers` option in development builds.
+
 ## 0.5.0 · 30 December 2026
 
 - Add offline document review, explicit Python brace checks, RTL review and GNU integer hints.
