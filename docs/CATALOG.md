@@ -16,6 +16,21 @@ For the packaged release, see [installation and verification](INSTALL.md). For a
 python -m pip install "persianbridge-ai[po] @ git+https://github.com/kashkolitranslations-creator/persianbridge-ai.git@v0.4.1"
 ```
 
+## Review numbers in labels
+
+From a checkout containing this option, run `python catalog.py fa.po --check-numbers`.
+For CSV, use the same option with a file containing `source,target` columns.
+For paired JSON, add `--source en.json`. The option applies to both sides of
+a baseline comparison. Without it, the usual structural checks are unchanged.
+
+For example, `Room 6` translated as `اتاق ۸` triggers `number_mismatch`.
+The corresponding `اتاق ۶` passes. Reports give the row and warning code only.
+A structural finding takes priority over a numeric warning on the same row.
+
+Review the result before changing a translation. Writing a digit as a word,
+localising a calendar or using a hyphen in a label can trigger a warning.
+Swapping the roles of two unchanged numbers can go undetected.
+
 ## Try a check
 
 Run from the project root. The first three should exit 0. The last should exit 1 with `row 1: placeholder_mismatch`.
