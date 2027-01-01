@@ -16,6 +16,13 @@
 
 [One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
 
+## External Open Source Contributions
+
+- **Translate Toolkit — merged 31 December 2026.** PersianBridge AI's maintainer contributed an AI-assisted documentation example showing how to identify a transposed amount in a Persian translation using a bilingual `po2csv` export and locate the original PO entry. The change followed upstream maintainer feedback in [issue #6884](https://github.com/translate/translate/issues/6884) and was merged into Translate Toolkit's `master` branch by upstream maintainer `nijel`.
+  [Merged pull request #6902](https://github.com/translate/translate/pull/6902) · [Merge commit](https://github.com/translate/translate/commit/220bf59abdc9b6790ced1f1bf97818565c099044).
+
+This is an independently accepted documentation contribution to the wider localisation ecosystem, not an integration, endorsement or verified deployment of PersianBridge AI.
+
 ## When a minute becomes a percentage
 
 In one Arabic battery translation, the application supplies two numbers, time and charge. A single remaining field displays the first number as the charge. With one minute left at 81% the local formatting test displayed 1%. We tested candidate corrections for 15 related variants. These are local proposals awaiting language and application review.
