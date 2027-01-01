@@ -1,14 +1,14 @@
 # Install PersianBridge
 
-## 0.6.0rc1
+## 0.6.0
 
-Try the candidate from this source checkout in a separate Python 3.10+ environment. Keep your existing 0.5.0 environment for rollback. Use `.` for CSV and JSON, or `.[fluent,po,review]` if you also need Gettext and document readers. Installation may download dependencies. Review runs locally.
+Install 0.6.0 from this source checkout in a separate Python 3.10+ environment. Keep your existing 0.5.0 environment for rollback. Use `.` for CSV and JSON, or `.[fluent,po,review]` if you also need Gettext and document readers. Installation may download dependencies. Review runs locally.
 
 برای آزمایش این نسخه از پوشهٔ کد منبع و محیط جداگانه با پایتون ۳٫۱۰ یا جدیدتر استفاده کنید. محیط نسخهٔ ۰٫۵٫۰ را برای بازگشت نگه دارید. فرمان‌های زیر بازبینی Fluent را فعال می‌کنند. برای CSV و JSON به‌تنهایی به‌جای `.[fluent]` از `.` استفاده کنید.
 
 ~~~sh
-python -m venv .venv-rc
-. .venv-rc/bin/activate  # PowerShell: .venv-rc\Scripts\Activate.ps1
+python -m venv .venv-060
+. .venv-060/bin/activate  # PowerShell: .venv-060\Scripts\Activate.ps1
 python -m pip install '.[fluent]'
 python -m pip check
 python -m pip show persianbridge-ai
@@ -16,7 +16,7 @@ pb-check examples/precision.csv
 pb-fluent --help
 ~~~
 
-Confirm version 0.6.0rc1. Existing CSV and JSON commands need no data migration. Enable `pb-check --check-numbers` explicitly and review number words before enforcing it in CI. For [Fluent](TARAHI_FLUENT_PILOT.md), exit 0 includes advisory findings and exit 2 indicates an incomplete scan. Use `deactivate` and reactivate the previous environment to roll back.
+Confirm version 0.6.0. Existing CSV and JSON commands need no data migration. Enable `pb-check --check-numbers` explicitly and review number words before enforcing it in CI. For [Fluent](TARAHI_FLUENT_PILOT.md), exit 0 includes advisory findings and exit 2 indicates an incomplete scan. Use `deactivate` and reactivate the previous environment to roll back.
 
 نسخه را با خروجی فرمان بالا تطبیق دهید. نیازی به تبدیل داده‌ها نیست. بررسی اعداد را با گزینهٔ `--check-numbers` فعال کنید. در بازبینی Fluent کد صفر به معنی پایان بررسی است و ممکن است هشدار وجود داشته باشد. کد ۲ یعنی بررسی کامل نشد. برای بازگشت، `deactivate` را اجرا و محیط قبلی را فعال کنید.
 
@@ -66,7 +66,7 @@ Expect `Flagged rows: 2` and exit 0 for a completed audit. Open the UTF-8 report
 
 ### Check installed capabilities
 
-This checkout builds as 0.6.0rc1. Earlier snapshots after the 0.5.0 release still identified as 0.5.0. Run `pb-check --help` to confirm which options are installed. The released wheel predates `--check-numbers` and `pb-fluent`. For those features install the [current checkout in a separate environment](TARAHI_FLUENT_PILOT.md#run-from-a-checkout-containing-this-feature). Use `python -m pip install .` for CSV alone. The exit codes in Troubleshooting apply to `pb-check`.
+This checkout builds as 0.6.0. Earlier snapshots after the 0.5.0 release still identified as 0.5.0. Run `pb-check --help` to confirm which options are installed. The 0.5.0 wheel predates `--check-numbers` and `pb-fluent`. For those features install the [current checkout in a separate environment](TARAHI_FLUENT_PILOT.md#run-from-a-checkout-containing-this-feature). Use `python -m pip install .` for CSV alone. The exit codes in Troubleshooting apply to `pb-check`.
 
 ## Test anonymous brace placeholders
 
