@@ -20,6 +20,8 @@
 
 این مجموعه از نمونه‌های ساختگی تشکیل شده است. در آزمون مرورگر، هیچ‌یک از ۵۰ تغییر نام مقصد شناسایی نشد. بازبینی انسانی ضروری است.
 
+**[راهنمای رایگان کنترل کیفیت ترجمه: ۱۰ نمونه آزموده‌شده](https://kashkolitranslations-creator.github.io/persianbridge-ai/translation-quality-guide.html)** — همراه با دو خطایی که ابزار مرورگر تشخیص نداد. بدون ثبت‌نام.
+
 ## بررسی پیش از ثبت تغییرات در گیت
 
 [راهنمای نصب و آزمون](docs/START.md) · [تنظیمات نمونهٔ pre-commit](examples/pre-commit.yaml) · [فایل آمادهٔ GitHub Actions](examples/translation-check.yml)
