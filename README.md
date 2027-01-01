@@ -177,6 +177,8 @@ Seven colleagues have provided requested feedback across two rounds, including t
 
 **29 December 2026:** Following a request for written confirmation, the maintainer received the following two statements by text message, as reported by the maintainer. They are reproduced as supplied, with the signatories' names omitted in accordance with their authorisation for anonymous publication. Both signatories are among the seven existing pilot respondents. These statements evidence reported professional support and an intention to evaluate and adopt PersianBridge within two agencies; they are not evidence that either agency has completed deployment. The messages, identities, actual start dates, active team-member counts, frequency of use and measured outcomes have not been independently verified.
 
+**Follow-up — 1 January 2027:** The maintainer reports that the same two agency owners have reconfirmed their intention to use PersianBridge independently within their agencies and authorised anonymous publication of this update. Their original follow-up messages have not been reviewed independently. This is a renewed indication of prospective adoption, not confirmation that independent agency use has started, and it does not increase the number of distinct agencies or verified users.
+
 #### Statement 1 — Translation agency owner
 
 > **Professional Statement of Support and Intended Adoption – PersianBridge**
