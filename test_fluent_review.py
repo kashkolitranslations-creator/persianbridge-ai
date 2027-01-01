@@ -21,7 +21,10 @@ class MissingParserTests(unittest.TestCase):
         self.assertNotIn("private", output.getvalue())
 
 
-@unittest.skipUnless(find_spec("fluent"), "requires optional fluent.syntax")
+@unittest.skipUnless(
+    find_spec("fluent") and find_spec("fluent.syntax"),
+    "requires optional fluent.syntax",
+)
 class FluentPilotTests(unittest.TestCase):
     def setUp(self):
         root = tempfile.TemporaryDirectory()
@@ -123,13 +126,28 @@ class FluentPilotTests(unittest.TestCase):
         self.assertNotIn("Room", out.getvalue())
         self.assertNotIn(str(self.source), out.getvalue())
 
+    def test_explicit_ids_are_limited_without_truncating_counts(self):
+        self.run_case("".join(f"label{i:03} = 1\n" for i in range(101)), "label000 = 2")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            result = fluent_review.main(
+                [str(self.source), str(self.target), "--show-ids"]
+            )
+        self.assertEqual(result, 0)
+        self.assertIn("Review prompts: 101", output.getvalue())
+        self.assertIn("label099: missing_pattern", output.getvalue())
+        self.assertNotIn("label100", output.getvalue())
+        self.assertIn("Only first 100", output.getvalue())
+
     def test_invalid_file_exit(self):
         self.source.write_text("label = valid\n")
         self.target.write_text("label = {\n")
-        with contextlib.redirect_stdout(io.StringIO()):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
             self.assertEqual(
                 fluent_review.main([str(self.source), str(self.target)]), 2
             )
+        self.assertNotIn(str(self.target), output.getvalue())
+        self.assertNotIn("label", output.getvalue())
 
 
 if __name__ == "__main__":
