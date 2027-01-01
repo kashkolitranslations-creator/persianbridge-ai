@@ -19,7 +19,7 @@
 ## External Open Source Contributions
 
 - **Translate Toolkit — merged 31 December 2026.** PersianBridge AI's maintainer contributed an AI-assisted documentation example showing how to identify a transposed amount in a Persian translation using a bilingual `po2csv` export and locate the original PO entry. The change followed upstream maintainer feedback in [issue #6884](https://github.com/translate/translate/issues/6884) and was merged into Translate Toolkit's `master` branch by upstream maintainer `nijel`.
-  [Merged pull request #6902](https://github.com/translate/translate/pull/6902) · [Merge commit](https://github.com/translate/translate/commit/220bf59abdc9b6790ced1f1bf97818565c099044).
+  [Merged pull request #6902](https://github.com/translate/translate/pull/6902) · [Merge commit](https://github.com/translate/translate/commit/220bf59abdc9b6790ced1f1bf97818565c099044) · [Published official documentation](https://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/csv2po.html#examples) · [Reproduce PersianBridge's tested Translate Toolkit export workflow](docs/VALIDATION.md#review-a-translate-toolkit-export).
 
 This is an independently accepted documentation contribution to the wider localisation ecosystem, not an integration, endorsement or verified deployment of PersianBridge AI.
 
