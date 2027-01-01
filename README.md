@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Check a translation | [Try a fictional invoice](https://kashkolitranslations-creator.github.io/persianbridge-ai/#batch-title) | Compare £300 with £380. Correct the amount and recheck. Human review stays separate. |
 | Protect a software release | [Compare a change with its base](docs/CATALOG.md#compare-with-a-previous-version) | Allow an existing warning and catch a different one even when the count stays the same. |
+| Review Persian Fluent files | [Optional Tarahi guide](docs/TARAHI_FLUENT_PILOT.md) | Source checkout with the Fluent extra |
 | Review team use | [Private weekly summary](https://kashkolitranslations-creator.github.io/persianbridge-ai/week.html) | Enter totals voluntarily in English or Persian. No document upload or automatic submission. |
 | Explore the RTL Observatory | [Filter 825 warnings](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) | Inspect record IDs, download a filtered CSV and read the [source review](docs/observatory.md). |
 | Inspect the earlier study | [Explore 27 catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) | Inspect pinned revisions and three local reproductions. |
