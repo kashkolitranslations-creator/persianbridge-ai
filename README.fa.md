@@ -1,6 +1,6 @@
 # پل فارسی
 
-[راهنمای نسخهٔ آزمایشی ۰٫۶٫۰](docs/INSTALL.md#060rc1) · نسخهٔ ۰٫۵٫۰ · [راهنمای نصب](docs/INSTALL.md) · [مقایسه با پنج ابزار](docs/five.md)
+[راهنمای نسخهٔ ۰٫۶٫۰](docs/INSTALL.md#060) · [راهنمای نصب](docs/INSTALL.md) · [مقایسه با پنج ابزار](docs/five.md)
 
 [رصدخانهٔ ترجمه‌های راست‌به‌چپ](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) · [گزارش فنی](docs/observatory.md)
 

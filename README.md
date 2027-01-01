@@ -1,6 +1,6 @@
 # PersianBridge AI
 
-**0.5.0** · [Installation](docs/INSTALL.md) · [Changes](CHANGELOG.md)
+**0.6.0** · [Installation](docs/INSTALL.md) · [Changes](CHANGELOG.md)
 
 **Offline Persian–English translation checks for translators and software teams.** Compare amounts, dates and references in the browser, or catch renamed placeholders and missing JSON keys in a pull request. A human still needs to check the meaning.
 
