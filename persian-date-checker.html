@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Persian–English date checker | free offline QA | PersianBridge AI</title>
+<meta name="description" content="Compare year-first dates such as 2027/04/08 and ۲۰۲۷/۰۴/۰۸ in source and translation. تاریخ‌های عددی که با سال آغاز می‌شوند را در متن مبدأ و ترجمه مقایسه کنید. No signup, text stays on device."><link rel="canonical" href="https://kashkolitranslations-creator.github.io/persianbridge-ai/persian-date-checker.html"><meta property="og:title" content="Persian–English date checker"><meta property="og:description" content="Compare year-first dates such as 2027/04/08 and ۲۰۲۷/۰۴/۰۸ in source and translation."><meta property="og:url" content="https://kashkolitranslations-creator.github.io/persianbridge-ai/persian-date-checker.html">
+<style>*{box-sizing:border-box}body{margin:0;background:#f1f6f5;color:#14323a;font:16px/1.65 system-ui,sans-serif}main{width:min(100% - 32px,940px);margin:0 auto;padding:25px 0 44px}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #c4d7d3;padding-bottom:14px}a{color:#075e59;text-underline-offset:3px}h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.18;margin:28px 0 10px;letter-spacing:-.02em}h2{font-size:1.25rem;margin:0 0 .5em}h3{font-size:1rem;margin:0 0 .5em}p{margin:.4em 0 1em}.panel{background:white;border:1px solid #c4d7d3;border-radius:14px;padding:clamp(15px,3vw,25px);margin-top:22px}.pair,.values{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:650;display:block}textarea{margin-top:6px;border:1px solid #7b9494;border-radius:8px;background:#fafcfc;color:inherit;width:100%;font:inherit;min-height:130px;padding:10px;resize:vertical}button{font:inherit;font-weight:650;border:1px solid #87a4a2;background:white;color:#17443f;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}button.primary{background:#105e53;color:white;border-color:#105e53}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#result{border-inline-start:5px solid #738b92;background:#edf2f2;padding:14px;border-radius:8px;overflow-wrap:anywhere}#result[data-state=warning]{background:#fff2d9;border-color:#9c4e10}#result[data-state=clear]{background:#e2efeb;border-color:#176659}.finding{border-top:1px solid #d7cbbb;padding-top:12px;margin-top:12px}.values>div{background:#ffffffa0;border-radius:6px;padding:10px}.values span{font-size:.82rem;color:#426068}.values p{margin:3px 0;overflow-wrap:anywhere}footer{border-top:1px solid #c4d7d3;margin-top:25px;padding-top:16px}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #934208;outline-offset:3px}[lang=fa]{letter-spacing:0}@media(max-width:600px){.pair,.values{grid-template-columns:1fr}nav button{flex:1 1 auto}} </style>
+</head><body><main><header><a href="./">PersianBridge AI</a><a href="translation-quality-guide.html">10 bilingual QA examples · راهنمای آموزشی</a></header>
+<h1>Persian–English date checker</h1><h2 lang="fa" dir="rtl">بررسی تاریخ فارسی و انگلیسی</h2><p>Compare year-first dates such as 2027/04/08 and ۲۰۲۷/۰۴/۰۸ in source and translation. Free, local checks without registration.</p><p lang="fa" dir="rtl">تاریخ‌های عددی که با سال آغاز می‌شوند را در متن مبدأ و ترجمه مقایسه کنید. رایگان، بدون ثبت نام و پردازش روی دستگاه شما.</p>
+<section class="panel" aria-label="Translation comparison"><div class="pair"><label>Source · متن مبدأ<textarea id="source" maxlength="20000" dir="auto" spellcheck="false"></textarea></label><label>Translation · ترجمه<textarea id="target" maxlength="20000" dir="auto" spellcheck="false"></textarea></label></div><nav aria-label="Review controls"><button type="button" class="primary" id="check">Check · بررسی</button><button type="button" id="example">Try example · نمونه</button><button type="button" id="correct">Correct example · نمونه صحیح</button><button type="button" id="clear">Clear · پاک کردن</button></nav><div id="result" data-state="ready" role="status" aria-live="polite"><p>Ready for review · آماده بررسی</p></div></section>
+<section class="panel"><h2>Scope and limitations · محدوده و محدودیت‌ها</h2><p>Only selected year-first dates with / or - separators. Does not convert calendars, validate real calendar days, resolve day-first/month-first dates, or detect swapped matches with equal date counts. Check date meaning manually.</p><p lang="fa" dir="rtl">فقط تاریخ‌های منتخب با سال در ابتدا و جداکننده / یا - بررسی می‌شوند. تبدیل تقویم، اعتبارسنجی روز و تاریخ‌های روز-اول یا ماه-اول انجام نمی‌شود.</p><p>All checks run locally. Save this page as HTML for offline use. Avoid sharing client material or identifying details.</p><p lang="fa" dir="rtl">برای استفاده آفلاین فایل HTML را ذخیره کنید. اطلاعات محرمانه مشتریان را در بازخورد عمومی منتشر نکنید.</p></section>
+<footer><p><a href="./">Full PersianBridge reviewer</a> · <a href="persian-number-checker.html">Persian–English number &amp; amount checker</a> · <a href="persian-placeholder-checker.html">Persian software translation placeholder checker</a> · <a href="week.html">Voluntary usage summary</a></p><p><a href="https://github.com/kashkolitranslations-creator/persianbridge-ai">MIT-licensed source project</a> · <a href="https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/new?template=pilot-feedback.md">Share fictional feedback</a></p></footer></main><script>/* Focused views reuse the published offline checker core, blob f4b8be355b32c415e7bf06468b7772d064a776f3. No network requests. */
+const latin=s=>s.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)%16)).replaceAll('٫','.').replaceAll('٬',',').replaceAll('−','-');
+const numeric=/(?<!\d)[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)/g;
+function canonical(x){
+ x=x.replaceAll(',','').replace(/^\+/,'').replace(/^(-?)\./,(_,sign)=>sign+'0.');
+ return x.includes('.')?x.replace(/0+$/,'').replace(/\.$/,''):x;
+}
+function amounts(s){
+ const fractions=s.match(/[¼½¾⅐-⅞↉]/g);
+ return [...(latin(s).match(numeric)||[]).map(canonical),...(fractions||[])];
+}
+const yearFirstDate=/(?<![\p{L}\p{N}])(?<!\d[./-])(\d{4})([/-])(0?[1-9]|1[0-2])\2(0?[1-9]|[12]\d|3[01])(?![\p{L}\p{N}]|[./-]\d)/gu;
+function yearFirstDates(text){
+ const values=[];
+ const remaining=latin(text).replace(yearFirstDate,(match,year,_separator,month,day)=>{
+  if(year==='0000')return match;
+  values.push([year,month.padStart(2,'0'),day.padStart(2,'0')].join('-'));
+  return ' ';
+ });
+ return {values,remaining};
+}
+function unmatchedAmounts(values,other){
+ const available=new Map();
+ for(const value of other)available.set(value,(available.get(value)||0)+1);
+ return values.filter(value=>{
+  const count=available.get(value)||0;
+  if(!count)return true;
+  available.set(value,count-1);
+  return false;
+ });
+}
+function differences(source,translation){
+ return [unmatchedAmounts(source,translation),unmatchedAmounts(translation,source)];
+}
+const hasDifference=diff=>diff.some(values=>values.length);
+function displayValues(values){
+ const list=values.map(value=>value.startsWith('%')?value.slice(1)+'%':value).join(fa?'، ':', ');
+ return fa?list.replaceAll('.','٫').replaceAll('%','٪').replace(/[0-9]/g,digit=>'۰۱۲۳۴۵۶۷۸۹'[Number(digit)]):list;
+}
+const symbols=s=>(s.match(/[£€$﷼]/g)||[]).sort().join('');
+function paired(s,percent){
+ const text=latin(s);
+ const markers=percent?/[%٪]/g:/[£€$﷼]/g;
+ const parts=[...text.matchAll(numeric),...text.matchAll(markers)].sort((a,b)=>a.index-b.index);
+ const prices=[];
+ for(let i=0;i<parts.length;i++){
+  const item=parts[i];
+  if(/\d/.test(item[0]))continue;
+  const candidates=[];
+  for(const j of percent?[i-1]:[i-1,i+1]){
+   const near=parts[j];
+   if(!near||!(/\d/.test(near[0])))continue;
+   const [left,right]=j<i?[near,item]:[item,near];
+   const gap=text.slice(left.index+left[0].length,right.index);
+   if(!gap.trim())candidates.push([gap,canonical(near[0])]);
+  }
+  const tight=candidates.filter(([gap])=>!gap);
+  const matches=tight.length?tight:candidates;
+  if(matches.length!==1)return null;
+  prices.push((percent?'%':item[0])+matches[0][1]);
+ }
+ return prices.sort();
+}
+
+function uniqueBindings(pairs){
+ const bindings=new Map();
+ for(const pair of pairs){
+  const amount=pair.slice(1);
+  bindings.set(amount,bindings.has(amount)?null:pair);
+ }
+ return bindings;
+}
+
+function reassignedCurrency(source,translation){
+ const bySource=uniqueBindings(source);
+ const byTranslation=uniqueBindings(translation);
+ const change=[[],[]];
+ for(const [amount,before] of bySource){
+  const after=byTranslation.get(amount);
+  if(before&&after&&before!==after){
+   change[0].push(before);
+   change[1].push(after);
+  }
+ }
+ return change;
+}
+
+function contextualAmounts(values,all,currency,percentage){
+ const repeated=new Set();
+ const seen=new Set();
+ for(const value of all){
+  if(seen.has(value))repeated.add(value);
+  seen.add(value);
+ }
+ const bindings=uniqueBindings([...(currency??[]),...(percentage??[])]);
+ return values.map(value=>repeated.has(value)?value:bindings.get(value)??value);
+}
+const referenceContext=/\b(?:case|invoice|references?|docket|identifiers?|claim|file\s+no)\b|شماره|شناسه|پرونده|مرجع|فاکتور/iu;
+const referenceId=/(?<![\p{L}\p{N}])[A-Za-z]{2,8}-[0-9]{2,10}(?![\p{L}\p{N}])/gu;
+const termAliases=new Map();
+const termGroups=[
+ ['writtenMoney','GBP',['british pounds','pounds sterling','pounds','pound','پوند بریتانیا','پوندی','پوند']],
+ ['writtenMoney','EUR',['euros','euro','یورو']],
+ ['writtenMoney','USD',['us dollars','us dollar','دلار آمریکا','دلار امریکا']],
+ ['writtenMoney','IRR',['iranian rials','iranian rial','ریال ایران','ریال']],
+ ['writtenMoney','IRT',['tomans','toman','تومان']],
+ ['unit','km',['kilometres','kilometre','kilometers','kilometer','km','کیلومتر','کیلو متر']],
+ ['unit','m',['metres','metre','meters','meter','متر']],
+ ['unit','cm',['centimetres','centimetre','centimeters','centimeter','cm','سانتیمتر','سانتی متر']],
+ ['unit','mm',['millimetres','millimetre','millimeters','millimeter','mm','میلیمتر','میلی متر']],
+ ['unit','kg',['kilograms','kilogram','kg','کیلوگرم','کیلو گرم']],
+ ['unit','g',['grams','gram','گرم']],
+ ['unit','mg',['milligrams','milligram','mg','میلیگرم','میلی گرم']],
+];
+for(const [kind,code,aliases] of termGroups){
+ for(const alias of aliases)termAliases.set(alias,{kind,code});
+}
+const followingTerm=new RegExp(
+ '^\\s*('+[...termAliases.keys()].sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\p{N}])',
+ 'iu'
+);
+function termsByAmount(text){
+ const groups={writtenMoney:new Map(),unit:new Map()};
+ const normalized=latin(text).replace(/[\u200c\u200d\u200e\u200f]/gu,'');
+ for(const m of normalized.matchAll(numeric)){
+  const end=m.index+m[0].length;
+  const alias=normalized.slice(end,end+64).match(followingTerm)?.[1];
+  if(!alias)continue;
+  const {kind,code}=termAliases.get(alias.toLowerCase());
+  const amount=canonical(m[0]);
+  const group=groups[kind];
+  group.set(amount,group.has(amount)?null:{code,label:amount+' '+alias});
+ }
+ return groups;
+}
+function termChanges(before,after){
+ const change=[[],[]];
+ for(const [amount,term] of before){
+  const translated=after.get(amount);
+  if(term&&translated&&term.code!==translated.code){
+   change[0].push(term.label);
+   change[1].push(translated.label);
+  }
+ }
+ return change;
+}
+const blank=s=>!(/[\p{L}\p{N}\p{P}\p{S}]/u.test(s));
+// Cue presence is a review prompt, never a verdict about meaning or scope.
+function negativeCue(text){
+ const match=text.match(/\b(?:not|never|cannot|without|no|unable|unavailable|unsupported|passwordless|headless|[a-z]+n['’]t|non[- ]?refundable)\b|(?<!\p{L})(?:نیست(?:م|ی|یم|ید|ند)?|نبود(?:م|ی|یم|ید|ند)?|نه|خیر|نباید|ندار(?:م|ی|د|یم|ید|ند)|نشده|نشده‌اید|نبوده|نکرد(?:م|ی|یم|ید|ند|ه)?|نتوانست|ناتوانی|نکنید|نکن|نشود|نشد|نخواهد|بازنگردانید|نمی[‌ ]?\p{L}+|بدون|غیر[‌ ]?قابل)(?!\p{L})/iu);
+ return match?[match[0]]:[];
+}
+function fields(s){
+ return (s.match(/\$\{[A-Za-z_]\w*\}|\{\{[A-Za-z_]\w*\}\}|(?<!\{)\{(?:[A-Za-z_]\w*|[0-9]+)?\}(?!\})|%%|%(?:\([A-Za-z_]\w*\)|[1-9][0-9]*\$)?[-+#]*[0-9]*(?:\.[0-9]+)?[sdif]/g)||[]).filter(t=>t!=='%%');
+}
+const positional=t=>t.startsWith('%')&&!t.includes('(')&&!t.includes('$');
+
+// Only compare a single explicit cue on each side. No inference from missing words.
+const cueSets={
+ weekday:[
+  ['monday','دوشنبه'],['tuesday','سهشنبه'],['wednesday','چهارشنبه'],
+  ['thursday','پنجشنبه'],['friday','جمعه'],['saturday','شنبه'],['sunday','یکشنبه']
+ ],
+ sequence:[['before','قبل از','پیش از'],['after','بعد از','پس از']],
+ party:[['tenant','tenants','مستأجر','مستأجران','مستاجر','مستاجران'],['landlord','landlords','موجر','موجران']],
+ modality:[['may','میتواند','میتوانند','میتوانید','میتوانی','میتوانم','میتوانیم','مجاز است'],['must','باید','موظف است','ملزم است']]
+};
+const cueIndex=new Map();
+for(const [key,pairs] of Object.entries(cueSets)){
+ pairs.forEach((terms,index)=>terms.forEach(term=>cueIndex.set(term,{key,index})));
+}
+function contextCues(text){
+ const result=new Map();
+ const plain=text.replace(/\{[^{}\n]{0,100}\}|%\(\w+\)[sdif]/gu,' ')
+  .normalize('NFC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0640]/g,'');
+ const words=plain.match(/(?:یک|دو|سه|چهار|پنج)[ ‌]شنبه(?!\p{L})|می[ ‌]توان(?:ند|ید|یم|د|م|ی)(?!\p{L})|(?:قبل|بعد|پس|پیش) +از(?!\p{L})|(?:مجاز|ملزم|موظف) +است(?!\p{L})|[\p{L}\p{N}_‌]+/gu)||[];
+ for(const word of words){
+  const term=word.toLowerCase().replace(/ +/g,' ').replace(/[ ‌](?=شنبه|توان)/g,'');
+  const cue=cueIndex.get(term);
+  if(!cue)continue;
+  // "May" can be a month. Limit this prompt to explicit permission contexts.
+  if(term==='may'&&!/\b(?:you|we|they|he|she|it|party|tenant|landlord|buyer|seller|applicant|user|customer|visitor|employee|member|client|holder)s?\s+may\s+(?!not\b|be\b|have\b)[a-z]+\b/i.test(plain))continue;
+  result.set(cue.key,result.has(cue.key)?null:{...cue,word,english:/[A-Za-z]/.test(word)});
+ }
+ return result;
+}
+function compareCues(a,b,changes){
+ const source=contextCues(a),target=contextCues(b);
+ for(const [key,left] of source){
+  const right=target.get(key);
+  if(!left||!right||left.english===right.english||left.index===right.index)continue;
+  if(key==='modality'&&(negativeCue(a).length||negativeCue(b).length))continue;
+  changes[key]=[[left.word],[right.word]];
+ }
+}
+
+function inspectPair(a,b){
+ if(blank(a))return {flags:['empty'],changes:{}};
+ if(blank(b))return {flags:['missing'],changes:{}};
+ const changes={};
+ const left=fields(a),right=fields(b);
+ const diff=differences(left,right);
+ if(hasDifference(diff))changes.placeholder=diff;
+ else if(left.filter(positional).join(' ')!==right.filter(positional).join(' ')){
+  changes.placeholder=[left.filter(positional),right.filter(positional)];
+ }
+ const sourceDates=yearFirstDates(a);
+ const translationDates=yearFirstDates(b);
+ const bothHaveDates=sourceDates.values.length>0&&translationDates.values.length>0;
+ const labelled=referenceContext.test(a)||referenceContext.test(b);
+ const quantities=text=>amounts(labelled?latin(text).replace(referenceId,' '):text);
+ const sourceAmounts=quantities(bothHaveDates?sourceDates.remaining:a);
+ const translationAmounts=quantities(bothHaveDates?translationDates.remaining:b);
+ const numberDifference=differences(sourceAmounts,translationAmounts);
+ const numbersChanged=hasDifference(numberDifference);
+
+ const sourceSymbols=symbols(a),translationSymbols=symbols(b);
+ const sourceMoney=sourceSymbols?paired(a,false):[];
+ const translationMoney=translationSymbols?paired(b,false):[];
+ const sourceSigns=a.match(/[%٪]/g)||[],translationSigns=b.match(/[%٪]/g)||[];
+ const sourceRates=sourceSigns.length?paired(a,true):[];
+ const translationRates=translationSigns.length?paired(b,true):[];
+
+ if(numbersChanged)changes.number=[
+  contextualAmounts(numberDifference[0],sourceAmounts,sourceMoney,sourceRates),
+  contextualAmounts(numberDifference[1],translationAmounts,translationMoney,translationRates)
+ ];
+ const dateDifference=differences(sourceDates.values,translationDates.values);
+ if(hasDifference(dateDifference))changes.date=dateDifference;
+
+ const moneyDifference=sourceMoney&&translationMoney?differences(sourceMoney,translationMoney):null;
+ const currencyDifference=differences([...sourceSymbols],[...translationSymbols]);
+ if(hasDifference(currencyDifference)||(!numbersChanged&&moneyDifference&&hasDifference(moneyDifference))){
+  changes.money=moneyDifference??currencyDifference;
+ }else if(numbersChanged&&moneyDifference&&hasDifference(moneyDifference)){
+  const reassigned=reassignedCurrency(sourceMoney,translationMoney);
+  if(hasDifference(reassigned))changes.money=reassigned;
+ }
+
+ const rateDifference=sourceRates&&translationRates?differences(sourceRates,translationRates):null;
+ if(sourceSigns.length!==translationSigns.length||(!numbersChanged&&rateDifference&&hasDifference(rateDifference))){
+  changes.percent=rateDifference??differences(sourceSigns.map(()=>'%'),translationSigns.map(()=>'%'));
+ }
+ if(labelled){
+  const refs=differences(latin(a).match(referenceId)||[],latin(b).match(referenceId)||[]);
+  if(hasDifference(refs))changes.identifier=refs;
+ }
+ const sourceTerms=termsByAmount(a),translationTerms=termsByAmount(b);
+ for(const key of ['writtenMoney','unit']){
+  const change=termChanges(sourceTerms[key],translationTerms[key]);
+  if(hasDifference(change))changes[key]=change;
+ }
+ // Accept one unambiguous currency symbol opposite one matching written amount.
+ if(changes.money && !numbersChanged && sourceAmounts.length===1 &&
+    sourceSymbols.length+translationSymbols.length===1){
+  const marker=sourceSymbols||translationSymbols;
+  const price=sourceSymbols?sourceMoney:translationMoney;
+  const term=(sourceSymbols?translationTerms:sourceTerms).writtenMoney.get(sourceAmounts[0]);
+  if(term && price?.[0]===marker+sourceAmounts[0] &&
+     ((marker==='£'&&term.code==='GBP')||(marker==='€'&&term.code==='EUR')))delete changes.money;
+ }
+ // Ignore the order of structured references and mixed-currency lists.
+ if(!numbersChanged && !changes.date && sourceAmounts.length>1 && !changes.money && !changes.percent &&
+    new Set(sourceSymbols+translationSymbols).size<=1 &&
+    !latin(a).match(referenceId) && !latin(b).match(referenceId) &&
+    sourceAmounts.some((v,i)=>v!==translationAmounts[i])){
+  changes.order=[sourceAmounts,translationAmounts];
+ }
+ const arabicLetter=/\p{Script=Arabic}/u;
+ if((/[A-Za-z]/.test(a)&&arabicLetter.test(b))||(/[A-Za-z]/.test(b)&&arabicLetter.test(a))){
+  compareCues(a,b,changes);
+  const cues=[negativeCue(a),negativeCue(b)];
+  if(cues[0].length!==cues[1].length){
+   const other=cues[0].length?b:a;
+   const equivalent=/\b(?:failed|incorrect|none|unverified|unused|unsaved|password-free)\b|(?<!\p{L})(?:خالی از|هیچ|نادرست|ناموفق|نامعتبر|نشده|نکرده|نکنند|نکنیم|نباشد|نباشید)(?!\p{L})/iu;
+   if(!equivalent.test(other))changes.negation=cues;
+  }
+ }
+ return {flags:Object.keys(changes),changes};
+}
+
+const config={"slug":"persian-date-checker","mode":"date","title":"Persian–English date checker","fa":"بررسی تاریخ فارسی و انگلیسی","desc":"Compare year-first dates such as 2027/04/08 and ۲۰۲۷/۰۴/۰۸ in source and translation.","descFa":"تاریخ‌های عددی که با سال آغاز می‌شوند را در متن مبدأ و ترجمه مقایسه کنید.","sample":["Hearing: 2027/04/08.","جلسه: ۲۰۲۷/۰۴/۰۹."],"correct":"جلسه: ۲۰۲۷/۰۴/۰۸.","limits":"Only selected year-first dates with / or - separators. Does not convert calendars, validate real calendar days, resolve day-first/month-first dates, or detect swapped matches with equal date counts. Check date meaning manually.","limitsFa":"فقط تاریخ‌های منتخب با سال در ابتدا و جداکننده / یا - بررسی می‌شوند. تبدیل تقویم، اعتبارسنجی روز و تاریخ‌های روز-اول یا ماه-اول انجام نمی‌شود.","keys":["date"]};
+const get=id=>document.getElementById(id);
+const labels={number:'Number mismatch · اختلاف عدد',money:'Currency mismatch · اختلاف ارز',percent:'Percentage mismatch · اختلاف درصد',identifier:'Reference mismatch · اختلاف شناسه',writtenMoney:'Written currency mismatch · اختلاف نام ارز',unit:'Unit mismatch · اختلاف واحد',order:'Review order · ترتیب اعداد را بررسی کنید',date:'Year-first dates differ · اختلاف تاریخ',placeholder:'Placeholders differ · اختلاف متغیر'};
+function focusedResult(a,b){
+ if(a.length>20000||b.length>20000)return {state:'limit',flags:[],changes:{}};
+ if(blank(a)||blank(b))return {state:'missing',flags:[],changes:{}};
+ const result=inspectPair(a,b), flags=result.flags.filter(key=>config.keys.includes(key));
+ const supported=config.mode==='date'?yearFirstDates(a).values.length+yearFirstDates(b).values.length:config.mode==='placeholder'?fields(a).length+fields(b).length:amounts(a).length+amounts(b).length+symbols(a).length+symbols(b).length+(a.match(/[%٪]/g)||[]).length+(b.match(/[%٪]/g)||[]).length;
+ return {state:flags.length?'warning':supported?'clear':'unsupported',flags,changes:result.changes};
+}
+function append(tag,text,parent,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;}
+function run(){const a=get('source').value,b=get('target').value,out=get('result');const res=focusedResult(a,b);out.replaceChildren();out.dataset.state=res.state;const messages={limit:'Maximum 20,000 characters per field. | حداکثر ۲۰٬۰۰۰ نویسه در هر کادر.',missing:'Enter both texts. | هر دو متن را وارد کنید.',warning:'Review required. | نیازمند بازبینی.',clear:'No warning in this focused check. Not a guarantee of correctness. | در این بررسی متمرکز هشداری نبود؛ این به معنای درستی ترجمه نیست.',unsupported:'No supported value found. Check the format manually. | مقدار قابل‌بررسی پیدا نشد؛ قالب را دستی بازبینی کنید.'};append('strong',messages[res.state],out);for(const flag of res.flags){const item=document.createElement('div');item.className='finding';append('h3',labels[flag],item);const pair=res.changes[flag];if(Array.isArray(pair)){const vals=document.createElement('div');vals.className='values';['Source only / order · مبدأ','Target only / order · مقصد'].forEach((label,i)=>{const box=document.createElement('div');append('span',label,box);const v=append('p',(pair[i]||[]).join(' · ')||'—',box);v.dir='auto';vals.append(box)});item.append(vals)}out.append(item);}}
+get('check').addEventListener('click',run);get('example').addEventListener('click',()=>{get('source').value=config.sample[0];get('target').value=config.sample[1];run()});get('correct').addEventListener('click',()=>{get('source').value=config.sample[0];get('target').value=config.correct;run()});get('clear').addEventListener('click',()=>{get('source').value='';get('target').value='';get('result').replaceChildren();get('result').dataset.state='ready';append('p','Ready for review · آماده بررسی',get('result'));get('source').focus()});for(const id of ['source','target'])get(id).addEventListener('input',()=>{const o=get('result');o.replaceChildren();o.dataset.state='ready';append('p','Text changed; run the check again. · متن تغییر کرد؛ دوباره بررسی کنید.',o)});
+</script></body></html>
