@@ -38,40 +38,167 @@ Both commands return 1 because warnings exist. JSON mode uses the standard libra
 ```python
 import json
 from pathlib import Path
-p=Path(__file__).parent/'fixtures'
+
+p = Path(__file__).parent / "fixtures"
 p.mkdir(exist_ok=True)
 # Labels authored before running the checker. Fictional billing portal, not client data.
-rows=[
-('a01','Account {name}','حساب {name}','حساب {customer}', 'new defect','renamed placeholder'),
-('a02','Invoice 4827','فاکتور ۴۸۲۷','فاکتور ۴۸۲۱','new defect','wrong invoice number'),
-('a03','Pay £125.40','پرداخت £۱۲۵٫۴۰','پرداخت £۱۵۲٫۴۰','new defect','wrong amount'),
-('a04','Confirmation code','کد تأیید', '', 'new defect','empty target'),
-('a05','Open statement','باز کردن صورت‌حساب',None,'new defect','missing key'),
-('a06','Reference ABC','مرجع ABC','مرجع \u202eABC\u202c','new defect','direction override in reference'),
-('a07','Do not submit before approval','پیش از تأیید ارسال نکنید','پیش از تأیید ارسال کنید','new defect','negation reversal'),
-('a08','Payment failed','پرداخت ناموفق بود','پرداخت موفق بود','new defect','semantic reversal'),
-('b01','Case {case_id}','پرونده {id}','پرونده {id}','existing defect','unchanged mismatch'),
-('b02','Due in 14 days','سررسید در ۴۱ روز','سررسید در ۱۴ روز','fixed defect','corrected number'),
-('c01','Two-factor authentication','احراز هویت دومرحله‌ای','احراز هویت دومرحله‌ای','correct','valid'),
-('c02','3 attachments','۳ پیوست','سه پیوست','correct','valid number word'),
-('c03','Fee £75','هزینه £۷۵','هزینه £۷۵','correct','equivalent digits'),
-('c04','Open {file}','باز کردن {file}','{file} را باز کنید','correct','valid placeholder reorder'),
-('c05','Cancel','لغو','انصراف','correct','synonym'),
-('c06','Status updated','وضعیت به‌روز شد','وضعیت به‌روزرسانی شد','correct','valid paraphrase'),
-('c07','No payment required','نیازی به پرداخت نیست','نیازی به پرداخت نیست','correct','valid negation'),
-('c08','Your account','حساب شما','حساب کاربری شما','correct','valid paraphrase'),
-('c09','Due date 2027-01-15','سررسید ۲۰۲۷-۰۱-۱۵','سررسید ۲۰۲۷-۰۱-۱۵','correct','equivalent date digits'),
-('c10','Reference {ref} and amount {amount}','مرجع {ref} و مبلغ {amount}','مبلغ {amount} و مرجع {ref}','correct','valid placeholder reorder'),
-('c11','Page 2 of 5','صفحه ۲ از ۵','صفحه ۲ از ۵','correct','equivalent digits'),
-('c12','Download PDF','دریافت PDF','بارگیری PDF','correct','synonym'),
-('c13','Email address','نشانی ایمیل','آدرس ایمیل','correct','synonym'),
-('c14','Contact support','تماس با پشتیبانی','با پشتیبانی تماس بگیرید','correct','valid paraphrase'),
+rows = [
+    (
+        "a01",
+        "Account {name}",
+        "حساب {name}",
+        "حساب {customer}",
+        "new defect",
+        "renamed placeholder",
+    ),
+    (
+        "a02",
+        "Invoice 4827",
+        "فاکتور ۴۸۲۷",
+        "فاکتور ۴۸۲۱",
+        "new defect",
+        "wrong invoice number",
+    ),
+    (
+        "a03",
+        "Pay £125.40",
+        "پرداخت £۱۲۵٫۴۰",
+        "پرداخت £۱۵۲٫۴۰",
+        "new defect",
+        "wrong amount",
+    ),
+    ("a04", "Confirmation code", "کد تأیید", "", "new defect", "empty target"),
+    ("a05", "Open statement", "باز کردن صورت‌حساب", None, "new defect", "missing key"),
+    (
+        "a06",
+        "Reference ABC",
+        "مرجع ABC",
+        "مرجع \u202eABC\u202c",
+        "new defect",
+        "direction override in reference",
+    ),
+    (
+        "a07",
+        "Do not submit before approval",
+        "پیش از تأیید ارسال نکنید",
+        "پیش از تأیید ارسال کنید",
+        "new defect",
+        "negation reversal",
+    ),
+    (
+        "a08",
+        "Payment failed",
+        "پرداخت ناموفق بود",
+        "پرداخت موفق بود",
+        "new defect",
+        "semantic reversal",
+    ),
+    (
+        "b01",
+        "Case {case_id}",
+        "پرونده {id}",
+        "پرونده {id}",
+        "existing defect",
+        "unchanged mismatch",
+    ),
+    (
+        "b02",
+        "Due in 14 days",
+        "سررسید در ۴۱ روز",
+        "سررسید در ۱۴ روز",
+        "fixed defect",
+        "corrected number",
+    ),
+    (
+        "c01",
+        "Two-factor authentication",
+        "احراز هویت دومرحله‌ای",
+        "احراز هویت دومرحله‌ای",
+        "correct",
+        "valid",
+    ),
+    ("c02", "3 attachments", "۳ پیوست", "سه پیوست", "correct", "valid number word"),
+    ("c03", "Fee £75", "هزینه £۷۵", "هزینه £۷۵", "correct", "equivalent digits"),
+    (
+        "c04",
+        "Open {file}",
+        "باز کردن {file}",
+        "{file} را باز کنید",
+        "correct",
+        "valid placeholder reorder",
+    ),
+    ("c05", "Cancel", "لغو", "انصراف", "correct", "synonym"),
+    (
+        "c06",
+        "Status updated",
+        "وضعیت به‌روز شد",
+        "وضعیت به‌روزرسانی شد",
+        "correct",
+        "valid paraphrase",
+    ),
+    (
+        "c07",
+        "No payment required",
+        "نیازی به پرداخت نیست",
+        "نیازی به پرداخت نیست",
+        "correct",
+        "valid negation",
+    ),
+    (
+        "c08",
+        "Your account",
+        "حساب شما",
+        "حساب کاربری شما",
+        "correct",
+        "valid paraphrase",
+    ),
+    (
+        "c09",
+        "Due date 2027-01-15",
+        "سررسید ۲۰۲۷-۰۱-۱۵",
+        "سررسید ۲۰۲۷-۰۱-۱۵",
+        "correct",
+        "equivalent date digits",
+    ),
+    (
+        "c10",
+        "Reference {ref} and amount {amount}",
+        "مرجع {ref} و مبلغ {amount}",
+        "مبلغ {amount} و مرجع {ref}",
+        "correct",
+        "valid placeholder reorder",
+    ),
+    (
+        "c11",
+        "Page 2 of 5",
+        "صفحه ۲ از ۵",
+        "صفحه ۲ از ۵",
+        "correct",
+        "equivalent digits",
+    ),
+    ("c12", "Download PDF", "دریافت PDF", "بارگیری PDF", "correct", "synonym"),
+    ("c13", "Email address", "نشانی ایمیل", "آدرس ایمیل", "correct", "synonym"),
+    (
+        "c14",
+        "Contact support",
+        "تماس با پشتیبانی",
+        "با پشتیبانی تماس بگیرید",
+        "correct",
+        "valid paraphrase",
+    ),
 ]
-def write(name,v): (p/name).write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-write('en.json',{i:s for i,s,b,t,k,n in rows})
-write('fa-before.json',{i:b for i,s,b,t,k,n in rows})
-write('fa-after.json',{i:t for i,s,b,t,k,n in rows if t is not None})
-write('labels.json',{i:{'expected':k,'reason':n} for i,s,b,t,k,n in rows})
+
+
+def write(name, v):
+    (p / name).write_text(
+        json.dumps(v, ensure_ascii=False, indent=2) + "\n", encoding="utf8"
+    )
+
+
+write("en.json", {i: s for i, s, b, t, k, n in rows})
+write("fa-before.json", {i: b for i, s, b, t, k, n in rows})
+write("fa-after.json", {i: t for i, s, b, t, k, n in rows if t is not None})
+write("labels.json", {i: {"expected": k, "reason": n} for i, s, b, t, k, n in rows})
 ```
 
 Actual delta output:
