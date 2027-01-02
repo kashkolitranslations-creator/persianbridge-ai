@@ -21,6 +21,8 @@
 
 **[Join the January 2027 community testing initiative](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/7)** — try the ten fictional examples, report useful flags or missed errors voluntarily, and help improve Persian–English translation QA. Campaign reach and adoption are not yet measured.
 
+[January impact report — 2 January checkpoint](docs/IMPACT_2027_01.md): verified upstream contributions, build results, adoption gaps and a limited Arabic feasibility test.
+
 ## External Open Source Contributions
 
 **Five accepted contributions across two independent upstream projects**, verified 2 January 2027. These AI-assisted contributions were authored under the maintainer's GitHub account and merged into the respective upstream repositories.
