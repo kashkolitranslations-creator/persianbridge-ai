@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from string import Formatter
 
-from persianbridge import numbers
+from persianbridge import key, numbers
 
 
 def brace_signature(text):
@@ -101,3 +101,47 @@ def persian_hints(a, b):
         if x and y and x != y:
             yield "amount_role_review"
             break
+
+
+_STATUS_SUBJECTS = {
+    "payment": r"پرداخت",
+    "upload": r"(?:بارگذاری|آپلود)",
+    "download": r"(?:بارگیری|دانلود)",
+    "registration": r"ثبت[ ]?نام",
+}
+_STATUS_OPPOSITES = {
+    "failed": r"(?:موفق (?:بود|شد)|با موفقیت انجام شد)",
+    "succeeded": r"(?:ناموفق (?:بود|شد)|با شکست مواجه شد)",
+}
+_ACTIONS = {
+    "submit": "ارسال",
+    "send": "ارسال",
+    "save": "ذخیره",
+    "delete": "حذف",
+}
+
+
+def polarity_issue(source, target):
+    """Prompt only for explicit opposite status/imperative templates.
+
+    Full-string matching intentionally abstains on other wordings, conditions,
+    and languages. This is not a semantic similarity or translation score.
+    """
+    a = key(source).rstrip(".!?")
+    b = key(target).replace("\u200c", " ").rstrip(".!?؟")
+    status = re.fullmatch(
+        r"(payment|upload|download|registration) (failed|succeeded)", a
+    )
+    if status:
+        subject, state = status.groups()
+        if re.fullmatch(_STATUS_SUBJECTS[subject] + " " + _STATUS_OPPOSITES[state], b):
+            return "semantic_polarity_review"
+    action = re.fullmatch(
+        r"(?:do not|don't) (submit|send|save|delete)( before approval)?", a
+    )
+    if action:
+        verb, condition = action.groups()
+        prefix = r"(?:پیش|قبل) از (?:تأیید|تایید) " if condition else ""
+        if re.fullmatch(prefix + _ACTIONS[verb] + " کنید", b):
+            return "semantic_polarity_review"
+    return None
