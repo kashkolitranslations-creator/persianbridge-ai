@@ -23,10 +23,21 @@
 
 ## External Open Source Contributions
 
-- **Translate Toolkit — merged 31 December 2026.** PersianBridge AI's maintainer contributed an AI-assisted documentation example showing how to identify a transposed amount in a Persian translation using a bilingual `po2csv` export and locate the original PO entry. The change followed upstream maintainer feedback in [issue #6884](https://github.com/translate/translate/issues/6884) and was merged into Translate Toolkit's `master` branch by upstream maintainer `nijel`.
-  [Merged pull request #6902](https://github.com/translate/translate/pull/6902) · [Merge commit](https://github.com/translate/translate/commit/220bf59abdc9b6790ced1f1bf97818565c099044) · [Published official documentation](https://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/csv2po.html#examples) · [Reproduce PersianBridge's tested Translate Toolkit export workflow](docs/VALIDATION.md#review-a-translate-toolkit-export).
+**Five accepted contributions across two independent upstream projects**, verified 2 January 2027. These AI-assisted contributions were authored under the maintainer's GitHub account and merged into the respective upstream repositories.
 
-This is an independently accepted documentation contribution to the wider localisation ecosystem, not an integration, endorsement or verified deployment of PersianBridge AI.
+| Project | Contribution | Merged (UTC date) |
+| --- | --- | --- |
+| Translate Toolkit | [#6902 · Bilingual CSV review documentation](https://github.com/translate/translate/pull/6902) | 31 Dec 2026 |
+| Translate Toolkit | [#6905 · Explicit single-character CSV delimiter](https://github.com/translate/translate/pull/6905) | 1 Jan 2027 |
+| Translate Toolkit | [#6909 · Optional UTF-8 BOM export](https://github.com/translate/translate/pull/6909) | 2 Jan 2027 |
+| Translate Toolkit | [#6910 · Source and target language codes in TBX](https://github.com/translate/translate/pull/6910) | 2 Jan 2027 |
+| Tarahi | [#732 · Persian drawing terminology](https://github.com/baradhili/Tarahi/pull/732) | 2 Jan 2027 |
+
+The [Tarahi maintainer's language-roadmap report](https://github.com/baradhili/Tarahi/issues/282#issuecomment-8300265617) identifies the PersianBridge-associated terminology pass as a model for further native-language reviews. [Tarahi #733](https://github.com/baradhili/Tarahi/issues/733) is an open integration discussion; a read-only pilot is [available](docs/TARAHI_FLUENT_PILOT.md), but maintainer execution and sustained independent use are not confirmed.
+
+[Public evidence and participation guide](https://kashkolitranslations-creator.github.io/persianbridge-ai/community-impact.html) · [Official Toolkit documentation example](https://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/csv2po.html#examples) · [Reproduce the export workflow](docs/VALIDATION.md#review-a-translate-toolkit-export).
+
+Merged contributions are not verified downstream releases, product endorsements, installations or independent company deployments. We count actual usage separately.
 
 ## When a minute becomes a percentage
 
