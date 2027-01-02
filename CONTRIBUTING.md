@@ -2,6 +2,17 @@
 
 We welcome real feedback, bug reports, Persian language expertise and code contributions.
 
+## Small tasks for new contributors
+You do not need to be a programmer. Choose an open task, comment with your proposed scope before starting a large change, and report failures and uncertain results as honestly as successes.
+
+- [Independent Persian semantic test pairs (#11)](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/11): contribute labelled fictional before/after, permission/obligation or role examples, including valid controls.
+- [Manual keyboard and Persian RTL accessibility review (#12)](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/12): test a narrowly scoped browser workflow and report observed behaviour.
+- [Community QA challenge (#7)](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/7): share a voluntary fictional test or non-confidential feedback.
+
+These are open invitations, not completed evaluations or contributor counts. We value independently reproducible results, including misses and no-issue reports. Please do not submit automated endorsements, duplicate reports, confidential material or metrics you did not measure.
+
+برای مشارکت نیازی به برنامه‌نویسی نیست؛ یکی از موضوع‌های بالا را انتخاب کنید و نتیجهٔ واقعی، موارد نامطمئن و خطاها را با نمونه‌های ساختگی گزارش دهید.
+
 ## Getting started
 Clone the repository with Git, install Python 3.10 or later, and run `python -m unittest -v`.
 
