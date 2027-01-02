@@ -24,6 +24,14 @@
 
 **[چالش داوطلبانه هفت‌روزهٔ کنترل کیفیت ترجمه](https://github.com/kashkolitranslations-creator/persianbridge-ai/issues/7)** — ۱ تا ۷ ژانویهٔ ۲۰۲۷؛ ۱۰ نمونهٔ ساختگی را امتحان کنید و خطاهای تشخیص‌داده‌شده، هشدارهای اشتباه یا خطاهای از قلم افتاده را در صورت تمایل گزارش دهید. نتایج مشارکت هنوز اندازه‌گیری نشده است.
 
+## مشارکت‌های پذیرفته‌شده در پروژه‌های مستقل
+
+تا ۲ ژانویهٔ ۲۰۲۷، پنج مشارکت با کمک هوش مصنوعی در دو پروژهٔ مستقل ادغام شده است: چهار مشارکت در Translate Toolkit ([#6902](https://github.com/translate/translate/pull/6902)، [#6905](https://github.com/translate/translate/pull/6905)، [#6909](https://github.com/translate/translate/pull/6909)، [#6910](https://github.com/translate/translate/pull/6910)) و اصلاح اصطلاحات طراحی فارسی در Tarahi ([#732](https://github.com/baradhili/Tarahi/pull/732)).
+
+[گزارش مدیر Tarahi](https://github.com/baradhili/Tarahi/issues/282#issuecomment-8300265617) این بازبینی فارسی را نمونه‌ای برای بازبینی زبان‌های دیگر معرفی می‌کند. [بحث ادغام #733](https://github.com/baradhili/Tarahi/issues/733) هنوز باز است و استفادهٔ عملی مستقل از ابزار تأیید نشده است.
+
+[مدارک عمومی و راهنمای مشارکت](https://kashkolitranslations-creator.github.io/persianbridge-ai/community-impact.html). ادغام کد به معنی نصب ابزار، انتشار نسخهٔ نهایی یا پذیرش سازمانی نیست.
+
 ## بررسی پیش از ثبت تغییرات در گیت
 
 [راهنمای نصب و آزمون](docs/START.md) · [تنظیمات نمونهٔ pre-commit](examples/pre-commit.yaml) · [فایل آمادهٔ GitHub Actions](examples/translation-check.yml)
