@@ -15,7 +15,7 @@
 | Explore the RTL Observatory | [Filter 825 warnings](https://kashkolitranslations-creator.github.io/persianbridge-ai/observatory.html) | Inspect record IDs, download a filtered CSV and read the [source review](docs/observatory.md). |
 | Inspect the earlier study | [Explore 27 catalogues](https://kashkolitranslations-creator.github.io/persianbridge-ai/impact.html) | Inspect pinned revisions and three local reproductions. |
 
-[One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md)
+[One-minute demo](https://kashkolitranslations-creator.github.io/persianbridge-ai/demo.mp4) · [Try a team pilot](docs/PILOT.md) · [Word, Excel and XLIFF](#optional-documents) · [Browser benchmarks](https://kashkolitranslations-creator.github.io/persianbridge-ai/results.html) · [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [Changed-only JSON case study](docs/JSON_DELTA_CASE_STUDY.md)
 
 **[Free bilingual translation quality guide: 10 tested examples](https://kashkolitranslations-creator.github.io/persianbridge-ai/translation-quality-guide.html)** — practical examples for professional translators and localisation teams, including two errors the browser checker missed. No registration required.
 
