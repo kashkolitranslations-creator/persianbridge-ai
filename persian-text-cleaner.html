@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+<title>Free Persian text cleaner &amp; character normalizer | PersianBridge AI</title>
+<meta name="description" content="Convert Arabic yeh/kaf, choose Persian or Latin digits and preview spaces locally. پاک‌سازی متن فارسی و یکسان‌سازی نویسه‌ها">
+<link rel="canonical" href="https://kashkolitranslations-creator.github.io/persianbridge-ai/persian-text-cleaner.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Free Persian text cleaner &amp; character normalizer"><meta property="og:description" content="Convert Arabic yeh/kaf, choose Persian or Latin digits and preview spaces locally. پاک‌سازی متن فارسی و یکسان‌سازی نویسه‌ها"><meta property="og:url" content="https://kashkolitranslations-creator.github.io/persianbridge-ai/persian-text-cleaner.html">
+<style>*{box-sizing:border-box}body{margin:0;color:#132f39;background:#f1f6f5;font:16px/1.65 system-ui,sans-serif}main{max-width:960px;padding:26px 18px 48px;margin:auto}header,footer{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #b9d0ca;padding-bottom:14px}footer{border-bottom:0;border-top:1px solid #b9d0ca;margin-top:28px;padding-top:20px}a{color:#075b63;text-underline-offset:3px}h1{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.18;letter-spacing:-.025em;margin:26px 0 8px}h2{font-size:1.2rem;margin:12px 0}p{margin:.6em 0}section,.panel{margin-top:18px;background:#fff;border:1px solid #c4d7d3;border-radius:14px;padding:clamp(15px,3vw,24px)}.pair,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards a{display:block;background:#fff;border:1px solid #c4d7d3;border-radius:12px;padding:18px;text-decoration:none}.cards a:hover{border-color:#176659}.cards p{color:#395762}.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}label{display:block;font-weight:650}textarea,button,select{font:inherit;color:inherit;border:1px solid #789491;border-radius:8px;padding:10px;background:white}textarea{display:block;width:100%;min-height:160px;margin:6px 0;resize:vertical;line-height:1.8}button{cursor:pointer;min-height:44px;font-weight:650}button.primary{background:#105e53;color:white;border-color:#105e53}button:disabled{opacity:.5;cursor:default}.options{display:grid;gap:8px;margin:12px 0}.options label{font-weight:500}.preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;border:1px solid #b9d0ca;border-radius:8px;background:#fafcfc;min-height:70px;unicode-bidi:isolate}.note{padding:12px 15px;background:#fff1da;border-inline-start:4px solid #a45a14;border-radius:5px}table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}th,td{text-align:start;padding:9px 4px;border-bottom:1px solid #d9e4e1}code{font-size:.95em;unicode-bidi:isolate}[lang=fa]{letter-spacing:normal}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #934208;outline-offset:3px}@media(max-width:620px){.pair,.cards{grid-template-columns:1fr}main{padding:16px 12px 30px}}</style></head><body><main><header><a href="./"><strong>PersianBridge AI</strong></a><a href="tools.html">Free tools · ابزارهای رایگان</a></header>
+<h1>Persian text cleaner and character normalizer</h1>
+<h2 lang="fa" dir="rtl">پاک‌سازی متن فارسی و یکسان‌سازی نویسه‌ها</h2>
+<p>Preview selected character conversions before using them. Convert Arabic yeh and kaf to Persian forms, choose a digit style and optionally tidy repeated horizontal spaces. The original remains unchanged.</p>
+<p lang="fa" dir="rtl">تبدیل «ي» و «ك» به «ی» و «ک»، انتخاب شکل اعداد و حذف فاصله‌های افقی اضافی به‌صورت اختیاری. متن اصلی دست‌نخورده می‌ماند.</p>
+<section><label for="source">Original text · متن اصلی</label><textarea id="source" dir="auto" maxlength="20000" spellcheck="false"></textarea>
+<div class="options"><label><input type="checkbox" id="letters" checked> Convert Arabic yeh/kaf · تبدیل ي و ك</label>
+<label for="digits">Digit style · شکل اعداد</label><select id="digits"><option value="keep">Keep original · بدون تغییر</option><option value="fa">Persian ۰۱۲۳۴۵۶۷۸۹</option><option value="en">Latin 0123456789</option></select>
+<label><input type="checkbox" id="spaces"> Collapse runs of ordinary spaces/tabs · یکسان‌سازی فاصله‌های معمولی</label></div>
+<div class="controls"><button class="primary" id="run" type="button">Preview changes · پیش‌نمایش</button><button id="example" type="button">Try example · نمونه</button><button id="clear" type="button">Clear · پاک کردن</button></div>
+<p role="status" id="status" aria-live="polite">Choose options and preview. گزینه‌ها را انتخاب کنید.</p>
+<label for="output">Result · نتیجه</label><textarea id="output" dir="auto" readonly></textarea><button type="button" id="copy" disabled>Copy result · کپی نتیجه</button></section>
+<section><h2>What this does not change</h2><p>It keeps existing half-spaces (ZWNJ), joiners, newlines, diacritics and Arabic alef maqsura (ى). It does not guess where half-spaces belong, spell-check or remove invisible directional controls. In Arabic quotations, names, code, identifiers and URLs, even character or digit conversion may be inappropriate.</p><p lang="fa" dir="rtl">نیم‌فاصله‌ها، اعراب، سطرها و «ى» حفظ می‌شوند. جای درست نیم‌فاصله حدس زده نمی‌شود. نام‌ها، نقل‌قول‌ها، نشانی‌ها و شناسه‌ها را دستی بررسی کنید.</p><p>Example: <code lang="fa" dir="rtl">كتاب يک نمونه است</code> → <code lang="fa" dir="rtl">کتاب یک نمونه است</code>. Use the <a href="persian-rtl-checker.html">RTL control inspector</a> for invisible directional characters.</p></section>
+<p class="note">Text stays in this browser tab: no uploads, no analytics, no stored text. For full translation QA, <a href="./">compare source and translation</a>.</p>
+<footer><a href="translation-quality-guide.html">Translation QA guide · راهنمای بررسی ترجمه</a><a href="https://github.com/kashkolitranslations-creator/persianbridge-ai">Open-source project (MIT)</a></footer>
+</main><script>'use strict';
+const q=id=>document.getElementById(id);
+function clean(s,opts){
+ let letters=0,digits=0,spaces=0;
+ if(opts.letters)s=s.replace(/[يك]/g,c=>{letters++;return c==='ي'?'ی':'ک'});
+ if(opts.digits!=='keep')s=s.replace(/[0-9٠-٩۰-۹]/g,c=>{let cp=c.codePointAt(0), n=cp>=0x6f0?cp-0x6f0:cp>=0x660?cp-0x660:cp-48;let v=opts.digits==='fa'?String.fromCodePoint(0x6f0+n):String(n);if(c!==v)digits++;return v});
+ if(opts.spaces)s=s.replace(/[ \t]+/g,m=>{if(m!==' ')spaces++;return ' '});
+ return {s,letters,digits,spaces};
+}
+function reset(){q('output').value='';q('copy').disabled=true;q('status').textContent='Choose options and preview. گزینه‌ها را انتخاب کنید.'}
+function run(){const v=clean(q('source').value,{letters:q('letters').checked,digits:q('digits').value,spaces:q('spaces').checked});q('output').value=v.s;q('copy').disabled=!v.s;q('status').textContent='Letters: '+v.letters+' · Digits: '+v.digits+' · Space groups: '+v.spaces+' | حروف، اعداد و گروه‌های فاصلهٔ تغییرکرده';}
+q('run').addEventListener('click',run);
+q('example').addEventListener('click',()=>{q('source').value='كتاب  يک نمونه است؛ می‌روم. ۱۲٣\nشناسه: AB-42';reset()});
+q('clear').addEventListener('click',()=>{q('source').value='';reset()});
+for(const id of ['source','letters','digits','spaces'])q(id).addEventListener('input',reset);
+q('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(q('output').value);q('status').textContent='Copied · کپی شد'}catch{q('output').focus();q('output').select();q('status').textContent='Result selected. Copy manually · متن انتخاب شد؛ دستی کپی کنید.'}});
+</script></body></html>
