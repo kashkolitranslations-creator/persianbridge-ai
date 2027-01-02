@@ -1,0 +1,129 @@
+{
+  "engine": {
+    "commit": "0139ce0bc435d3cb5019b755f1b9187dc94709c7",
+    "blobs": {
+      "audit_csv.py": "262aaeaad4d898aaf232eb053d4bd0f222a9aaef",
+      "catalog.py": "e903adb3aa6520b3c71d9af04c9c3e208e385e97",
+      "pb_integrity.py": "357cc485fcb1db340968a3d13089b1b3cddcd41e",
+      "persianbridge.py": "e20a0cffdc5f4b28e9d7ad508cebba61f244d4eb"
+    }
+  },
+  "projects": [
+    {
+      "id": "scriptor",
+      "repo": "AmirrezaFarnamTaheri/Scriptor",
+      "commit": "87d03edf65f3446011ccc48e0aa067703fa74eab",
+      "format": "json",
+      "files": {
+        "source_before": {
+          "path": "src/lib/i18n/en.json",
+          "local": "scriptor_before.json",
+          "blob": "75444c338b9b7aff0e0433a7396f2bc80bf8bd83",
+          "revision": "87d03edf65f3446011ccc48e0aa067703fa74eab^"
+        },
+        "target_before": {
+          "path": "src/lib/i18n/fa.json",
+          "local": "scriptorfa_before.json",
+          "blob": "ca2008ad1abb2bffea17f773da32923d2bb08054",
+          "revision": "87d03edf65f3446011ccc48e0aa067703fa74eab^"
+        },
+        "source_after": {
+          "path": "src/lib/i18n/en.json",
+          "local": "scriptor.json",
+          "blob": "ca028a7656f1120f5c3800b26de3687e4ffc7f16",
+          "revision": "87d03edf65f3446011ccc48e0aa067703fa74eab"
+        },
+        "target_after": {
+          "path": "src/lib/i18n/fa.json",
+          "local": "scriptorfa.json",
+          "blob": "b421882431753d4a7855a1b33d444d1a34be67f4",
+          "revision": "87d03edf65f3446011ccc48e0aa067703fa74eab"
+        }
+      }
+    },
+    {
+      "id": "open-webui",
+      "repo": "open-webui/open-webui",
+      "commit": "845b791609c9df26763a59cfe3b7147a130f4816",
+      "format": "json",
+      "files": {
+        "source_before": {
+          "path": "src/lib/i18n/locales/en-US/translation.json",
+          "local": "owen_before.json",
+          "blob": "be708f6daff6c47a163f5ae1a3358d9e68adfc5e",
+          "revision": "845b791609c9df26763a59cfe3b7147a130f4816^"
+        },
+        "target_before": {
+          "path": "src/lib/i18n/locales/fa-IR/translation.json",
+          "local": "owfa_before.json",
+          "blob": "078eb8af3ae53588c73ec97082902fff8a27190d",
+          "revision": "845b791609c9df26763a59cfe3b7147a130f4816^"
+        },
+        "source_after": {
+          "path": "src/lib/i18n/locales/en-US/translation.json",
+          "local": "owen.json",
+          "blob": "be708f6daff6c47a163f5ae1a3358d9e68adfc5e",
+          "revision": "845b791609c9df26763a59cfe3b7147a130f4816"
+        },
+        "target_after": {
+          "path": "src/lib/i18n/locales/fa-IR/translation.json",
+          "local": "owfa.json",
+          "blob": "06ea6b0149381c4a559e2cae46a77fd00136b09a",
+          "revision": "845b791609c9df26763a59cfe3b7147a130f4816"
+        }
+      }
+    },
+    {
+      "id": "mastodon",
+      "repo": "mastodon/mastodon",
+      "commit": "b619362a361d71d369ed922bea723953c4a643d5",
+      "format": "json",
+      "files": {
+        "source_before": {
+          "path": "app/javascript/mastodon/locales/en.json",
+          "local": "mast_en_before.json",
+          "blob": "6864123aec9555b779d1f3723e4c937a3f67f0d4",
+          "revision": "b619362a361d71d369ed922bea723953c4a643d5^"
+        },
+        "target_before": {
+          "path": "app/javascript/mastodon/locales/fa.json",
+          "local": "mast_fa_before.json",
+          "blob": "850f73d95d02a073ca269f328d57dce3518eb776",
+          "revision": "b619362a361d71d369ed922bea723953c4a643d5^"
+        },
+        "source_after": {
+          "path": "app/javascript/mastodon/locales/en.json",
+          "local": "mast_en.json",
+          "blob": "6864123aec9555b779d1f3723e4c937a3f67f0d4",
+          "revision": "b619362a361d71d369ed922bea723953c4a643d5"
+        },
+        "target_after": {
+          "path": "app/javascript/mastodon/locales/fa.json",
+          "local": "mast_fa.json",
+          "blob": "33c1955f31b9aa0cd852f35558b093ed2ad6b13e",
+          "revision": "b619362a361d71d369ed922bea723953c4a643d5"
+        }
+      }
+    },
+    {
+      "id": "symfony-validator",
+      "repo": "symfony/symfony",
+      "commit": "4ef7545545af80b66576f39a5afabaa4eac28c36",
+      "format": "xlf",
+      "files": {
+        "target_before": {
+          "path": "src/Symfony/Component/Validator/Resources/translations/validators.fa.xlf",
+          "local": "symvalbefore.xlf",
+          "blob": "be8f371889995eee61b73031adc59866395036de",
+          "revision": "4ef7545545af80b66576f39a5afabaa4eac28c36^"
+        },
+        "target_after": {
+          "path": "src/Symfony/Component/Validator/Resources/translations/validators.fa.xlf",
+          "local": "symvalafter.xlf",
+          "blob": "39d03acbb17fb8f3163f103c1f9c548e6e7463bf",
+          "revision": "4ef7545545af80b66576f39a5afabaa4eac28c36"
+        }
+      }
+    }
+  ]
+}

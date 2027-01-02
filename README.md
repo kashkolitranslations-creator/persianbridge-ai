@@ -23,6 +23,8 @@
 
 [January impact report — 2 January checkpoint](docs/IMPACT_2027_01.md): verified upstream contributions, build results, adoption gaps and a limited Arabic feasibility test.
 
+**[Historical real-world Persian translation replay](docs/HISTORICAL_REPLAY.md)** — pinned before/after changes from Scriptor, Open WebUI, Mastodon and Symfony. Three historical field regressions flagged and cleared after repair; 32 blank translations flagged; nine other changes were not detected. Retrospective maintainer-run evidence, not independent adoption or an accuracy estimate.
+
 ## External Open Source Contributions
 
 **Five accepted contributions across two independent upstream projects**, verified 2 January 2027. These AI-assisted contributions were authored under the maintainer's GitHub account and merged into the respective upstream repositories.

@@ -1,0 +1,365 @@
+{
+  "engine_commit": "0139ce0bc435d3cb5019b755f1b9187dc94709c7",
+  "results": [
+    {
+      "project": "scriptor",
+      "commit": "87d03edf65f3446011ccc48e0aa067703fa74eab",
+      "changed_rows": 3,
+      "excluded_missing_pair": 0,
+      "unchanged_nonblank": 1247,
+      "unchanged_flagged": 1,
+      "counts": [
+        {
+          "category": "lost_or_renamed_placeholder",
+          "before": "placeholder_mismatch",
+          "after": "clear",
+          "count": 1
+        },
+        {
+          "category": "shared_placeholder_syntax",
+          "before": "clear",
+          "after": "clear",
+          "count": 2
+        }
+      ],
+      "rows": [
+        {
+          "key_sha256": "834810a987e77ca245a5634cc06214a0596033e1a02e346431295d13a5689673",
+          "category": "shared_placeholder_syntax",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "b3bc9d7e7816253b8a304af3db74ba552327ae04e72e2247e993b83e513a74af",
+          "category": "shared_placeholder_syntax",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "cee6098cb255b6ae11ce40f5af9b2c8075d46004a7592613bcdad3060479d350",
+          "category": "lost_or_renamed_placeholder",
+          "before": "placeholder_mismatch",
+          "after": "clear"
+        }
+      ]
+    },
+    {
+      "project": "open-webui",
+      "commit": "845b791609c9df26763a59cfe3b7147a130f4816",
+      "changed_rows": 33,
+      "excluded_missing_pair": 0,
+      "unchanged_nonblank": 1727,
+      "unchanged_flagged": 1,
+      "counts": [
+        {
+          "category": "lost_or_renamed_placeholder",
+          "before": "placeholder_mismatch",
+          "after": "clear",
+          "count": 1
+        },
+        {
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear",
+          "count": 32
+        }
+      ],
+      "rows": [
+        {
+          "key_sha256": "778b99b05b85cfcc94e92ba90d68297c33c2c21c71290315653128397dbbc9c7",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "64b7683f5e627071241f95e9069b4a37f1d57ed59390da2b26ed60c92c1aa56c",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "59b8deb59b030dfa6069539468865e1b19ac97886acb9426c1dc6ed47f5a7752",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "114f8f206f1ea1a7eed754ebbceca8c0f2cdbad085bd70830c9c53a8c07248a0",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "52cd641bcba7c2cd3019d46e74891a25246f4c1a187ff9f7c4c0e363cb1a2609",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "30d9433a64a3f1b9307f03b085fd387785bddabd1d418c61c57a180e07fac037",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "65a953f04b487152484c301c8945ef8e5c722d338217a204de0d89e5084fcb9c",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "f09aba8fd602d86e8a37b0ca90438e96fdef047b2c062aa255ad892cbf87009f",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "e49ccf0f511c873643a7af8fe1e4bfcae43a901fba91aa4f4eebbdb22f12458a",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "cf7a6feb7d7d49097657350d4b17bdcad8132ff5e924431e3a63c6b4bed894df",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "aa45f57e2e9da45da0d6252bda23e1d3e29552c646631995e9f01cb190a02afb",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "5c42dda71d70efee3f776223aaa9ae01f6fc700ca7222668cef44362a4bf6254",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "5c0e496d1ce9859812fd7ca9419c250a57e21a10947fd678cab9a88c6cce5e48",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "997d22b83bfcb4bd82abe5db9ed3b458848ba108dbc62760721ba11fa24ae057",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "6584bf93e2429a6f043ffebbb1caebb0dcfa52ee0714870699ad712f41edd29a",
+          "category": "lost_or_renamed_placeholder",
+          "before": "placeholder_mismatch",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "2b6b1e88ea24f1cf185c28dc6ffd81d66d9b141f28339ef24430664d82c9af97",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "8ad06ea815e115b517e812a854e6744f5631cfd18ee5adc617d08d57531d9203",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "fb377819f03c42ce6c31958a994dab37dc4e15c26ff97b8bf82ace34928c7fc3",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "edfd42f54f9165e3a8d5d68f94c5d656c68135a7ca07bc4fe390f2c7a6ed4be4",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "47172b906c0cde5084c862283399c4b51524241ac8fb8c14377e178ec265779c",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "4792a4962ce66f05f6e73dd514adff4a064d3844d437c465fda888a022cc1538",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "3252b17ccfddd1c2f5acf908133ba32bba534743d4df5b3187a6d002d917682e",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "41e6c64f16625ea980c600c1bdf421e06b903dc4c819d68a3c9918007b683f0c",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "fb7b517d4c7690229b7d68f97883d2a4b4d66a6d3829c347832b6b00c27575a8",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "25010897d92876f3bc543b751066af042a47bde18707a9beec0a27b26ce0f20e",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "0f6d65e9c4352f906967d6fca1ed2df008ab68fa0f9e080505ca492260fb35ff",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "05ca63093359d6fff0aa4e7fca1b63ba50dc8862ec79f7d63d7bbc70239d8fed",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "347a68534185c60ae2d36e379e81c2a6b541d555cd52cce1c9a6554f440c1ebc",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "489c1000247d326bd903139fce1134f1955ae7ab88385626ddf01b5871f1d427",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "af898b0aa409c70b90df89429dc4853a64dbf07b86fe64124f7ad4dac3fc71a8",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "f362fbab7ff83dba851a23ee9c44045d279bf900ed40ecec0b1d8b5059fb26c0",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "df5113eb2304a52f129cb2324547caaa3f2b1efef63b29dd5ee4d0db6a0afd7e",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "d78ab0189fa2e3aa98e58ef658111e55e7db249821f2f1cb2077a7eb7ff62be1",
+          "category": "translation_coverage",
+          "before": "empty_target",
+          "after": "clear"
+        }
+      ]
+    },
+    {
+      "project": "mastodon",
+      "commit": "b619362a361d71d369ed922bea723953c4a643d5",
+      "changed_rows": 7,
+      "excluded_missing_pair": 0,
+      "unchanged_nonblank": 167,
+      "unchanged_flagged": 2,
+      "counts": [
+        {
+          "category": "bidi_context",
+          "before": "clear",
+          "after": "clear",
+          "count": 5
+        },
+        {
+          "category": "lost_or_renamed_placeholder",
+          "before": "placeholder_mismatch",
+          "after": "clear",
+          "count": 1
+        },
+        {
+          "category": "untranslated_nonempty",
+          "before": "clear",
+          "after": "clear",
+          "count": 1
+        }
+      ],
+      "rows": [
+        {
+          "key_sha256": "40d9eea193ba82ad3513336c00af593a0d9af8e950d88118c90f76cf9406bd27",
+          "category": "untranslated_nonempty",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "f903a1df1fc548c3268af723e473f4ab360b71aa1b9eb81cabe483c1093898fb",
+          "category": "bidi_context",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "f8146a583f74c025dfaae6142293c22dc6b12800799842edf5131f09ebf6807a",
+          "category": "bidi_context",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "2f49943037f9328cc2a76cdad87cdefe524cfaa14d83e090d569209408d66b2f",
+          "category": "bidi_context",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "6ba203fbcd366bf13995085cdb98e1850923c4eaa2345842cc5c695bc5801bac",
+          "category": "bidi_context",
+          "before": "clear",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "6b79c97b3791fa9c20ae8201a2e57635bd7f5abd4f1816ae80170ba0495143d1",
+          "category": "lost_or_renamed_placeholder",
+          "before": "placeholder_mismatch",
+          "after": "clear"
+        },
+        {
+          "key_sha256": "f84adb3eb3cd755fe0b0a36a1c7ed87cef921ff868621932b8fb53c840847845",
+          "category": "bidi_context",
+          "before": "clear",
+          "after": "clear"
+        }
+      ]
+    },
+    {
+      "project": "symfony-validator",
+      "commit": "4ef7545545af80b66576f39a5afabaa4eac28c36",
+      "changed_rows": 1,
+      "excluded_missing_pair": 0,
+      "unchanged_nonblank": 162,
+      "unchanged_flagged": 0,
+      "counts": [
+        {
+          "category": "wording_review",
+          "before": "clear",
+          "after": "clear",
+          "count": 1
+        }
+      ],
+      "rows": [
+        {
+          "key_sha256": "372af9720002cd00d7ab60cf2919961286c4022d7cae4da33f0586eff52202ca",
+          "category": "wording_review",
+          "before": "clear",
+          "after": "clear"
+        }
+      ]
+    }
+  ]
+}
