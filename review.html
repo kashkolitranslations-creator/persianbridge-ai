@@ -327,11 +327,11 @@ const termGroups=[
  ['writtenMoney','IRR',['iranian rials','iranian rial','ریال ایران','ریال']],
  ['writtenMoney','IRT',['tomans','toman','تومان']],
  ['unit','km',['kilometres','kilometre','kilometers','kilometer','km','کیلومتر','کیلو متر']],
- ['unit','m',['metres','metre','meters','meter','متر']],
+ ['unit','m',['metres','metre','meters','meter','متر','m']],
  ['unit','cm',['centimetres','centimetre','centimeters','centimeter','cm','سانتیمتر','سانتی متر']],
  ['unit','mm',['millimetres','millimetre','millimeters','millimeter','mm','میلیمتر','میلی متر']],
  ['unit','kg',['kilograms','kilogram','kg','کیلوگرم','کیلو گرم']],
- ['unit','g',['grams','gram','گرم']],
+ ['unit','g',['grams','gram','گرم','g']],
  ['unit','mg',['milligrams','milligram','mg','میلیگرم','میلی گرم']],
 ];
 for(const [kind,code,aliases] of termGroups){
@@ -348,7 +348,17 @@ function termsByAmount(text){
   const end=m.index+m[0].length;
   const alias=normalized.slice(end,end+64).match(followingTerm)?.[1];
   if(!alias)continue;
-  const {kind,code}=termAliases.get(alias.toLowerCase());
+  const short=alias.toLowerCase();
+  // Single-letter units are ambiguous (e.g. £5 m). Require explicit measurement context.
+  if(short==='m'||short==='g'){
+   const before=normalized.slice(Math.max(0,m.index-64),m.index);
+   const after=normalized.slice(end,end+64).trimStart().slice(alias.length);
+   if(/[$£€]\s*$/.test(before))continue;
+   const lengthContext=/(?:\b(?:length|width|height|depth)\b|طول|عرض|ارتفاع|عمق)\s*[:=]?\s*$/iu.test(before)||/^\s+(?:long|wide|high|tall|deep)\b/i.test(after);
+   const weightContext=/(?:\b(?:weight|mass)\b|وزن|جرم)\s*[:=]?\s*$/iu.test(before);
+   if(short==='m'?!lengthContext:!weightContext)continue;
+  }
+  const {kind,code}=termAliases.get(short);
   const amount=canonical(m[0]);
   const group=groups[kind];
   group.set(amount,group.has(amount)?null:{code,label:amount+' '+alias});
