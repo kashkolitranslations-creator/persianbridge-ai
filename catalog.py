@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from audit_csv import pairs
-from pb_integrity import brace_issue, integer_signature, rtl_issues
+from pb_integrity import brace_issue, integer_signature, polarity_issue, rtl_issues
 from persianbridge import blank, numbers, placeholder_signature, placeholders_match
 
 
@@ -173,6 +173,7 @@ def _scan(
     python_brace=False,
     rtl=False,
     check_numbers=False,
+    persian_semantics=False,
 ):
     counts = Counter()
     modes = []
@@ -214,6 +215,8 @@ def _scan(
             code = None
         if not code and check_numbers and numbers(a) != numbers(b):
             code = "number_mismatch"
+        if not code and persian_semantics:
+            code = polarity_issue(a, b)
         if not code:
             continue
         if (
@@ -254,6 +257,7 @@ def run(
     python_brace=False,
     rtl=False,
     check_numbers=False,
+    persian_semantics=False,
 ):
     if baseline is None and baseline_source is not None:
         raise ValueError("Missing baseline")
@@ -269,6 +273,7 @@ def run(
             python_brace=python_brace,
             rtl=rtl,
             check_numbers=check_numbers,
+            persian_semantics=persian_semantics,
         )
         remaining = Counter(issue for _, issue in prior)
     findings, counts, index = _scan(
@@ -278,6 +283,7 @@ def run(
         python_brace=python_brace,
         rtl=rtl,
         check_numbers=check_numbers,
+        persian_semantics=persian_semantics,
     )
     if baseline is None:
         for row, issue in findings[:100]:
@@ -340,6 +346,11 @@ def main(argv=None):
         help="Review changed digits in translated labels. Spelled-out numbers "
         "and local formatting can trigger warnings.",
     )
+    parser.add_argument(
+        "--persian-semantics",
+        action="store_true",
+        help="Advisory explicit opposite English/Persian statuses and commands",
+    )
     args = parser.parse_args(argv)
     try:
         if args.workspace:
@@ -356,6 +367,7 @@ def main(argv=None):
             python_brace=args.python_brace,
             rtl=args.rtl,
             check_numbers=args.check_numbers,
+            persian_semantics=args.persian_semantics,
             baseline=args.baseline,
             baseline_source=args.baseline_source,
         )
